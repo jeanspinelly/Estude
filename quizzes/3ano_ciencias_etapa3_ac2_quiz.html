@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Estudê | Quiz 1 de Ciências – 3º ano</title>
   <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{sky:{50:'#F7F9FF',100:'#EDF0FF',200:'#DCE3FF',300:'#B8C4FF',400:'#8DA2FF',500:'#526EF8',600:'#3455F5',700:'#2845D4',800:'#2038AC',900:'#192C85',950:'#18264B'},amber:{50:'#FFF5F4',100:'#FFE4E1',200:'#FFCECA',300:'#FFA5A0',400:'#FF625F',500:'#F05250',600:'#D94343',700:'#B52F35',900:'#84272D'}}}}}</script>
+<script>if(window.tailwind) tailwind.config={theme:{extend:{colors:{sky:{50:'#F7F9FF',100:'#EDF0FF',200:'#DCE3FF',300:'#B8C4FF',400:'#8DA2FF',500:'#526EF8',600:'#3455F5',700:'#2845D4',800:'#2038AC',900:'#192C85',950:'#18264B'},amber:{50:'#FFF5F4',100:'#FFE4E1',200:'#FFCECA',300:'#FFA5A0',400:'#FF625F',500:'#F05250',600:'#D94343',700:'#B52F35',900:'#84272D'}}}}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -54,7 +54,10 @@
   
 .brand{display:flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(26px,5vw,36px);font-weight:600;line-height:1;color:#3455F5;white-space:nowrap}.brand svg{width:1.05em;height:1.05em;flex:none}.brand span{color:#FF625F} header{border-bottom:1px solid #DCE3FF!important} .card-shadow{box-shadow:0 8px 24px #3455f512} #start-screen h1{color:#3455F5} #start-screen .animate-pulse-gentle{animation:none} button:focus-visible{outline:3px solid #8DA2FF;outline-offset:3px} @media(max-width:380px){#live-score-pill{padding:6px;font-size:11px}#sound-toggle-btn{padding:7px} .brand{gap:5px;font-size:25px}.option-btn{flex-wrap:wrap}}
 </style>
-</head>
+<style>body{min-height:100vh;min-height:100dvh} main{width:100%;max-width:900px!important;justify-content:flex-start!important} #start-screen{display:none!important} @media(max-width:640px){main{padding-top:12px!important;padding-bottom:12px!important} header>div{padding:8px 12px!important} #quiz-screen{margin-top:0}}</style><style>
+/* Essential layout also works if the external CSS library is unavailable. */
+*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100dvh;color:#18264b} .hidden{display:none!important}header{background:white;position:sticky;top:0;z-index:30}header>div{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:auto;padding:12px 16px}header>div>div:last-child{display:flex;align-items:center;gap:8px}main{flex:1;margin:0 auto;padding:16px;width:100%;max-width:900px!important}#quiz-screen>div{margin-bottom:14px}#quiz-screen>div:first-child,#question-card{background:white;border:1px solid #e0e6f5;border-radius:18px;padding:clamp(14px,3vw,28px)}#question-text{font-size:clamp(18px,2.5vw,25px);line-height:1.4;margin:0 0 16px}#options-container{display:grid;gap:10px}#options-container button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:2px solid #dce3ff;border-radius:12px;font:inherit;font-weight:700;min-height:48px}#options-container button:not(:disabled){background:#fff;color:#18264b}#quiz-screen>div:last-child{display:flex;justify-content:space-between;gap:10px}button{cursor:pointer;font-family:inherit}#next-btn,#prev-btn,header button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;font-weight:700}#next-btn{background:#3455f5;color:white}#prev-btn,header button{background:#fff;color:#18264b}#prev-btn:disabled{opacity:.4}#feedback-box{padding:14px;border-radius:12px;margin-top:14px}#quiz-screen>div:first-child>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}#progress-bar{height:10px;background:#3455f5;border-radius:10px}#progress-bar.parent{background:#dce3ff}#confetti-canvas{pointer-events:none}#options-container button.bg-emerald-50{background:#ecfdf5;border-color:#10b981}#options-container button.bg-rose-50{background:#fff1f2;border-color:#f43f5e}#options-container button.bg-slate-50{background:#f8fafc} @media(max-width:640px){main{padding:12px}#sound-label{display:none}#question-card{padding:14px}#quiz-screen>div{margin-bottom:10px}}
+</style></head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
   <canvas id="confetti-canvas"></canvas>
@@ -70,6 +73,7 @@
           Acertos: <span id="live-score-value">0</span>
         </div>
 
+        <button type="button" onclick="goToHome()" class="px-2 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs" aria-label="Sair do quiz">Sair</button>
         <!-- Botão de Som -->
         <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center space-x-1.5 transition cursor-pointer" title="Ativar ou desativar sons">
           <span id="sound-icon" class="text-base">🔊</span>
@@ -82,32 +86,7 @@
   <!-- ÁREA PRINCIPAL -->
   <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-6 sm:py-10 flex flex-col justify-center">
 
-    <!-- ================= 1. TELA DE CAPA MINIMALISTA ================= -->
-    <section id="start-screen" class="animate-pop">
-      <div class="bg-white rounded-3xl card-shadow border border-slate-100 overflow-hidden">
-        <div class="h-3 bg-gradient-to-r from-sky-400 via-sky-500 to-amber-400"></div>
-
-        <div class="p-8 sm:p-16 text-center flex flex-col items-center">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-extrabold text-xs sm:text-sm tracking-wide mb-5">
-            3º Ano • Ciências
-          </span>
-
-          <h1 class="font-heading text-3xl sm:text-5xl font-bold text-slate-900 mb-4 leading-tight">
-            Quiz 1 de Ciências
-          </h1>
-
-          <p class="text-slate-600 text-base sm:text-lg font-semibold mb-9 max-w-lg">
-            Som, luz, calor e os sentidos
-          </p>
-
-          <button type="button" onclick="startQuiz()" class="animate-pulse-gentle w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-sky-600 hover:from-sky-700 hover:to-sky-700 text-white font-heading font-bold text-lg sm:text-xl shadow-lg shadow-sky-500/25 transition transform active:scale-95 cursor-pointer">
-            Começar o quiz
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 2. ÁREA DO QUIZ ================= -->
+<!-- ================= 2. ÁREA DO QUIZ ================= -->
     <section id="quiz-screen" class="hidden space-y-5">
 
       <!-- Barra de Progresso Limpa (Sem Bolinhas de Navegação) -->
@@ -663,11 +642,9 @@
       document.getElementById('live-score-value').textContent = score;
     }
 
-    function startQuiz() {
-      initAudio();
-      playTone(440, 'sine', 0.1, 0.08);
+    function startQuiz(silent = false) {
+      if (!silent) { initAudio(); playTone(440, 'sine', 0.1, 0.08); }
       isReviewMode = false;
-      document.getElementById('start-screen').classList.add('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('quiz-screen').classList.remove('hidden');
       document.getElementById('live-score-pill').classList.remove('hidden');
@@ -678,12 +655,8 @@
     }
 
     function goToHome() {
-      stopConfetti();
-      document.getElementById('quiz-screen').classList.add('hidden');
-      document.getElementById('result-screen').classList.add('hidden');
-      document.getElementById('live-score-pill').classList.add('hidden');
-      document.getElementById('start-screen').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const route = new URLSearchParams(location.search).get('voltar');
+      location.href = '../index.html#' + (route && /^ano\/[23]\/disc\/[0-5]\/unidade\/[a-zA-Z0-9_-]+(?:\/aba\/mapa)?$/.test(route) ? route : 'ano/3/disc/2/unidade/6/aba/mapa');
     }
 
     function renderQuestion() {
@@ -1045,6 +1018,8 @@
         canvas.height = window.innerHeight;
       }
     });
-  </script>
+  
+    document.addEventListener("DOMContentLoaded", () => startQuiz(true), {once:true});
+</script>
 </body>
 </html>
