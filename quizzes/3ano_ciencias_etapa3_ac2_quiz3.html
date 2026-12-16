@@ -865,6 +865,7 @@
     }
 
     function showResults() {
+      try { localStorage.setItem('estude:quiz:'+location.pathname.split('/').pop(), JSON.stringify(true)); } catch(e) {}
       document.getElementById('quiz-screen').classList.add('hidden');
       document.getElementById('live-score-pill').classList.add('hidden');
       document.getElementById('result-screen').classList.remove('hidden');
