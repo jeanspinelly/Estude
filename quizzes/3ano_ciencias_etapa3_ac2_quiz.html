@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudê | Quiz de Ciências – 3º ano</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{sky:{50:'#F8F5FF',100:'#EAE2F8',200:'#DCD3EF',300:'#C7B8E9',400:'#AC98DE',500:'#806BC1',600:'#6854AE',700:'#574392',800:'#493777',900:'#392B60',950:'#292044'},amber:{50:'#FFF8F0',100:'#FCE6D0',200:'#F7D0AA',300:'#F5B879',400:'#F2A65A',500:'#E99544',600:'#B96B29',700:'#96521E',900:'#64340F'}}}}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F8F5FF;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .card-shadow {
+      box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.11), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.2s infinite ease-in-out;
+    }
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  
+.brand{display:flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(26px,5vw,36px);font-weight:600;line-height:1;color:#6854AE;white-space:nowrap}.brand svg{width:1.05em;height:1.05em;flex:none}.brand span{color:#F2A65A} header{border-bottom:1px solid #DCD3EF!important} .card-shadow{box-shadow:0 8px 24px #6854ae12} #start-screen h1{color:#6854AE} #start-screen .animate-pulse-gentle{animation:none} button:focus-visible{outline:3px solid #AC98DE;outline-offset:3px} @media(max-width:380px){#live-score-pill{padding:6px;font-size:11px}#sound-toggle-btn{padding:7px} .brand{gap:5px;font-size:25px}.option-btn{flex-wrap:wrap}}
+</style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="brand" aria-label="Estudê"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#6854AE"><rect x="0" y="0" width="14" height="14" rx="3"/><rect x="17" y="18" width="21" height="22" rx="4"/><rect x="36" y="48" width="10" height="10" rx="2"/></g><g fill="#F2A65A"><rect x="19" y="0" width="16" height="15" rx="3"/><rect x="0" y="18" width="14" height="20" rx="3"/><rect x="42" y="28" width="18" height="17" rx="3"/><rect x="16" y="44" width="17" height="14" rx="3"/></g><g fill="#AC98DE"><rect x="42" y="0" width="15" height="15" rx="3"/><rect x="40" y="17" width="10" height="9" rx="2"/><rect x="0" y="42" width="13" height="16" rx="3"/><rect x="49" y="48" width="11" height="10" rx="2"/></g></svg><div>Estud<span>ê</span></div></div>
+
+      <div class="flex items-center gap-2">
+        <!-- Contador de Pontos ao Vivo -->
+        <div id="live-score-pill" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm">
+          Acertos: <span id="live-score-value">0</span>
+        </div>
+
+        <!-- Botão de Som -->
+        <button id="sound-toggle-btn" type="button" onclick="toggleSound()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center space-x-1.5 transition cursor-pointer" title="Ativar ou desativar sons">
+          <span id="sound-icon" class="text-base">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Som Ligado</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-6 sm:py-10 flex flex-col justify-center">
+
+    <!-- ================= 1. TELA DE CAPA MINIMALISTA ================= -->
+    <section id="start-screen" class="animate-pop">
+      <div class="bg-white rounded-3xl card-shadow border border-slate-100 overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-sky-400 via-sky-500 to-amber-400"></div>
+
+        <div class="p-8 sm:p-16 text-center flex flex-col items-center">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-extrabold text-xs sm:text-sm tracking-wide mb-5">
+            3º Ano • Ciências
+          </span>
+
+          <h1 class="font-heading text-3xl sm:text-5xl font-bold text-slate-900 mb-4 leading-tight">
+            Quiz de Ciências
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg font-semibold mb-9 max-w-lg">
+            Som, luz, calor e os sentidos
+          </p>
+
+          <button type="button" onclick="startQuiz()" class="animate-pulse-gentle w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-sky-600 hover:from-sky-700 hover:to-sky-700 text-white font-heading font-bold text-lg sm:text-xl shadow-lg shadow-sky-500/25 transition transform active:scale-95 cursor-pointer">
+            Começar o quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ÁREA DO QUIZ ================= -->
+    <section id="quiz-screen" class="hidden space-y-5">
+
+      <!-- Barra de Progresso Limpa (Sem Bolinhas de Navegação) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="question-theme-badge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-800">
+            Bloco Temático
+          </span>
+          <span id="question-counter" class="text-xs sm:text-sm font-extrabold text-slate-800">
+            Questão 1 de 20
+          </span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 via-sky-400 to-amber-400 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Cartão da Questão (Apenas Texto Claro, Sem Imagens) -->
+      <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-slate-100 animate-pop">
+        <h2 id="question-text" class="font-heading text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 leading-snug mb-6">
+          Enunciado da questão...
+        </h2>
+
+        <!-- Alternativas A, B, C, D -->
+        <div id="options-container" class="space-y-3"></div>
+
+        <!-- Card Explicativo Didático Imediato -->
+        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+          <h4 id="feedback-title" class="font-heading font-bold text-base sm:text-lg mb-1">Por que esta é a resposta certa?</h4>
+          <p id="feedback-explanation" class="text-sm sm:text-base font-semibold leading-relaxed">Explicação...</p>
+        </div>
+      </div>
+
+      <!-- Botões Inferiores de Navegação Livre -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="prev-btn" type="button" onclick="prevQuestion()" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-heading font-bold text-sm sm:text-base border border-slate-200 shadow-sm transition cursor-pointer">
+          ← Anterior
+        </button>
+
+        <button id="next-btn" type="button" onclick="nextOrFinish()" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-sm sm:text-base shadow-md shadow-sky-500/20 transition cursor-pointer">
+          Próxima / Pular →
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ================= 3. TELA DE RESULTADOS ================= -->
+    <section id="result-screen" class="hidden animate-pop">
+      <div class="bg-white rounded-3xl card-shadow border border-slate-100 overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-sky-400 via-sky-500 to-amber-400"></div>
+
+        <div class="p-6 sm:p-10 text-center">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm mb-3">
+            Resultado Final • Edição 2
+          </span>
+
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-2">
+            Parabéns por concluir!
+          </h2>
+
+          <div class="my-5 inline-flex flex-col items-center justify-center px-8 py-5 rounded-3xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Sua Pontuação Total</span>
+            <div class="font-heading text-4xl sm:text-5xl font-bold text-sky-600">
+              <span id="final-score">0</span><span class="text-2xl text-slate-400">/20</span>
+            </div>
+            <span id="final-percentage" class="text-sm font-extrabold text-emerald-600 mt-1">0% de acertos</span>
+          </div>
+
+          <div id="feedback-motivational" class="max-w-xl mx-auto mb-7 p-4 rounded-2xl text-sm sm:text-base font-bold">
+            Mensagem motivadora...
+          </div>
+
+          <!-- Barras de Desempenho pelos 4 Blocos Temáticos -->
+          <div class="space-y-3 text-left max-w-2xl mx-auto mb-8">
+            <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
+              Desempenho por Bloco Temático:
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>1. O Som e suas Características</span>
+                  <span id="theme1-score-text" class="text-sky-700">0/5</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>2. A Luz e os Materiais</span>
+                  <span id="theme2-score-text" class="text-amber-700">0/5</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>3. Calor e Temperatura</span>
+                  <span id="theme3-score-text" class="text-rose-700">0/5</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>4. Os Sentidos: Audição e Visão</span>
+                  <span id="theme4-score-text" class="text-sky-700">0/5</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revisão das Questões Erradas ou Puladas -->
+          <div id="missed-review-section" class="hidden text-left max-w-2xl mx-auto mb-8 space-y-3">
+            <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
+              Revisão das Questões Erradas ou Puladas:
+            </h3>
+            <div id="missed-list" class="space-y-3"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" onclick="reviewAnswers()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-heading font-bold text-base shadow-md transition cursor-pointer">
+              Navegar pelas Questões
+            </button>
+            <button type="button" onclick="restartQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-base shadow-md transition cursor-pointer">
+              Jogar Novamente
+            </button>
+            <button type="button" onclick="goToHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-heading font-bold text-base border border-slate-200 transition cursor-pointer">
+              Voltar ao Início
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL DE AVISO PARA QUESTÕES PENDENTES ================= -->
+  <div id="unanswered-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 card-shadow border border-slate-100 animate-pop text-center">
+      <h3 class="font-heading text-2xl font-bold text-slate-900 mb-2">
+        Questões em branco!
+      </h3>
+      <p id="unanswered-modal-text" class="text-slate-600 text-sm sm:text-base font-semibold mb-4 leading-relaxed">
+        Você ainda pulou algumas questões sem responder. Deseja revisar antes de finalizar?
+      </p>
+      <div id="pending-buttons-list" class="flex flex-wrap justify-center gap-2 mb-6"></div>
+      <div class="flex flex-col gap-2.5">
+        <button type="button" onclick="goToFirstUnanswered()" class="w-full py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-base shadow-md transition cursor-pointer">
+          Revisar a primeira questão em branco
+        </button>
+        <button type="button" onclick="confirmFinishQuiz()" class="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-bold text-sm sm:text-base transition cursor-pointer">
+          Finalizar assim mesmo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="w-full text-center py-4 text-xs font-semibold text-slate-500">
+    <p>Estude. Pratique. Aprenda.</p>
+  </footer>
+
+  <!-- LÓGICA DO QUIZ -->
+  <script>
+    /* ==========================================================================
+       20 QUESTÕES 100% INÉDITAS — CIÊNCIAS 3º ANO (BNCC EF03CI01, EF03CI02, EF03CI03)
+       - Alternativas equilibradas em extensão, gramática e detalhamento.
+       - Gabarito balanceado: 5x A (0), 5x B (1), 5x C (2), 5x D (3).
+       - Rigor termodinâmico absoluto: nunca diz que um corpo "possui/tem calor";
+         calor é energia térmica em trânsito transferida do corpo de maior
+         temperatura para o de menor temperatura.
+       - Sem menção a livro, capítulo, mapa mental, números de página ou
+         experimento de açúcar sobre plástico.
+       ========================================================================== */
+    const baseQuestions = [
+      // ==================== BLOCO 1: O SOM E SUAS CARACTERÍSTICAS (Q1–Q5) ====================
+      // Q1 -> Gabarito: B (1)
+      {
+        theme: "Bloco 1 — O Som e suas Características",
+        themeId: 1,
+        badgeColor: "bg-sky-100 text-sky-800",
+        question: "Quando um músico toca um violão ou bate em um tambor, conseguimos ouvir a música em toda a sala. O que acontece inicialmente nos instrumentos para dar origem a esses sons?",
+        options: [
+          "A tinta do instrumento reflete a luz da sala e transforma o brilho em notas musicais.",
+          "As cordas do violão e a pele do tambor vibram rapidamente e agitam o ar ao redor.",
+          "O ar frio entra dentro do instrumento e sai aquecido pelo esforço das mãos do músico.",
+          "A madeira do instrumento bloqueia as sombras da sala e cria ondas silenciosas no piso."
+        ],
+        answer: 1,
+        explanation: "Todo som é produzido por vibrações em algum material: ao tocar o violão ou o tambor, as cordas ou a membrana vibram e fazem o ar ao redor vibrar também."
+      },
+      // Q2 -> Gabarito: A (0)
+      {
+        theme: "Bloco 1 — O Som e suas Características",
+        themeId: 1,
+        badgeColor: "bg-sky-100 text-sky-800",
+        question: "No espaço sideral, fora da atmosfera da Terra, existe vácuo, ou seja, um lugar praticamente sem ar nem outros materiais. Se duas rochas colidirem no vácuo do espaço, por que nenhum som poderá ser ouvido?",
+        options: [
+          "Porque o som precisa de um meio material, como ar, água ou sólidos, para se propagar.",
+          "Porque no espaço não existe luz solar suficiente para iluminar as ondas da batida.",
+          "Porque a temperatura do espaço congela as rochas e impede que elas encostem uma na outra.",
+          "Porque o timbre das rochas espaciais é baixo demais para atravessar o vidro das naves."
+        ],
+        answer: 0,
+        explanation: "Diferentemente da luz, o som é uma vibração que necessita de um meio material (gasoso, líquido ou sólido) para se propagar; no vácuo, ele não se espalha."
+      },
+      // Q3 -> Gabarito: D (3)
+      {
+        theme: "Bloco 1 — O Som e suas Características",
+        themeId: 1,
+        badgeColor: "bg-sky-100 text-sky-800",
+        question: "Durante o recreio, uma turma canta a mesma canção junto com a professora. Mesmo cantando no mesmo ritmo e altura, conseguimos identificar a voz da professora no meio das crianças por causa de qual propriedade sonora?",
+        options: [
+          "Da reflexão luminosa, que mostra os movimentos da boca de cada pessoa na roda.",
+          "Da velocidade do som, que faz a voz dos adultos chegar muito antes da voz infantil.",
+          "Da absorção térmica, que aquece o ar da garganta durante as músicas mais animadas.",
+          "Do timbre, que dá a cada voz e a cada instrumento musical uma identidade única."
+        ],
+        answer: 3,
+        explanation: "O timbre é a característica do som que nos permite reconhecer e diferenciar a voz de cada pessoa e o som de diferentes instrumentos musicais."
+      },
+      // Q4 -> Gabarito: C (2)
+      {
+        theme: "Bloco 1 — O Som e suas Características",
+        themeId: 1,
+        badgeColor: "bg-sky-100 text-sky-800",
+        question: "Em uma sala de aula muito barulhenta, com conversas altas e cadeiras arrastando o tempo todo, muitos alunos sentem dor de cabeça e dificuldade para fazer as tarefas. Além de prejudicar a audição, o que o excesso de ruído provoca?",
+        options: [
+          "Melhora a visão de longe e aumenta a velocidade com que os olhos leem o quadro.",
+          "Reduz a temperatura do ambiente e impede o ar de circular pelas janelas abertas.",
+          "Dificulta a concentração nos estudos, atrapalha o raciocínio e gera cansaço mental.",
+          "Fortalece as pregas vocais e torna o timbre da voz mais suave durante as leituras."
+        ],
+        answer: 2,
+        explanation: "Ambientes com excesso de ruídos podem prejudicar a audição, diminuir a concentração nos estudos, atrapalhar o raciocínio e causar cansaço físico e mental."
+      },
+      // Q5 -> Gabarito: A (0)
+      {
+        theme: "Bloco 1 — O Som e suas Características",
+        themeId: 1,
+        badgeColor: "bg-sky-100 text-sky-800",
+        question: "Quando um vizinho usa uma furadeira na parede que divide dois apartamentos, o barulho é ouvido claramente no cômodo ao lado. Por quais meios materiais a vibração gerada pela furadeira se propaga até chegar às orelhas do vizinho?",
+        options: [
+          "A vibração se propaga primeiro pela parede sólida e depois pelo ar do cômodo vizinho.",
+          "A vibração viaja apenas pelos fios elétricos da tomada até acender a lâmpada da sala.",
+          "A vibração atravessa somente a água dos canos e desaparece antes de chegar ao ar.",
+          "A vibração se espalha pelo vácuo entre os tijolos sem precisar tocar em nenhum material."
+        ],
+        answer: 0,
+        explanation: "O som gerado pela vibração do aparelho se propaga por meios sólidos (como a parede de tijolos ou madeira) e continua se propagando pelo ar até alcançar nossas orelhas."
+      },
+
+      // ==================== BLOCO 2: A LUZ E OS MATERIAIS (Q6–Q10) ====================
+      // Q6 -> Gabarito: C (2)
+      {
+        theme: "Bloco 2 — A Luz e os Materiais",
+        themeId: 2,
+        badgeColor: "bg-amber-100 text-amber-900",
+        question: "Durante um acampamento à noite, os escoteiros observam as estrelas brilhando no céu, acendem uma fogueira e ligam uma lanterna portátil. Como essas fontes luminosas são corretamente classificadas?",
+        options: [
+          "As estrelas e a lanterna são fontes naturais, enquanto a fogueira é fonte artificial.",
+          "A lanterna e a fogueira são fontes naturais, enquanto as estrelas são fontes artificiais.",
+          "As estrelas são fontes naturais, enquanto a fogueira acesa e a lanterna são artificiais.",
+          "Todas as três são fontes naturais porque iluminam o ambiente durante a noite escura."
+        ],
+        answer: 2,
+        explanation: "Fontes luminosas naturais existem na natureza sem ação humana, como o Sol e as outras estrelas; fontes artificiais são produzidas pelos seres humanos, como a lanterna, a lâmpada, a tela de TV e o fogo aceso."
+      },
+      // Q7 -> Gabarito: D (3)
+      {
+        theme: "Bloco 2 — A Luz e os Materiais",
+        themeId: 2,
+        badgeColor: "bg-amber-100 text-amber-900",
+        question: "O box de vidro jateado de um banheiro deixa o ambiente claro durante o dia, mas impede que alguém do lado de fora veja com nitidez quem está tomando banho. Por que esse material se comporta dessa maneira?",
+        options: [
+          "Porque o vidro jateado é opaco e absorve toda a luz sem deixar nenhum raio atravessar.",
+          "Porque o vidro jateado é transparente e permite a passagem total e nítida da imagem.",
+          "Porque o vidro jateado é uma fonte artificial de luz que brilha sozinha no escuro.",
+          "Porque o vidro jateado é translúcido e deixa passar apenas uma parte da luz incidente."
+        ],
+        answer: 3,
+        explanation: "Materiais translúcidos, como o vidro jateado e o papel-manteiga, deixam passar apenas parte da luz, iluminando o espaço sem permitir enxergar formas nítidas através deles."
+      },
+      // Q8 -> Gabarito: B (1)
+      {
+        theme: "Bloco 2 — A Luz e os Materiais",
+        themeId: 2,
+        badgeColor: "bg-amber-100 text-amber-900",
+        question: "Em um lago de águas bem calmas em um dia sem vento, é possível ver a imagem das montanhas e das árvores perfeitamente desenhada na superfície da água. Qual fenômeno óptico explica essa imagem na água?",
+        options: [
+          "A água calma bloqueia todos os raios solares e forma uma sombra colorida no fundo.",
+          "A superfície lisa e calma da água reflete parte da luz que incide sobre ela como um espelho.",
+          "A água absorve a cor verde das árvores e emite luz própria para o céu azul.",
+          "A água decompõe a luz branca do Sol em sete cores diferentes formando um arco-íris."
+        ],
+        answer: 1,
+        explanation: "Quando a água está calma e lisa, ela funciona como uma superfície polida (semelhante a um espelho), refletindo parte da luz que incide sobre ela."
+      },
+      // Q9 -> Gabarito: A (0)
+      {
+        theme: "Bloco 2 — A Luz e os Materiais",
+        themeId: 2,
+        badgeColor: "bg-amber-100 text-amber-900",
+        question: "Ao apontar uma lanterna acesa para uma maçã colocada sobre uma mesa diante de uma parede branca, forma-se uma região escura na parede atrás da fruta. O que essa experiência comprova sobre a propagação da luz?",
+        options: [
+          "Que a luz se propaga em linha reta e não consegue contornar obstáculos opacos.",
+          "Que a maçã é feita de material transparente que multiplica os raios da lanterna.",
+          "Que a luz viaja bem mais devagar que o som quando passa perto de frutas frescas.",
+          "Que a parede branca absorve o som da lanterna e cria manchas escuras no ar."
+        ],
+        answer: 0,
+        explanation: "A luz se propaga em linha reta a partir da fonte luminosa; ao encontrar um objeto opaco como a maçã, ela não pode desviá-lo, formando a sombra no lado oposto."
+      },
+      // Q10 -> Gabarito: C (2)
+      {
+        theme: "Bloco 2 — A Luz e os Materiais",
+        themeId: 2,
+        badgeColor: "bg-amber-100 text-amber-900",
+        question: "Ao posicionarmos um espelho inclinado dentro de uma bacia com água sob a luz direta do Sol, podemos projetar uma faixa com várias cores em uma folha de papel branca. O que acontece com a luz solar nesse processo?",
+        options: [
+          "A luz colorida da folha de papel é absorvida pela água e transformada em luz branca.",
+          "O espelho esfria a água da bacia e cria tintas naturais sobre a folha de papel.",
+          "A luz branca do Sol, ao passar pela água, se decompõe nas várias cores que a formam.",
+          "A água opaca impede a reflexão do espelho e forma apenas uma sombra cinza no papel."
+        ],
+        answer: 2,
+        explanation: "A luz branca do Sol é composta por raios de várias cores; ao atravessar a água (ou gotículas de chuva no ar), ela se decompõe em diversas cores, como no arco-íris."
+      },
+
+      // ==================== BLOCO 3: CALOR E TEMPERATURA (Q11–Q15) ====================
+      // Q11 -> Gabarito: D (3)
+      {
+        theme: "Bloco 3 — Calor e Temperatura",
+        themeId: 3,
+        badgeColor: "bg-rose-100 text-rose-900",
+        question: "Uma tigela de sopa bem quente é colocada sobre a mesa da sala de jantar. Depois de meia hora, a sopa está na mesma temperatura do ambiente. Como ocorreu a troca de energia térmica durante esse tempo?",
+        options: [
+          "O ar frio da sala transferiu calor para a sopa quente até os dois ficarem gelados.",
+          "A sopa guardou todo o seu calor por dentro e bloqueou a passagem do ar da sala.",
+          "A mesa de madeira emitiu ondas sonoras que esfriaram o caldo dentro da tigela.",
+          "A sopa, por ter temperatura maior, cedeu calor para o ambiente mais frio até esfriar."
+        ],
+        answer: 3,
+        explanation: "Calor é a energia térmica em trânsito que flui espontaneamente do corpo com temperatura mais alta (a sopa quente) para o de temperatura mais baixa (o ambiente), fazendo a sopa esfriar."
+      },
+      // Q12 -> Gabarito: B (1)
+      {
+        theme: "Bloco 3 — Calor e Temperatura",
+        themeId: 3,
+        badgeColor: "bg-rose-100 text-rose-900",
+        question: "Dois irmãos discutem no quintal: um diz que o dia está muito frio e coloca casaco, enquanto o outro diz que o tempo está agradável de camiseta. Por que não podemos confiar apenas nas sensações de quente ou frio para saber a temperatura exata?",
+        options: [
+          "Porque a pele humana mede a temperatura em metros e não em graus Celsius.",
+          "Porque a sensação térmica varia conforme o estado do corpo e não indica a temperatura real.",
+          "Porque o Sol muda de cor conforme a roupa que cada pessoa escolhe vestir no dia.",
+          "Porque o ar do quintal só troca calor com objetos metálicos e nunca com a pele."
+        ],
+        answer: 1,
+        explanation: "Termos como quente, frio e morno expressam a sensação térmica, que é subjetiva; para verificar o estado de aquecimento real de forma precisa, usamos o termômetro."
+      },
+      // Q13 -> Gabarito: A (0)
+      {
+        theme: "Bloco 3 — Calor e Temperatura",
+        themeId: 3,
+        badgeColor: "bg-rose-100 text-rose-900",
+        question: "Ao mexer uma panela de doce no fogo usando uma colher totalmente feita de metal, a mão de quem cozinha começa a sentir desconforto rapidamente, o que não acontece com uma colher de pau. Qual é a explicação para essa diferença?",
+        options: [
+          "O metal é bom condutor e transfere energia térmica rápido da panela para a mão.",
+          "A colher de pau produz luz própria que esfria o doce dentro da panela quente.",
+          "O metal é mau condutor térmico e impede que o doce receba energia do fogão.",
+          "A colher de pau absorve todo o som da fervura e bloqueia o ar ao redor da mão."
+        ],
+        answer: 0,
+        explanation: "Metais como ferro, alumínio, cobre e prata são bons condutores de calor, transferindo energia térmica rapidamente; já a madeira é má condutora, funcionando como isolante térmico."
+      },
+      // Q14 -> Gabarito: C (2)
+      {
+        theme: "Bloco 3 — Calor e Temperatura",
+        themeId: 3,
+        badgeColor: "bg-rose-100 text-rose-900",
+        question: "Durante o dia, a luz solar aquece a areia da praia e a água do mar; em casa, a chama do fogão aquece a água da chaleira. O que o Sol, o fogo e uma lâmpada elétrica acesa têm em comum nesse contexto?",
+        options: [
+          "São corpos translúcidos que impedem a passagem do som em ambientes abertos.",
+          "São instrumentos clínicos usados para medir a febre das pessoas em graus Celsius.",
+          "São fontes de calor capazes de transferir energia térmica e aquecer outros corpos.",
+          "São materiais isolantes térmicos usados para fabricar cabos de panelas e luvas."
+        ],
+        answer: 2,
+        explanation: "O Sol, o fogo e a lâmpada elétrica são exemplos de fontes de calor, pois produzem energia térmica que pode ser transferida a corpos com temperatura mais baixa, aquecendo-os."
+      },
+      // Q15 -> Gabarito: D (3)
+      {
+        theme: "Bloco 3 — Calor e Temperatura",
+        themeId: 3,
+        badgeColor: "bg-rose-100 text-rose-900",
+        question: "Uma enfermeira usa um termômetro clínico analógico para verificar a temperatura de um paciente e, antes de usá-lo novamente em outra pessoa, precisa sacudi-lo com firmeza. Para que serve esse movimento?",
+        options: [
+          "Para carregar a bateria interna do visor digital com o movimento rápido do braço.",
+          "Para limpar a cera e os pelos que ficam presos na ponta metálica do aparelho.",
+          "Para transformar o vidro transparente do tubo em um espelho refletor de luz.",
+          "Para fazer o líquido do interior retornar à posição inicial dentro do bulbo."
+        ],
+        answer: 3,
+        explanation: "No termômetro clínico analógico, o líquido se dilata pelo tubo capilar ao aquecer; para uma nova medição precisa, é necessário sacudi-lo vigorosamente para o líquido voltar ao bulbo."
+      },
+
+      // ==================== BLOCO 4: OS SENTIDOS: AUDIÇÃO E VISÃO (Q16–Q20) ====================
+      // Q16 -> Gabarito: A (0)
+      {
+        theme: "Bloco 4 — Os Sentidos: Audição e Visão",
+        themeId: 4,
+        badgeColor: "bg-sky-50 text-sky-900",
+        question: "Em uma brincadeira de cabra-cega na sala de aula, uma criança com os olhos vendados consegue apontar de onde vem a voz de cada colega que a chama. Como a estrutura da orelha ajuda a captar e transmitir esses sons?",
+        options: [
+          "A parte externa em concha capta os sons e os leva pelo canal até fazer vibrar o tímpano.",
+          "Os olhos vendados emitem ondas sonoras que batem nos colegas e voltam pela pele.",
+          "A cera dentro do canal auditivo bloqueia a voz dos colegas e cria ecos na garganta.",
+          "A parte interna da orelha reflete a luz da sala e mostra o rosto de quem está falando."
+        ],
+        answer: 0,
+        explanation: "A parte externa da orelha (pavilhão auricular) tem formato de concha adequado para receber os sons do ambiente, conduzindo-os pelo canal auditivo até a membrana timpânica (tímpano), que vibra."
+      },
+      // Q17 -> Gabarito: B (1)
+      {
+        theme: "Bloco 4 — Os Sentidos: Audição e Visão",
+        themeId: 4,
+        badgeColor: "bg-sky-50 text-sky-900",
+        question: "Os cães possuem orelhas muito sensíveis e conseguem ouvir sons distantes que os seres humanos não escutam. Durante festas com fogos de artifício muito barulhentos, que cuidado devemos ter para proteger a audição dos cães e a nossa?",
+        options: [
+          "Colocar objetos pontiagudos ou hastes flexíveis no fundo do canal auditivo para tapar o som.",
+          "Evitar exposição a ruídos muito intensos e manter os animais em locais mais protegidos.",
+          "Aumentar o volume da televisão ao máximo para cobrir o barulho dos fogos na rua.",
+          "Lavar o interior do canal da orelha com água gelada logo após cada estouro forte."
+        ],
+        answer: 1,
+        explanation: "Sons muito intensos podem danificar estruturas internas da orelha, como o tímpano, causando perda auditiva; por isso, devemos evitar ambientes muito barulhentos e proteger os animais."
+      },
+      // Q18 -> Gabarito: D (3)
+      {
+        theme: "Bloco 4 — Os Sentidos: Audição e Visão",
+        themeId: 4,
+        badgeColor: "bg-sky-50 text-sky-900",
+        question: "Depois de brincar na areia do parque, um menino sente coceira nos olhos e leva as mãos sujas para esfregá-los com força. Por que essa atitude deve ser evitada para manter os olhos saudáveis?",
+        options: [
+          "Porque esfregar os olhos faz com que eles deixem de receber o som das conversas.",
+          "Porque as mãos sujas transferem calor excessivo e derretem as lágrimas do rosto.",
+          "Porque tocar nos olhos transforma objetos opacos da sala em materiais transparentes.",
+          "Porque os olhos são sensíveis, podem se ferir e ser contaminados por microrganismos."
+        ],
+        answer: 3,
+        explanation: "Para cuidar da visão, devemos evitar esfregar os olhos (pois são sensíveis e podem se ferir) e nunca levar mãos sujas a eles, evitando contaminação por microrganismos que causam doenças."
+      },
+      // Q19 -> Gabarito: C (2)
+      {
+        theme: "Bloco 4 — Os Sentidos: Audição e Visão",
+        themeId: 4,
+        badgeColor: "bg-sky-50 text-sky-900",
+        question: "Uma professora percebe que um aluno aperta muito os olhos para tentar ler o que está escrito na lousa e reclama de dor na vista ao final da aula. Qual orientação correta deve ser dada à família desse aluno?",
+        options: [
+          "Pedir que ele leia livros em ambientes bem escuros para descansar a visão à noite.",
+          "Levar o aluno a um termômetro de rua para verificar se a vista está com temperatura alta.",
+          "Consultar regularmente um oftalmologista, que é o médico especialista na saúde dos olhos.",
+          "Procurar um otorrinolaringologista para limpar a cera e os pelos do canal ocular."
+        ],
+        answer: 2,
+        explanation: "O oftalmologista é o médico especialista em olhos e visão; consultas regulares ajudam a identificar dificuldades visuais e cuidar da saúde ocular."
+      },
+      // Q20 -> Gabarito: B (1)
+      {
+        theme: "Bloco 4 — Os Sentidos: Audição e Visão",
+        themeId: 4,
+        badgeColor: "bg-sky-50 text-sky-900",
+        question: "Comparando os cuidados diários com a audição e com a visão, qual conjunto de hábitos protege corretamente tanto as orelhas quanto os olhos ao longo da vida?",
+        options: [
+          "Limpar o fundo da orelha com hastes flexíveis e olhar diretamente para o Sol ao meio-dia.",
+          "Evitar fones em volume alto e ambientes barulhentos, e não ficar muito perto de telas.",
+          "Ler histórias no quarto totalmente escuro e ouvir música alta antes de dormir à noite.",
+          "Colocar gotas caseiras nas orelhas e esfregar os olhos sempre que sentir poeira no ar."
+        ],
+        answer: 1,
+        explanation: "Evitar fones de ouvido em volume alto e ambientes barulhentos protege a membrana timpânica, enquanto evitar ficar muito tempo bem perto de telas ou ler no escuro protege a visão."
+      }
+    ];
+
+    // Estado da Aplicação
+    let questionsData = [...baseQuestions];
+    let currentIndex = 0;
+    let userAnswers = new Array(questionsData.length).fill(null);
+    let soundEnabled = true;
+    let audioCtx = null;
+    let isReviewMode = false;
+
+    // ==========================================================================
+    // ÁUDIO SINTETIZADO (WEB AUDIO API - SEM ARQUIVOS EXTERNOS)
+    // ==========================================================================
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Som Ligado';
+        initAudio();
+        playTone(587.33, 'sine', 0.1, 0.08);
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Sem Som';
+      }
+    }
+
+    function playTone(freq, type, duration, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 'triangle', 0.14, 0.14, 0);
+      playTone(659.25, 'triangle', 0.14, 0.14, 0.09);
+      playTone(783.99, 'triangle', 0.24, 0.16, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(311.13, 'sine', 0.18, 0.12, 0);
+      playTone(261.63, 'sine', 0.26, 0.12, 0.14);
+    }
+
+    function playFinishFanfare() {
+      playTone(523.25, 'triangle', 0.14, 0.14, 0);
+      playTone(659.25, 'triangle', 0.14, 0.14, 0.1);
+      playTone(783.99, 'triangle', 0.14, 0.14, 0.2);
+      playTone(1046.50, 'triangle', 0.38, 0.18, 0.32);
+    }
+
+    // ==========================================================================
+    // FLUXO DO QUIZ
+    // ==========================================================================
+    function updateLiveScore() {
+      let score = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans === questionsData[idx].answer) score++;
+      });
+      document.getElementById('live-score-value').textContent = score;
+    }
+
+    function startQuiz() {
+      initAudio();
+      playTone(440, 'sine', 0.1, 0.08);
+      isReviewMode = false;
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.getElementById('live-score-pill').classList.remove('hidden');
+      currentIndex = 0;
+      updateLiveScore();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToHome() {
+      stopConfetti();
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('live-score-pill').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const q = questionsData[currentIndex];
+      const userChoice = userAnswers[currentIndex];
+      const isAnswered = userChoice !== null;
+
+      // Atualiza barra de progresso e etiquetas
+      const badge = document.getElementById('question-theme-badge');
+      badge.textContent = q.theme;
+      badge.className = `inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold ${q.badgeColor}`;
+
+      document.getElementById('question-counter').textContent = `Questão ${currentIndex + 1} de ${questionsData.length}`;
+      const progressPercent = ((currentIndex + 1) / questionsData.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+      // Enunciado
+      document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.question}`;
+
+      // Alternativas
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let baseClasses = 'option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 font-semibold text-sm sm:text-base ';
+        let letterClasses = 'w-9 h-9 rounded-xl flex items-center justify-center font-heading font-bold text-sm sm:text-base shrink-0 ';
+        let statusTag = '';
+
+        if (!isAnswered) {
+          baseClasses += 'bg-white border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 text-slate-800 cursor-pointer';
+          letterClasses += 'bg-slate-100 text-slate-700';
+        } else {
+          if (idx === q.answer) {
+            baseClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm';
+            letterClasses += 'bg-emerald-500 text-white';
+            statusTag = '<span class="ml-auto px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-extrabold text-xs shrink-0">Correta</span>';
+          } else if (idx === userChoice) {
+            baseClasses += 'bg-rose-50 border-rose-500 text-rose-950';
+            letterClasses += 'bg-rose-500 text-white';
+            statusTag = '<span class="ml-auto px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900 font-extrabold text-xs shrink-0">Sua escolha</span>';
+          } else {
+            baseClasses += 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            letterClasses += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span class="${letterClasses}">${letters[idx]}</span>
+          <span class="flex-grow leading-snug">${optText}</span>
+          ${statusTag}
+        `;
+
+        if (!isAnswered) {
+          btn.onclick = () => selectOption(idx);
+        }
+        optionsContainer.appendChild(btn);
+      });
+
+      // Card de feedback imediato
+      const feedbackBox = document.getElementById('feedback-box');
+      if (isAnswered) {
+        feedbackBox.classList.remove('hidden');
+        const isCorrect = userChoice === q.answer;
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExp = document.getElementById('feedback-explanation');
+
+        if (isCorrect) {
+          feedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 bg-emerald-50/90 border-emerald-300 text-emerald-950 animate-pop';
+          feedbackTitle.textContent = 'Muito bem! Você acertou!';
+          feedbackTitle.className = 'font-heading font-bold text-base sm:text-lg mb-1 text-emerald-800';
+        } else {
+          feedbackBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 bg-amber-50/95 border-amber-300 text-amber-950 animate-pop';
+          feedbackTitle.textContent = 'Por que esta é a resposta certa?';
+          feedbackTitle.className = 'font-heading font-bold text-base sm:text-lg mb-1 text-amber-900';
+        }
+        feedbackExp.textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Botões inferiores de navegação
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentIndex === questionsData.length - 1) {
+        nextBtn.textContent = isReviewMode ? 'Voltar ao Resultado' : 'Finalizar Quiz';
+        nextBtn.className = 'px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-sm sm:text-base shadow-md shadow-sky-500/20 transition cursor-pointer';
+      } else {
+        nextBtn.textContent = isAnswered ? 'Próxima Questão →' : 'Próxima / Pular →';
+        nextBtn.className = 'px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold text-sm sm:text-base shadow-md shadow-sky-500/20 transition cursor-pointer';
+      }
+    }
+
+    function selectOption(optionIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = optionIdx;
+      updateLiveScore();
+
+      if (optionIdx === questionsData[currentIndex].answer) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextOrFinish() {
+      if (currentIndex < questionsData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (isReviewMode) {
+        showResults();
+        return;
+      }
+
+      const pendingIndices = [];
+      userAnswers.forEach((ans, idx) => {
+        if (ans === null) pendingIndices.push(idx);
+      });
+
+      if (pendingIndices.length > 0) {
+        const plural = pendingIndices.length > 1;
+        document.getElementById('unanswered-modal-text').textContent =
+          `Você ainda pulou ${pendingIndices.length} ${plural ? 'questões sem responder' : 'questão sem responder'}. Clique em um número abaixo ou revise a primeira questão em branco:`;
+
+        const listContainer = document.getElementById('pending-buttons-list');
+        listContainer.innerHTML = '';
+        pendingIndices.forEach((idx) => {
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.textContent = `Q${idx + 1}`;
+          jumpBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-heading font-bold text-sm transition cursor-pointer';
+          jumpBtn.onclick = () => {
+            document.getElementById('unanswered-modal').classList.add('hidden');
+            currentIndex = idx;
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+          listContainer.appendChild(jumpBtn);
+        });
+
+        document.getElementById('unanswered-modal').classList.remove('hidden');
+      } else {
+        showResults();
+      }
+    }
+
+    function goToFirstUnanswered() {
+      document.getElementById('unanswered-modal').classList.add('hidden');
+      const firstUnanswered = userAnswers.findIndex((ans) => ans === null);
+      if (firstUnanswered !== -1) {
+        currentIndex = firstUnanswered;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function confirmFinishQuiz() {
+      document.getElementById('unanswered-modal').classList.add('hidden');
+      showResults();
+    }
+
+    function showResults() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('live-score-pill').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      let totalCorrect = 0;
+      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const missedItems = [];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questionsData.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          totalCorrect++;
+          themeScores[q.themeId]++;
+        } else {
+          missedItems.push({
+            number: idx + 1,
+            question: `${idx + 1}. ${q.question}`,
+            userAnswerText: userAnswers[idx] !== null
+              ? `${letters[userAnswers[idx]]}) ${q.options[userAnswers[idx]]}`
+              : 'Não respondida (pulada)',
+            correctAnswerText: `${letters[q.answer]}) ${q.options[q.answer]}`,
+            explanation: q.explanation
+          });
+        }
+      });
+
+      const percentage = Math.round((totalCorrect / questionsData.length) * 100);
+      document.getElementById('final-score').textContent = totalCorrect;
+      document.getElementById('final-percentage').textContent = `${percentage}% de acertos`;
+
+      const motBox = document.getElementById('feedback-motivational');
+      if (percentage >= 85) {
+        motBox.className = 'max-w-xl mx-auto mb-7 p-4 rounded-2xl text-sm sm:text-base font-bold bg-emerald-50 border border-emerald-200 text-emerald-900';
+        motBox.textContent = 'Incrível! Você mandou super bem e mostrou que domina os conteúdos de som, luz, calor e os sentidos!';
+      } else if (percentage >= 70) {
+        motBox.className = 'max-w-xl mx-auto mb-7 p-4 rounded-2xl text-sm sm:text-base font-bold bg-sky-50 border border-sky-200 text-sky-900';
+        motBox.textContent = 'Muito bem! Você conquistou uma ótima pontuação! Confira a revisão abaixo para ficar ainda mais fera!';
+      } else {
+        motBox.className = 'max-w-xl mx-auto mb-7 p-4 rounded-2xl text-sm sm:text-base font-bold bg-amber-50 border border-amber-200 text-amber-900';
+        motBox.textContent = 'Bom esforço! Leia com atenção a revisão das questões abaixo e clique em Jogar Novamente para praticar mais!';
+      }
+
+      // Atualiza as 4 barras de desempenho temático
+      for (let t = 1; t <= 4; t++) {
+        const score = themeScores[t];
+        document.getElementById(`theme${t}-score-text`).textContent = `${score}/5`;
+        document.getElementById(`theme${t}-bar`).style.width = `${(score / 5) * 100}%`;
+      }
+
+      // Lista de revisão das questões erradas ou puladas
+      const missedSection = document.getElementById('missed-review-section');
+      const missedList = document.getElementById('missed-list');
+      missedList.innerHTML = '';
+
+      if (missedItems.length > 0) {
+        missedSection.classList.remove('hidden');
+        missedItems.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm';
+          card.innerHTML = `
+            <p class="font-heading font-bold text-slate-900">${item.question}</p>
+            <p class="font-bold text-rose-700">Sua resposta: ${item.userAnswerText}</p>
+            <p class="font-bold text-emerald-700">Resposta certa: ${item.correctAnswerText}</p>
+            <p class="text-slate-600 font-semibold pt-1">${item.explanation}</p>
+          `;
+          missedList.appendChild(card);
+        });
+      } else {
+        missedSection.classList.add('hidden');
+      }
+
+      playFinishFanfare();
+      if (totalCorrect >= 14) {
+        startConfetti();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reviewAnswers() {
+      stopConfetti();
+      isReviewMode = true;
+      currentIndex = 0;
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.getElementById('live-score-pill').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffleQuestions(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function restartQuiz() {
+      stopConfetti();
+      questionsData = shuffleQuestions(baseQuestions);
+      userAnswers = new Array(questionsData.length).fill(null);
+      currentIndex = 0;
+      isReviewMode = false;
+      startQuiz();
+    }
+
+    // ==========================================================================
+    // ANIMAÇÃO DE CONFETES COMEMORATIVOS (PARA >= 14 ACERTOS)
+    // ==========================================================================
+    let confettiAnimId = null;
+    let confettiParticles = [];
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#6854AE', '#AC98DE', '#F2A65A', '#FCE6D0'];
+      confettiParticles = [];
+
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          rotation: Math.random() * 360,
+          rotSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotation += p.rotSpeed;
+          if (p.y > canvas.height) {
+            p.y = -12;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      }
+
+      animateConfetti();
+      setTimeout(stopConfetti, 6000);
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
