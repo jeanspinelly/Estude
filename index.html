@@ -268,19 +268,17 @@ body.pdf-open #inner .learning-step .material,body.pdf-open #inner .learning-ste
 
 }
 </style><style>
-#pdfViewer.pdf-zoom-enabled .pdf-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
-#pdfViewer.pdf-zoom-enabled .pdf-brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdfViewer.pdf-zoom-enabled .pdf-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+#pdfViewer.pdf-zoom-enabled .pdf-brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 #pdfViewer.pdf-zoom-enabled .pdf-bar a{justify-self:end;margin-left:0}
 #pdfViewer .pdf-zoom-tools{display:flex;align-items:center;gap:3px}
-#pdfViewer .pdf-zoom-tools button{display:grid;place-items:center;padding:0;border-radius:6px;min-width:32px;height:32px;font-size:20px;line-height:1;touch-action:manipulation}
+#pdfViewer .pdf-zoom-tools button{display:grid;place-items:center;padding:0;border-radius:6px;min-width:32px;height:34px;font-size:20px;line-height:1;touch-action:manipulation}
 #pdfViewer .pdf-zoom-tools .pdf-zoom-value{min-width:49px;padding:0 4px;font-size:12px;font-variant-numeric:tabular-nums}
 #pdfViewer .pdf-zoom-tools button:disabled{opacity:.38;cursor:default}
 #pdfViewer .pdf-zoom-tools button:focus-visible{outline:2px solid #3455f5;outline-offset:2px}
-body.pdf-open #pdfViewer .pdf-zoom-area{overflow:auto;touch-action:none;overflow-anchor:none;scrollbar-gutter:stable}
+body.pdf-open #pdfViewer .pdf-zoom-area{overflow:auto;touch-action:none;overflow-anchor:none}
 #pdfViewer .pdf-zoom-area .pdf-sheet{max-width:none;width:var(--pdf-page-width);margin:0 auto 14px;user-select:none;-webkit-user-select:none}
 #pdfViewer .pdf-zoom-area canvas{pointer-events:none}
-@media(pointer:fine){#pdfViewer .pdf-zoom-area.is-enlarged{cursor:grab}#pdfViewer .pdf-zoom-area.is-dragging{cursor:grabbing}}
-@media(max-width:560px){#pdfViewer.pdf-zoom-enabled .pdf-bar{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}#pdfViewer .pdf-prefix{display:none}#pdfViewer.pdf-zoom-enabled .pdf-brand{font-size:13px}#pdfViewer .pdf-zoom-tools button{min-width:30px;height:34px}#pdfViewer .pdf-zoom-tools .pdf-zoom-value{min-width:47px}}
 </style>
 </head><body><header><div class="brand" aria-label="Estudê"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#3455F5"><rect x="0" y="0" width="14" height="14" rx="3"/><rect x="17" y="18" width="21" height="22" rx="4"/><rect x="36" y="48" width="10" height="10" rx="2"/></g><g fill="#FF625F"><rect x="19" y="0" width="16" height="15" rx="3"/><rect x="0" y="18" width="14" height="20" rx="3"/><rect x="42" y="28" width="18" height="17" rx="3"/><rect x="16" y="44" width="17" height="14" rx="3"/></g><g fill="#A9C7FF"><rect x="42" y="0" width="15" height="15" rx="3"/><rect x="40" y="17" width="10" height="9" rx="2"/><rect x="0" y="42" width="13" height="16" rx="3"/><rect x="49" y="48" width="11" height="10" rx="2"/></g></svg><div>Estud<span>ê</span></div></div><div class="actions"><button class="icon" id="search" aria-label="Pesquisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button class="icon" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header><main><nav id="nav" hidden><button onclick="go('')">Início</button><button onclick="show('Sobre o Estudê','Portal de materiais gratuitos para os anos iniciais do Ensino Fundamental.')">Sobre</button><button onclick="go('guia')">Guia para os pais</button></nav><div id="searchbox" hidden><input id="query" placeholder="Pesquisar assunto, disciplina ou ano" aria-label="Pesquisar materiais"><div id="searchresult" aria-live="polite">Digite um assunto, disciplina ou ano escolar.</div></div><div id="home"><section class="hero"><div class="hero-copy"><h1>Estude. Pratique. <span>Aprenda.</span></h1><p>Aprender pode ser mais simples e divertido.</p></div><svg class="hero-art" viewBox="0 0 150 130" aria-hidden="true"><circle cx="75" cy="65" r="55" fill="#E4EAFF"/><g transform="rotate(-12 65 65)"><rect x="34" y="25" width="65" height="83" rx="9" fill="#3455F5"/><rect x="43" y="32" width="49" height="68" rx="4" fill="white"/><path d="M52 46h30M52 59h30M52 72h30M52 85h21" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/><path d="M30 40h12M30 55h12M30 70h12M30 85h12" stroke="#18264B" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(29 106 65)"><rect x="100" y="27" width="13" height="70" rx="3" fill="#FF625F"/><path d="M100 97l6.5 15 6.5-15" fill="#18264B"/><rect x="100" y="27" width="13" height="11" rx="2" fill="#FFCECA"/></g><path d="M124 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FF625F"/><circle cx="14" cy="93" r="4" fill="#FF625F"/></svg></section><h2>Escolha seu ano escolar</h2><section class="years"><button class="tile" onclick="homeYear(2)" aria-pressed="false"><div><strong>2º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2Zm0 0v14"/></svg></button><button class="tile" onclick="homeYear(3)" aria-pressed="false"><div><strong>3º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="17" rx="3"/><path d="M9 5V4a3 3 0 0 1 6 0v1M5 12h14M9 16h6v4H9z"/></svg></button></section><section id="home-discipline"><label for="home-subject">O que vamos estudar?</label><select id="home-subject" disabled onchange="if(this.value!==''){studyChoose(selectedHomeYear,Number(this.value));this.value=''}"><option value="">Selecione primeiro o ano escolar</option></select></section><div id="resume-study" hidden></div><h2>Como você aprende no Estudê</h2><section class="methodology" aria-label="Etapas da aprendizagem"><div class="method-step"><svg viewBox="0 0 80 70"><path d="M40 35L13 12M40 35L67 12M40 35L13 58M40 35L67 58" stroke="#3455F5" stroke-width="4"/><g fill="#A9C7FF"><rect x="1" y="3" width="24" height="18" rx="5"/><rect x="55" y="3" width="24" height="18" rx="5"/><rect x="1" y="49" width="24" height="18" rx="5"/><rect x="55" y="49" width="24" height="18" rx="5"/></g><rect x="25" y="24" width="30" height="22" rx="6" fill="#FF625F"/></svg><strong>Estude</strong><span>Mapas mentais</span></div><div class="method-step"><svg viewBox="0 0 80 70"><path d="M12 8h56q7 0 7 7v34q0 7-7 7H39L24 66V56H12q-7 0-7-7V15q0-7 7-7Z" fill="#E4EAFF" stroke="#3455F5" stroke-width="4"/><path d="M30 24q0-9 10-9t10 9q0 5-6 9t-4 8" fill="none" stroke="#D94343" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="48" r="3" fill="#D94343"/></svg><strong>Pratique</strong><span>Quizzes</span></div><div class="method-step"><svg viewBox="0 0 80 70" fill="none"><rect x="12" y="3" width="56" height="64" rx="8" stroke="#3455F5" stroke-width="4"/><path d="m21 19 5 5 9-11m-14 25 5 5 9-11m-14 25 5 5 9-11" stroke="#FF625F" stroke-width="4" stroke-linecap="round"/><path d="M42 20h16M42 39h16M42 58h16" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/></svg><strong>Aprenda</strong><span>Simulados</span></div></section><button class="guide-link" onclick="go('guia')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg><span><b>Guia para os pais</b><small>Acompanhe a aprendizagem.</small></span><span class="guide-arrow" aria-hidden="true">›</span></button></div><section id="inner" class="inner" hidden></section><section id="panel" hidden aria-live="polite"></section></main><footer aria-hidden="true"><i></i><i></i><i></i><i></i></footer><script>
 const home=document.getElementById('home'),inner=document.getElementById('inner'),panel=document.getElementById('panel');
@@ -413,118 +411,113 @@ const previousHomeYear=readStudy('estude:home-year');if([2,3].includes(previousH
 
 let pdfZoomCleanup=null;
 function enablePdfZoom(v,area){
+  const mobile=matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
+  let destroy=null;
+  function sync(){
+    if(mobile.matches&&!destroy)destroy=mountMobileZoom(v,area);
+    else if(!mobile.matches&&destroy){destroy();destroy=null;}
+  }
+  sync();
+  mobile.addEventListener('change',sync);
+  pdfZoomCleanup=()=>{mobile.removeEventListener('change',sync);if(destroy)destroy();};
+}
+function mountMobileZoom(v,area){
   v.classList.add('pdf-zoom-enabled');
-  v.querySelector('.pdf-brand').innerHTML='<span class="pdf-prefix">3. Aprenda · </span>Simulado';
+  const brand=v.querySelector('.pdf-brand'),originalBrand=brand.textContent;
+  brand.textContent='Simulado';
   const tools=document.createElement('div');
   tools.className='pdf-zoom-tools';
   tools.setAttribute('role','group');tools.setAttribute('aria-label','Ampliação da prova');
   tools.innerHTML='<button type="button" aria-label="Diminuir zoom" title="Diminuir zoom">−</button><button type="button" class="pdf-zoom-value" aria-label="Restaurar zoom" title="Restaurar tamanho">100%</button><button type="button" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>';
   v.querySelector('.pdf-bar a').before(tools);
   const [minus,reset,plus]=tools.querySelectorAll('button');
-  const sheets=[...area.querySelectorAll('.pdf-sheet')];
-  const pointers=new Map();
-  const limit=(x,min,max)=>Math.max(min,Math.min(max,x));
-  let zoom=1,fit=0,gesture=null,lastTap=null,frame=0;
-  const getFit=()=>{const css=getComputedStyle(area);return Math.max(1,Math.min(850,area.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)));};
+  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  let z=1,fit=0,gesture=null,lastTap=null,raf=0;
+  const point=t=>({x:t.clientX,y:t.clientY});
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const middle=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const getFit=()=>{const c=getComputedStyle(area);return Math.max(1,Math.min(850,area.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)));};
   const center=()=>{const r=area.getBoundingClientRect();return {x:r.left+area.clientWidth/2,y:r.top+area.clientHeight/2};};
   function update(){
-    area.style.setProperty('--pdf-page-width',(fit*zoom)+'px');
-    area.classList.toggle('is-enlarged',zoom>1.001);
-    reset.textContent=Math.round(zoom*100)+'%';
-    reset.setAttribute('aria-label','Zoom '+Math.round(zoom*100)+'%. Restaurar tamanho');
-    minus.disabled=zoom<=1.001;plus.disabled=zoom>=2.999;
+    area.style.setProperty('--pdf-page-width',(fit*z)+'px');
+    reset.textContent=Math.round(z*100)+'%';
+    reset.setAttribute('aria-label','Zoom '+Math.round(z*100)+'%. Restaurar tamanho');
+    minus.disabled=z<=1.001;plus.disabled=z>=2.999;
   }
-  function magnify(next,from=center(),to=from,newFit=fit){
-    next=limit(next,1,3);
-    // Keep the point on the PDF under the gesture (including between pages).
+  function magnify(value,from=center(),to=from,newFit=fit){
+    // Recalculate the available pages on every gesture, even during PDF loading.
     let anchor=null,best=Infinity;
-    for(const sheet of sheets){
+    for(const sheet of area.querySelectorAll('.pdf-sheet')){
       const r=sheet.getBoundingClientRect();
-      const distance=Math.max(r.top-from.y,from.y-r.bottom,0);
-      if(distance<best){best=distance;anchor={sheet,x:(from.x-r.left)/r.width,y:(from.y-r.top)/r.height};}
-      if(distance===0)break;
+      if(!r.width||!r.height)continue;
+      const d=Math.max(r.top-from.y,from.y-r.bottom,0);
+      if(d<best){best=d;anchor={sheet,x:(from.x-r.left)/r.width,y:(from.y-r.top)/r.height};}
+      if(d===0)break;
     }
-    zoom=next;fit=newFit;update();
+    z=clamp(value,1,3);fit=newFit;update();
     if(anchor){const r=anchor.sheet.getBoundingClientRect();area.scrollLeft+=r.left+anchor.x*r.width-to.x;area.scrollTop+=r.top+anchor.y*r.height-to.y;}
   }
-  function stopMomentum(){cancelAnimationFrame(frame);frame=0;}
-  function change(next,point=center()){stopMomentum();magnify(next,point);}
-  const step=dir=>change(Math.round((zoom+dir*.25)*100)/100);
-  minus.onclick=()=>step(-1);plus.onclick=()=>step(1);reset.onclick=()=>change(1);
+  const halt=()=>{cancelAnimationFrame(raf);raf=0;};
+  const change=(value,p=center())=>{halt();magnify(value,p);};
+  minus.onclick=()=>change(z-.25);plus.onclick=()=>change(z+.25);reset.onclick=()=>change(1);
   area.classList.add('pdf-zoom-area');fit=getFit();update();
-  const resize=new ResizeObserver(()=>{const width=getFit();if(Math.abs(width-fit)>.5)magnify(zoom,center(),center(),width);});
-  resize.observe(area);
-  area.addEventListener('wheel',e=>{
-    if(!e.ctrlKey&&!e.metaKey)return;
-    e.preventDefault();change(zoom*Math.exp(-e.deltaY*.005),{x:e.clientX,y:e.clientY});
-  },{passive:false});
-  area.addEventListener('keydown',e=>{
-    if(['+','=','-','−','0'].includes(e.key)){e.preventDefault();e.key==='0'?change(1):step(['-','−'].includes(e.key)?-1:1);}
-  });
-  const point=e=>({x:e.clientX,y:e.clientY});
-  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
-  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const pair=()=>[...pointers.values()].slice(0,2);
-  const toggle=p=>change(zoom>1.05?1:2,p);
-  area.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'&&e.button!==0)return;
-    // Do not replace native interactions with the scrollbar.
-    const r=area.getBoundingClientRect();
-    if(e.clientX>=r.left+area.clientWidth||e.clientY>=r.top+area.clientHeight)return;
-    stopMomentum();
-    const p=point(e);pointers.set(e.pointerId,p);
-    area.setPointerCapture(e.pointerId);
-    if(pointers.size===1)gesture={start:p,last:p,at:performance.now(),vx:0,vy:0,moved:false,multi:false,type:e.pointerType};
-    else if(gesture){gesture.multi=true;gesture.moved=true;}
-    if(e.pointerType==='mouse'&&zoom>1)area.classList.add('is-dragging');
-  });
-  area.addEventListener('pointermove',e=>{
-    if(!pointers.has(e.pointerId)||!gesture)return;
-    const before=pair(),p=point(e);pointers.set(e.pointerId,p);
-    if(pointers.size>=2){
-      const after=pair();const ratio=distance(after[0],after[1])/Math.max(1,distance(before[0],before[1]));
-      magnify(zoom*ratio,mid(before[0],before[1]),mid(after[0],after[1]));
-      gesture.multi=true;gesture.moved=true;gesture.vx=gesture.vy=0;return;
+  const ro=new ResizeObserver(()=>{const next=getFit();if(Math.abs(next-fit)>.5)magnify(z,center(),center(),next);});ro.observe(area);
+  const touchOptions={passive:false};
+  function start(e){
+    halt();if(e.cancelable)e.preventDefault();
+    if(e.touches.length>=2){
+      const a=point(e.touches[0]),b=point(e.touches[1]);
+      gesture={mode:'pinch',mid:middle(a,b),distance:Math.max(1,dist(a,b)),multi:true};lastTap=null;
+    }else if(e.touches.length===1){
+      const p=point(e.touches[0]);gesture={mode:'pan',start:p,prev:p,time:performance.now(),vx:0,vy:0,moved:false,multi:false};
     }
-    if(distance(p,gesture.start)>5)gesture.moved=true;
-    const now=performance.now(),dt=Math.max(8,now-gesture.at);
-    if(gesture.moved&&(e.pointerType!=='mouse'||zoom>1)){
-      const x=gesture.last.x-p.x,y=gesture.last.y-p.y;
-      area.scrollLeft+=x;area.scrollTop+=y;gesture.vx=x/dt;gesture.vy=y/dt;
+  }
+  function move(e){
+    if(e.cancelable)e.preventDefault();
+    if(!gesture)return;
+    if(e.touches.length>=2){
+      const a=point(e.touches[0]),b=point(e.touches[1]),m=middle(a,b),d=Math.max(1,dist(a,b));
+      if(gesture.mode==='pinch')magnify(z*d/gesture.distance,gesture.mid,m);
+      gesture={mode:'pinch',mid:m,distance:d,multi:true};lastTap=null;return;
     }
-    gesture.last=p;gesture.at=now;
-  });
-  function finish(e,cancelled=false){
-    if(!pointers.has(e.pointerId))return;
-    pointers.delete(e.pointerId);
-    if(pointers.size){if(gesture){const p=pair()[0];gesture.last=p;gesture.start=p;gesture.at=performance.now();gesture.vx=gesture.vy=0;}return;}
-    area.classList.remove('is-dragging');
-    const g=gesture;gesture=null;if(!g||cancelled){lastTap=null;return;}
-    const now=performance.now(),p=point(e);
-    if(!g.moved&&!g.multi&&distance(p,g.start)<10){
-      if(lastTap&&now-lastTap.at<330&&distance(p,lastTap.p)<35){lastTap=null;toggle(p);}else lastTap={at:now,p};
-    }else{lastTap=null;
-      // Preserve a natural fling when scrolling with one finger.
-      if(g.type==='touch'&&!g.multi&&now-g.at<90){
-        let vx=limit(g.vx,-2.8,2.8),vy=limit(g.vy,-2.8,2.8),prev=now;
-        const glide=t=>{const dt=Math.min(32,t-prev);prev=t;const x=area.scrollLeft,y=area.scrollTop;
-          area.scrollLeft+=vx*dt;area.scrollTop+=vy*dt;
-          if(area.scrollLeft===x)vx=0;if(area.scrollTop===y)vy=0;
-          vx*=Math.pow(.94,dt/16);vy*=Math.pow(.94,dt/16);
-          if(Math.abs(vx)+Math.abs(vy)>.035)frame=requestAnimationFrame(glide);else frame=0;};
-        frame=requestAnimationFrame(glide);
+    if(e.touches.length!==1)return;
+    const p=point(e.touches[0]),now=performance.now();
+    if(gesture.mode!=='pan'){gesture={mode:'pan',start:p,prev:p,time:now,vx:0,vy:0,moved:true,multi:true};return;}
+    const dt=Math.max(8,now-gesture.time),dx=gesture.prev.x-p.x,dy=gesture.prev.y-p.y;
+    if(dist(gesture.start,p)>4)gesture.moved=true;
+    if(gesture.moved){area.scrollLeft+=dx;area.scrollTop+=dy;gesture.vx=dx/dt;gesture.vy=dy/dt;}
+    gesture.prev=p;gesture.time=now;
+  }
+  function end(e){
+    if(e.cancelable)e.preventDefault();
+    if(!gesture)return;
+    if(e.touches.length>=2){start(e);return;}
+    if(e.touches.length===1){const p=point(e.touches[0]);gesture={mode:'pan',start:p,prev:p,time:performance.now(),vx:0,vy:0,moved:true,multi:true};return;}
+    const g=gesture;gesture=null;const now=performance.now();
+    if(g.mode==='pan'&&!g.moved&&!g.multi){
+      const p=point(e.changedTouches[0]);
+      if(lastTap&&now-lastTap.time<340&&dist(lastTap.p,p)<35){lastTap=null;change(z>1.05?1:2,p);}else lastTap={p,time:now};
+    }else{
+      lastTap=null;
+      if(g.mode==='pan'&&now-g.time<100){
+        let vx=clamp(g.vx,-2.8,2.8),vy=clamp(g.vy,-2.8,2.8),previous=now;
+        const glide=t=>{const dt=Math.min(32,t-previous);previous=t;const x=area.scrollLeft,y=area.scrollTop;area.scrollLeft+=vx*dt;area.scrollTop+=vy*dt;if(area.scrollLeft===x)vx=0;if(area.scrollTop===y)vy=0;vx*=Math.pow(.94,dt/16);vy*=Math.pow(.94,dt/16);if(Math.abs(vx)+Math.abs(vy)>.035)raf=requestAnimationFrame(glide);else raf=0;};
+        raf=requestAnimationFrame(glide);
       }
     }
   }
-  area.addEventListener('pointerup',e=>finish(e));
-  area.addEventListener('pointercancel',e=>finish(e,true));
-  area.addEventListener('lostpointercapture',e=>finish(e,true));
-  pdfZoomCleanup=()=>{stopMomentum();resize.disconnect();pointers.clear();};
+  function cancel(){gesture=null;lastTap=null;halt();}
+  area.addEventListener('touchstart',start,touchOptions);
+  area.addEventListener('touchmove',move,touchOptions);
+  area.addEventListener('touchend',end,touchOptions);
+  area.addEventListener('touchcancel',cancel,touchOptions);
+  // Buttons work as a fallback if the device does not support multi-touch.
+  return ()=>{halt();ro.disconnect();area.removeEventListener('touchstart',start);area.removeEventListener('touchmove',move);area.removeEventListener('touchend',end);area.removeEventListener('touchcancel',cancel);area.classList.remove('pdf-zoom-area');area.style.removeProperty('--pdf-page-width');v.classList.remove('pdf-zoom-enabled');brand.textContent=originalBrand;tools.remove();area.scrollLeft=0;};
 }
 
 let pdfGeneration=0,pdfTask=null,pdfLibrary=null;
 function closePdf(){if(pdfZoomCleanup){pdfZoomCleanup();pdfZoomCleanup=null;}pdfGeneration++;if(pdfTask){pdfTask.destroy().catch(()=>{});pdfTask=null}const v=document.getElementById('pdfViewer');if(v)v.remove();const mount=document.getElementById('pdfMount');if(mount)mount.hidden=true;document.documentElement.classList.remove('pdf-open');document.body.classList.remove('pdf-open');}
-async function showPdf(m,root,n,d,tab){closePdf();const token=pdfGeneration;const v=document.createElement('section');v.id='pdfViewer';v.setAttribute('aria-label','Visualizador de PDF');v.innerHTML=`<div class="pdf-bar"><button type="button" aria-label="Voltar aos materiais">Fechar</button><div class="pdf-brand">${tab==='prova'?'Simulado':'Mapa mental'}</div><a download target="_blank" rel="noopener">↓ Baixar PDF</a></div><div class="pdf-label"></div><div class="pdf-scroll" tabindex="0"><div class="pdf-message" role="status">Carregando documento…</div></div>`;if(tab==='prova'){v.querySelector('button').remove();v.querySelector('.pdf-brand').textContent='3. Aprenda · Simulado';}else{v.querySelector('button').onclick=()=>{closePdf();go(root)};}v.querySelector('a').href=m.file;v.querySelector('.pdf-label').textContent=(tab==='prova'?'Simulado':'Mapa mental')+' · '+subjects[d]+' – '+n+'º ano';const mount=document.getElementById('pdfMount');mount.hidden=false;mount.append(v);document.documentElement.classList.add('pdf-open');document.body.classList.add('pdf-open');const area=v.querySelector('.pdf-scroll');try{if(!pdfLibrary)pdfLibrary=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').catch(e=>{pdfLibrary=null;throw e});const lib=await pdfLibrary;if(token!==pdfGeneration)return;lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';pdfTask=lib.getDocument(new URL(m.file,location.href).href);const doc=await pdfTask.promise;if(token!==pdfGeneration)return;area.replaceChildren();for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);if(token!==pdfGeneration)return;const sheet=document.createElement('div');sheet.className='pdf-sheet';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Página '+i);sheet.append(canvas);area.append(sheet);const base=page.getViewport({scale:1});const scale=Math.min(3,Math.max(1.5,850/base.width*Math.min(devicePixelRatio||1,2),tab==='prova'?Math.min(850,area.clientWidth)*3/base.width:0));const viewport=page.getViewport({scale});canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;if(token!==pdfGeneration)return;}if(tab==='prova')enablePdfZoom(v,area);}catch(e){if(token!==pdfGeneration)return;area.replaceChildren();const msg=document.createElement('div');msg.className='pdf-message';msg.textContent='Não foi possível visualizar o PDF. ';const a=document.createElement('a');a.href=m.file;a.target='_blank';a.rel='noopener';a.textContent='Abrir PDF original';msg.append(a);area.append(msg);}}
+async function showPdf(m,root,n,d,tab){closePdf();const token=pdfGeneration;const v=document.createElement('section');v.id='pdfViewer';v.setAttribute('aria-label','Visualizador de PDF');v.innerHTML=`<div class="pdf-bar"><button type="button" aria-label="Voltar aos materiais">Fechar</button><div class="pdf-brand">${tab==='prova'?'Simulado':'Mapa mental'}</div><a download target="_blank" rel="noopener">↓ Baixar PDF</a></div><div class="pdf-label"></div><div class="pdf-scroll" tabindex="0"><div class="pdf-message" role="status">Carregando documento…</div></div>`;if(tab==='prova'){v.querySelector('button').remove();v.querySelector('.pdf-brand').textContent='3. Aprenda · Simulado';}else{v.querySelector('button').onclick=()=>{closePdf();go(root)};}v.querySelector('a').href=m.file;v.querySelector('.pdf-label').textContent=(tab==='prova'?'Simulado':'Mapa mental')+' · '+subjects[d]+' – '+n+'º ano';const mount=document.getElementById('pdfMount');mount.hidden=false;mount.append(v);document.documentElement.classList.add('pdf-open');document.body.classList.add('pdf-open');const area=v.querySelector('.pdf-scroll');try{if(!pdfLibrary)pdfLibrary=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').catch(e=>{pdfLibrary=null;throw e});const lib=await pdfLibrary;if(token!==pdfGeneration)return;lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';pdfTask=lib.getDocument(new URL(m.file,location.href).href);const doc=await pdfTask.promise;if(token!==pdfGeneration)return;area.replaceChildren();for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);if(token!==pdfGeneration)return;const sheet=document.createElement('div');sheet.className='pdf-sheet';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Página '+i);sheet.append(canvas);area.append(sheet);const base=page.getViewport({scale:1});const scale=Math.min(3,Math.max(1.5,850/base.width*Math.min(devicePixelRatio||1,2)));const viewport=page.getViewport({scale});canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);if(i===1&&tab==='prova')enablePdfZoom(v,area);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;if(token!==pdfGeneration)return;}}catch(e){if(token!==pdfGeneration)return;if(pdfZoomCleanup){pdfZoomCleanup();pdfZoomCleanup=null;}area.replaceChildren();const msg=document.createElement('div');msg.className='pdf-message';msg.textContent='Não foi possível visualizar o PDF. ';const a=document.createElement('a');a.href=m.file;a.target='_blank';a.rel='noopener';a.textContent='Abrir PDF original';msg.append(a);area.append(msg);}}
 const renderBeforePdf=render;render=function(){closePdf();renderBeforePdf();};
 window.addEventListener('hashchange',render);render();
 </script><script>(()=>{const old=document.getElementById('nav');old.outerHTML="<div id=\"menuShade\"></div><nav id=\"nav\" hidden aria-label=\"Menu de navegação\"><div class=\"drawer-head\">Menu<button id=\"drawerClose\" aria-label=\"Fechar menu\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12M18 6 6 18\"/></svg></button></div><button id=\"drawerHome\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 10 9-7 9 7v10H3zM9 20v-7h6v7\"/></svg>Início</button><button id=\"drawerAbout\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10h.01\"/></svg>Sobre o Estudê</button><button id=\"drawerGuide\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"3\"/><path d=\"M3 20v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2\"/></svg>Orientações aos pais</button><button id=\"drawerShare\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m9 11 6-4m-6 6 6 4\"/></svg>Compartilhar</button><button id=\"drawerContact\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 6 9 7 9-7\"/></svg>Contato</button><div class=\"drawer-foot\">Estude. Pratique. Aprenda.</div></nav>";const nav=document.getElementById('nav'),shade=document.getElementById('menuShade'),trigger=document.getElementById('menu');document.body.append(shade,nav);nav.hidden=false;nav.inert=true;trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','nav');function close(focus=true){nav.classList.remove('open');shade.classList.remove('open');nav.inert=true;document.body.classList.remove('drawer-open');trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()}function open(){document.getElementById('searchbox').hidden=true;document.getElementById('drawerHome').hidden=!location.hash.slice(1);nav.hidden=false;nav.inert=false;nav.classList.add('open');shade.classList.add('open');document.body.classList.add('drawer-open');trigger.setAttribute('aria-expanded','true');document.getElementById('drawerClose').focus()}trigger.onclick=()=>nav.classList.contains('open')?close():open();shade.onclick=()=>close();document.getElementById('drawerClose').onclick=()=>close();document.addEventListener('keydown',e=>{if(!nav.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const b=[...nav.querySelectorAll('button:not([hidden])')];if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===b.at(-1)){e.preventDefault();b[0].focus()}}});window.addEventListener('hashchange',()=>close(false));const action=(id,fn)=>document.getElementById(id).onclick=()=>{close(false);fn()};action('drawerHome',()=>go(''));action('drawerGuide',()=>go('guia'));action('drawerAbout',()=>{aboutReturn=location.hash.slice(1)==='sobre'?'':location.hash.slice(1);go('sobre')});action('drawerContact',()=>{show('Contato','Canal de contato em breve.');document.getElementById('panel').scrollIntoView({block:'nearest'})});action('drawerShare',async()=>{const url=new URL(location.pathname,location.origin).href;try{if(navigator.share){await navigator.share({title:'Estudê',text:'Materiais gratuitos para estudar.',url});return}await navigator.clipboard.writeText(url);show('Compartilhar','Link copiado!')}catch(e){if(e.name!=='AbortError')show('Compartilhar',url)}})})();</script><script>
