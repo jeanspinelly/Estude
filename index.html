@@ -332,6 +332,10 @@ body.discipline-open{overflow:hidden}
 #home-discipline-options .discipline-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#EDF1FF;color:#3455F5}
 #home-discipline-options .discipline-icon svg{width:29px;height:29px}
 #home-discipline-options .discipline-arrow{width:18px;height:18px;color:#3455F5}
+/* Mesma gaveta da página inicial; só a seleção interna indica a disciplina atual. */
+#home-discipline-options .discipline-option[aria-current="true"]{background:#EDF1FF;color:#2845CE;border-radius:10px}
+#home-discipline-options .discipline-option[aria-current="true"] .discipline-icon{background:#DCE6FF}
+
 @keyframes discipline-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){
  #home-discipline{inset:auto 0 0;margin:0;width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px 24px 0 0;border-width:1px 0 0}
@@ -357,13 +361,54 @@ body.discipline-open{overflow:hidden}
  #inner:has(> .bibliography){margin-top:max(0px,calc((100vh - 64px - clamp(12px,2vh,24px) - 520px)/2));margin-top:max(0px,calc((100dvh - 64px - clamp(12px,2vh,24px) - 520px)/2));}
 }
 </style>
-</head><body><header><div class="brand" aria-label="Estudê"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#3455F5"><rect x="0" y="0" width="14" height="14" rx="3"/><rect x="17" y="18" width="21" height="22" rx="4"/><rect x="36" y="48" width="10" height="10" rx="2"/></g><g fill="#FF625F"><rect x="19" y="0" width="16" height="15" rx="3"/><rect x="0" y="18" width="14" height="20" rx="3"/><rect x="42" y="28" width="18" height="17" rx="3"/><rect x="16" y="44" width="17" height="14" rx="3"/></g><g fill="#A9C7FF"><rect x="42" y="0" width="15" height="15" rx="3"/><rect x="40" y="17" width="10" height="9" rx="2"/><rect x="0" y="42" width="13" height="16" rx="3"/><rect x="49" y="48" width="11" height="10" rx="2"/></g></svg><div>Estud<span>ê</span></div></div><div class="actions"><button class="icon" id="search" aria-label="Pesquisar assunto, disciplina ou ano escolar" aria-controls="searchbox" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button class="icon" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header><main><nav id="nav" hidden><button onclick="go('')">Início</button><button onclick="show('Sobre o Estudê','Portal de materiais gratuitos para os anos iniciais do Ensino Fundamental.')">Sobre</button><button onclick="go('guia')">Guia para os pais</button></nav><div id="searchbox" hidden><input id="query" placeholder="Pesquisar assunto, disciplina ou ano" aria-label="Pesquisar materiais"><div id="searchresult" aria-live="polite">Digite um assunto, disciplina ou ano escolar.</div></div><div id="home"><section class="hero"><div class="hero-copy"><h1>Estude. Pratique. <span>Aprenda.</span></h1><p>Aprender pode ser mais simples e divertido.</p></div><svg class="hero-art" viewBox="0 0 150 130" aria-hidden="true"><circle cx="75" cy="65" r="55" fill="#E4EAFF"/><g transform="rotate(-12 65 65)"><rect x="34" y="25" width="65" height="83" rx="9" fill="#3455F5"/><rect x="43" y="32" width="49" height="68" rx="4" fill="white"/><path d="M52 46h30M52 59h30M52 72h30M52 85h21" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/><path d="M30 40h12M30 55h12M30 70h12M30 85h12" stroke="#18264B" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(29 106 65)"><rect x="100" y="27" width="13" height="70" rx="3" fill="#FF625F"/><path d="M100 97l6.5 15 6.5-15" fill="#18264B"/><rect x="100" y="27" width="13" height="11" rx="2" fill="#FFCECA"/></g><path d="M124 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FF625F"/><circle cx="14" cy="93" r="4" fill="#FF625F"/></svg></section><h2 id="home-year-heading" aria-live="polite">Escolha o ano escolar</h2><section class="years" aria-labelledby="home-year-heading"><button class="tile" data-year="2" onclick="homeYear(2,true)" aria-pressed="false" aria-controls="home-discipline" aria-haspopup="dialog"><div><strong>2º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2Zm0 0v14"/></svg></button><button class="tile" data-year="3" onclick="homeYear(3,true)" aria-pressed="false" aria-controls="home-discipline" aria-haspopup="dialog"><div><strong>3º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="17" rx="3"/><path d="M9 5V4a3 3 0 0 1 6 0v1M5 12h14M9 16h6v4H9z"/></svg></button></section><div id="resume-study" hidden></div><h2>Como você aprende no Estudê</h2><section class="methodology" aria-label="Etapas da aprendizagem"><div class="method-step"><svg viewBox="0 0 80 70"><path d="M40 35L13 12M40 35L67 12M40 35L13 58M40 35L67 58" stroke="#3455F5" stroke-width="4"/><g fill="#A9C7FF"><rect x="1" y="3" width="24" height="18" rx="5"/><rect x="55" y="3" width="24" height="18" rx="5"/><rect x="1" y="49" width="24" height="18" rx="5"/><rect x="55" y="49" width="24" height="18" rx="5"/></g><rect x="25" y="24" width="30" height="22" rx="6" fill="#FF625F"/></svg><strong>Estude</strong><span>Mapas mentais</span></div><div class="method-step"><svg viewBox="0 0 80 70"><path d="M12 8h56q7 0 7 7v34q0 7-7 7H39L24 66V56H12q-7 0-7-7V15q0-7 7-7Z" fill="#E4EAFF" stroke="#3455F5" stroke-width="4"/><path d="M30 24q0-9 10-9t10 9q0 5-6 9t-4 8" fill="none" stroke="#D94343" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="48" r="3" fill="#D94343"/></svg><strong>Pratique</strong><span>Quizzes</span></div><div class="method-step"><svg viewBox="0 0 80 70" fill="none"><rect x="12" y="3" width="56" height="64" rx="8" stroke="#3455F5" stroke-width="4"/><path d="m21 19 5 5 9-11m-14 25 5 5 9-11m-14 25 5 5 9-11" stroke="#FF625F" stroke-width="4" stroke-linecap="round"/><path d="M42 20h16M42 39h16M42 58h16" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/></svg><strong>Aprenda</strong><span>Simulados</span></div></section><button class="guide-link" onclick="go('guia')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg><span><b>Guia para os pais</b><small>Estude com seu filho e acompanhe a aprendizagem.</small></span><span class="guide-arrow" aria-hidden="true">›</span></button><a class="bibliography-link" href="#referencias">Referências bibliográficas</a></div><section id="inner" class="inner" hidden></section><section id="panel" hidden aria-live="polite"></section></main><footer aria-hidden="true"><i></i><i></i><i></i><i></i></footer><dialog id="home-discipline" aria-labelledby="home-discipline-title" aria-describedby="home-discipline-year">
+<style id="estude-content-list-dialog">
+/* Campo fechado compacto; lista aberta personalizada, independente do seletor nativo do Android. */
+#inner #study-disc,body.pdf-open #inner #study-disc,#inner #study-unit,body.pdf-open #inner #study-unit{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13.5px;font-weight:400;line-height:19.5px;text-align:left;cursor:pointer}
+#inner #study-disc span,#inner #study-unit span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inner #study-disc svg,#inner #study-unit svg{width:14px;height:14px;flex:none}
+#inner #study-disc,body.pdf-open #inner #study-disc{font-size:15px}
+#inner #study-unit:disabled{cursor:default;opacity:.65}
+#inner .learning-switch>div{min-width:0}
+#study-content-dialog{position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid #DCE4FF;border-radius:22px;background:#fff;color:#18264B;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 16px 54px #18264B33}
+#study-content-dialog:not([open]){display:none}
+#study-content-dialog[open]{animation:discipline-enter .18s ease-out}
+#study-content-dialog::backdrop{background:rgba(24,38,75,.42)}
+body.content-picker-open{overflow:hidden}
+#study-content-dialog .content-sheet{padding:22px 22px 16px}
+#study-content-dialog .content-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#study-content-context{margin:0 0 4px;color:#2845CE;font-weight:800;font-size:14px;line-height:1.2}
+#study-content-title{font-size:21px;line-height:1.2;letter-spacing:-.35px;margin:0;color:#18264B;font-weight:800}
+#study-content-close{display:grid;place-items:center;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#EDF1FF;color:#2845CE;padding:0;cursor:pointer}
+#study-content-options{display:flex;flex-direction:column}
+#study-content-options .content-option{display:grid;grid-template-columns:minmax(0,1fr) 22px;align-items:center;gap:12px;min-height:52px;width:100%;padding:12px 4px;border:0;border-radius:0;background:#fff;color:#18264B;font:inherit;font-weight:400;font-size:15px;line-height:1.4;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#study-content-options .content-option+.content-option{border-top:1px solid #E8ECF5}
+#study-content-options .content-option:not([aria-pressed="true"]):hover,#study-content-options .content-option:not([aria-pressed="true"]):active{background:#F6F8FF}
+#study-content-options .content-option[aria-pressed="true"]{color:#2845CE}
+#study-content-options .content-check{width:22px;height:22px;color:#3455F5;visibility:hidden}
+#study-content-options .content-option[aria-pressed="true"] .content-check{visibility:visible}
+@media(max-width:640px){
+ #study-content-dialog{inset:auto 0 0;margin:0;width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px 24px 0 0;border-width:1px 0 0}
+ #study-content-dialog .content-sheet{padding:20px 20px max(16px,env(safe-area-inset-bottom))}
+ #study-content-dialog[open]{animation:discipline-slide .22s ease-out}
+}
+@media(max-width:350px){#study-content-dialog .content-sheet{padding-inline:14px}#study-content-title{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#study-content-dialog[open]{animation:none}}
+</style></head><body><header><div class="brand" aria-label="Estudê"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#3455F5"><rect x="0" y="0" width="14" height="14" rx="3"/><rect x="17" y="18" width="21" height="22" rx="4"/><rect x="36" y="48" width="10" height="10" rx="2"/></g><g fill="#FF625F"><rect x="19" y="0" width="16" height="15" rx="3"/><rect x="0" y="18" width="14" height="20" rx="3"/><rect x="42" y="28" width="18" height="17" rx="3"/><rect x="16" y="44" width="17" height="14" rx="3"/></g><g fill="#A9C7FF"><rect x="42" y="0" width="15" height="15" rx="3"/><rect x="40" y="17" width="10" height="9" rx="2"/><rect x="0" y="42" width="13" height="16" rx="3"/><rect x="49" y="48" width="11" height="10" rx="2"/></g></svg><div>Estud<span>ê</span></div></div><div class="actions"><button class="icon" id="search" aria-label="Pesquisar assunto, disciplina ou ano escolar" aria-controls="searchbox" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button class="icon" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></header><main><nav id="nav" hidden><button onclick="go('')">Início</button><button onclick="show('Sobre o Estudê','Portal de materiais gratuitos para os anos iniciais do Ensino Fundamental.')">Sobre</button><button onclick="go('guia')">Guia para os pais</button></nav><div id="searchbox" hidden><input id="query" placeholder="Pesquisar assunto, disciplina ou ano" aria-label="Pesquisar materiais"><div id="searchresult" aria-live="polite">Digite um assunto, disciplina ou ano escolar.</div></div><div id="home"><section class="hero"><div class="hero-copy"><h1>Estude. Pratique. <span>Aprenda.</span></h1><p>Aprender pode ser mais simples e divertido.</p></div><svg class="hero-art" viewBox="0 0 150 130" aria-hidden="true"><circle cx="75" cy="65" r="55" fill="#E4EAFF"/><g transform="rotate(-12 65 65)"><rect x="34" y="25" width="65" height="83" rx="9" fill="#3455F5"/><rect x="43" y="32" width="49" height="68" rx="4" fill="white"/><path d="M52 46h30M52 59h30M52 72h30M52 85h21" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/><path d="M30 40h12M30 55h12M30 70h12M30 85h12" stroke="#18264B" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(29 106 65)"><rect x="100" y="27" width="13" height="70" rx="3" fill="#FF625F"/><path d="M100 97l6.5 15 6.5-15" fill="#18264B"/><rect x="100" y="27" width="13" height="11" rx="2" fill="#FFCECA"/></g><path d="M124 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FF625F"/><circle cx="14" cy="93" r="4" fill="#FF625F"/></svg></section><h2 id="home-year-heading" aria-live="polite">Escolha o ano escolar</h2><section class="years" aria-labelledby="home-year-heading"><button class="tile" data-year="2" onclick="homeYear(2,true)" aria-pressed="false" aria-controls="home-discipline" aria-haspopup="dialog"><div><strong>2º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2Zm0 0v14"/></svg></button><button class="tile" data-year="3" onclick="homeYear(3,true)" aria-pressed="false" aria-controls="home-discipline" aria-haspopup="dialog"><div><strong>3º ano</strong></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="17" rx="3"/><path d="M9 5V4a3 3 0 0 1 6 0v1M5 12h14M9 16h6v4H9z"/></svg></button></section><div id="resume-study" hidden></div><h2>Como você aprende no Estudê</h2><section class="methodology" aria-label="Etapas da aprendizagem"><div class="method-step"><svg viewBox="0 0 80 70"><path d="M40 35L13 12M40 35L67 12M40 35L13 58M40 35L67 58" stroke="#3455F5" stroke-width="4"/><g fill="#A9C7FF"><rect x="1" y="3" width="24" height="18" rx="5"/><rect x="55" y="3" width="24" height="18" rx="5"/><rect x="1" y="49" width="24" height="18" rx="5"/><rect x="55" y="49" width="24" height="18" rx="5"/></g><rect x="25" y="24" width="30" height="22" rx="6" fill="#FF625F"/></svg><strong>Estude</strong><span>Mapas mentais</span></div><div class="method-step"><svg viewBox="0 0 80 70"><path d="M12 8h56q7 0 7 7v34q0 7-7 7H39L24 66V56H12q-7 0-7-7V15q0-7 7-7Z" fill="#E4EAFF" stroke="#3455F5" stroke-width="4"/><path d="M30 24q0-9 10-9t10 9q0 5-6 9t-4 8" fill="none" stroke="#D94343" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="48" r="3" fill="#D94343"/></svg><strong>Pratique</strong><span>Quizzes</span></div><div class="method-step"><svg viewBox="0 0 80 70" fill="none"><rect x="12" y="3" width="56" height="64" rx="8" stroke="#3455F5" stroke-width="4"/><path d="m21 19 5 5 9-11m-14 25 5 5 9-11m-14 25 5 5 9-11" stroke="#FF625F" stroke-width="4" stroke-linecap="round"/><path d="M42 20h16M42 39h16M42 58h16" stroke="#A9C7FF" stroke-width="4" stroke-linecap="round"/></svg><strong>Aprenda</strong><span>Simulados</span></div></section><button class="guide-link" onclick="go('guia')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg><span><b>Guia para os pais</b><small>Estude com seu filho e acompanhe a aprendizagem.</small></span><span class="guide-arrow" aria-hidden="true">›</span></button><a class="bibliography-link" href="#referencias">Referências bibliográficas</a></div><section id="inner" class="inner" hidden></section><section id="panel" hidden aria-live="polite"></section></main><footer aria-hidden="true"><i></i><i></i><i></i><i></i></footer><dialog id="home-discipline" aria-labelledby="home-discipline-title" aria-describedby="home-discipline-year">
   <div class="discipline-sheet">
     <div class="discipline-heading">
       <div><p id="home-discipline-year"></p><h2 id="home-discipline-title">Selecione a disciplina</h2></div>
       <button id="home-discipline-close" type="button" aria-label="Fechar lista de disciplinas" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="home-discipline-options"></div>
+  </div>
+</dialog>
+<dialog id="study-content-dialog" aria-labelledby="study-content-title" aria-describedby="study-content-context">
+  <div class="content-sheet">
+    <div class="content-heading">
+      <div><p id="study-content-context"></p><h2 id="study-content-title">Selecione o conteúdo</h2></div>
+      <button id="study-content-close" type="button" aria-label="Fechar lista de conteúdos" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="study-content-options" role="group" aria-label="Conteúdos disponíveis"></div>
   </div>
 </dialog><script>
 const home=document.getElementById('home'),inner=document.getElementById('inner'),panel=document.getElementById('panel');
@@ -660,8 +705,8 @@ function studyRoute(n,d,u,tab='mapa',item=''){return `ano/${n}/disc/${d}${u?'/un
 function studyChoose(n,d){const u=catalog.filter(x=>x.year===n&&x.subject===d).sort((a,b)=>Number(a.id)-Number(b.id))[0];go(studyRoute(n,d,u))}
 function studyYear(n){go(`ano/${n}`)}
 function studyPage(n,d,u,tab,item){
- const units=catalog.filter(x=>x.year===n&&x.subject===d).sort((a,b)=>Number(a.id)-Number(b.id)), root=studyRoute(n,d,u), opt=(v,t,sel)=>`<option value="${v}" ${sel?'selected':''}>${t}</option>`;
- let content=`<div class="learning-head">${icon(d)}<div><small>${n}º ano</small><h1>${subjects[d]}</h1></div></div><div class="learning-switch"><div><label for="study-disc">Disciplina</label><select class="study-select" id="study-disc" onchange="studyChoose(${n},Number(this.value))">${subjects.map((x,i)=>opt(i,x,i===d)).join('')}</select></div><div><label for="study-unit">Conteúdo</label><select class="study-select" id="study-unit" ${units.length?'':'disabled'} onchange="go('ano/${n}/disc/${d}/unidade/'+this.value+'/aba/mapa')">${units.length?units.map(x=>opt(x.id,x.title,x===u)).join(''):opt('','Conteúdos em preparação',true)}</select></div></div>`;
+ const units=catalog.filter(x=>x.year===n&&x.subject===d).sort((a,b)=>Number(a.id)-Number(b.id)), root=studyRoute(n,d,u);
+ let content=`<div class="learning-head">${icon(d)}<div><small>${n}º ano</small><h1>${subjects[d]}</h1></div></div><div class="learning-switch"><div><label id="study-disc-label" for="study-disc">Disciplina</label><button type="button" class="study-select" id="study-disc" aria-labelledby="study-disc-label study-disc-current" aria-haspopup="dialog" aria-controls="home-discipline" aria-expanded="false" onclick="openStudySubject(${n},${d})"><span id="study-disc-current">${subjects[d]}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div><label id="study-unit-label" for="study-unit">Conteúdo</label><button type="button" class="study-select" id="study-unit" aria-labelledby="study-unit-label study-unit-current" aria-haspopup="dialog" aria-controls="study-content-dialog" aria-expanded="false" ${units.length?'':'disabled'} onclick="openStudyContent(${n},${d})"><span id="study-unit-current">${u?u.title:(units[0]?.title||'Conteúdos em preparação')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>`;
  const mapOnly=!!u && tab==='mapa' && item!=='';
  if(mapOnly)content=`<div class="learning-head map-learning-head"><button type="button" class="map-header-back" aria-label="Voltar aos materiais" onclick="go('${root}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div><small>${n}º ano · ${subjects[d]}</small><h1>${u.title}</h1></div></div>`;
  const pdfMaterial=u && item!=='' && item!=='interativo' && ['mapa','prova'].includes(tab) ? u.materials[tab]?.[Number(item)] : null;
@@ -691,6 +736,41 @@ function refreshQuizProgress(){const tiles=inner.querySelectorAll('.learning-til
 window.addEventListener('storage',refreshQuizProgress);window.addEventListener('focus',refreshQuizProgress);
 let selectedHomeYear=null;
 const homeDisciplineDialog=document.getElementById('home-discipline');
+let studySubjectTrigger=null;
+const studyContentDialog=document.getElementById('study-content-dialog');
+let studyContentTrigger=null;
+function closeStudyContent(){
+ if(studyContentDialog.open)studyContentDialog.close();
+ document.body.classList.remove('content-picker-open');
+ if(studyContentTrigger)studyContentTrigger.setAttribute('aria-expanded','false');
+ studyContentTrigger=null;
+}
+function openStudyContent(n,d){
+ const units=catalog.filter(x=>x.year===n&&x.subject===d).sort((a,b)=>Number(a.id)-Number(b.id));
+ if(!units.length||studyContentDialog.open)return;
+ const currentId=location.hash.match(/\/unidade\/([^/]+)/)?.[1]||String(units[0].id);
+ studyContentTrigger=document.getElementById('study-unit');
+ document.getElementById('study-content-context').textContent=n+'º ano · '+subjects[d];
+ document.getElementById('study-content-options').replaceChildren(...units.map(u=>{
+   const chosen=String(u.id)===currentId;
+   const button=document.createElement('button');button.type='button';button.className='content-option';
+   button.setAttribute('aria-pressed',String(chosen));
+   const label=document.createElement('span');label.textContent=u.title;
+   button.append(label);
+   button.insertAdjacentHTML('beforeend','<svg class="content-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>');
+   button.onclick=()=>{closeStudyContent();if(!chosen)go(studyRoute(n,d,u));};
+   return button;
+ }));
+ studyContentDialog.showModal();
+ studyContentTrigger.setAttribute('aria-expanded','true');
+ document.body.classList.add('content-picker-open');
+}
+document.getElementById('study-content-close').onclick=closeStudyContent;
+studyContentDialog.addEventListener('cancel',e=>{e.preventDefault();closeStudyContent()});
+studyContentDialog.addEventListener('close',()=>{if(!studyContentDialog.open)closeStudyContent()});
+studyContentDialog.addEventListener('click',e=>{if(e.target===studyContentDialog)closeStudyContent()});
+window.addEventListener('hashchange',closeStudyContent);
+
 function closeHomeSearch(){
  const box=document.getElementById('searchbox'),query=document.getElementById('query');
  box.hidden=true;query.value='';
@@ -700,6 +780,8 @@ function closeHomeSearch(){
 function closeHomeSubject(){
  if(homeDisciplineDialog.open)homeDisciplineDialog.close();
  document.body.classList.remove('discipline-open');
+ if(studySubjectTrigger)studySubjectTrigger.setAttribute('aria-expanded','false');
+ studySubjectTrigger=null;
 }
 function syncHomeSearchView(){
  closeHomeSubject();
@@ -718,20 +800,37 @@ function chooseHomeSubject(i){
  closeHomeSubject();
  studyChoose(selectedHomeYear,i);
 }
-function openHomeSubject(){
- if(selectedHomeYear===null||location.hash.slice(1))return;
- document.getElementById('home-discipline-year').textContent=selectedHomeYear+'º ano';
+function openSubjectDialog(n,current,choose){
+ if(homeDisciplineDialog.open)return;
+ document.getElementById('home-discipline-year').textContent=n+'º ano';
  const options=document.getElementById('home-discipline-options');
  options.replaceChildren(...subjects.map((name,i)=>{
    const item=document.createElement('button');item.type='button';item.className='discipline-option';
+   const chosen=i===current;
+   if(chosen)item.setAttribute('aria-current','true');
    const symbol=document.createElement('span');symbol.className='discipline-icon';symbol.innerHTML=icon(i);
    const label=document.createElement('span');label.textContent=name;
    item.append(symbol,label);
-   item.insertAdjacentHTML('beforeend','<svg class="discipline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>');
-   item.onclick=()=>chooseHomeSubject(i);return item;
+   const path=chosen?'m5 12 4 4L19 6':'m9 6 6 6-6 6';
+   item.insertAdjacentHTML('beforeend','<svg class="discipline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>');
+   item.onclick=()=>choose(i);return item;
  }));
- if(!homeDisciplineDialog.open)homeDisciplineDialog.showModal();
+ homeDisciplineDialog.showModal();
  document.body.classList.add('discipline-open');
+}
+function openHomeSubject(){
+ if(selectedHomeYear===null||location.hash.slice(1))return;
+ openSubjectDialog(selectedHomeYear,null,chooseHomeSubject);
+}
+function openStudySubject(n,d){
+ const trigger=document.getElementById('study-disc');
+ if(!trigger||homeDisciplineDialog.open)return;
+ studySubjectTrigger=trigger;
+ trigger.setAttribute('aria-expanded','true');
+ openSubjectDialog(n,d,i=>{
+   closeHomeSubject();
+   if(i!==d)studyChoose(n,i);
+ });
 }
 function homeYear(n,openPicker=false){
  closeHomeSubject();
@@ -745,7 +844,7 @@ function homeYear(n,openPicker=false){
  if(openPicker)openHomeSubject();
 }
 document.getElementById('home-discipline-close').onclick=closeHomeSubject;
-homeDisciplineDialog.addEventListener('close',()=>{if(!homeDisciplineDialog.open)document.body.classList.remove('discipline-open')});
+homeDisciplineDialog.addEventListener('close',()=>{if(!homeDisciplineDialog.open)closeHomeSubject()});
 homeDisciplineDialog.addEventListener('cancel',e=>{e.preventDefault();closeHomeSubject()});
 homeDisciplineDialog.addEventListener('click',e=>{if(e.target===homeDisciplineDialog)closeHomeSubject()});
 const previousHomeYear=readStudy('estude:home-year');if([2,3].includes(previousHomeYear))homeYear(previousHomeYear);
