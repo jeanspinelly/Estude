@@ -71,7 +71,13 @@
 @media(max-width:640px){.quiz-stimulus{padding:12px;margin-bottom:13px}.visual-wave{grid-template-rows:repeat(3,23px)}}
 /* Fallback styles used only when the CSS CDN fails to load. */
 body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #result-screen>div{background:white;border:1px solid #dce3ff;border-radius:20px;padding:18px}body.no-tailwind #result-screen .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}body.no-tailwind #result-screen .grid>div{border:1px solid #dce3ff;padding:12px;border-radius:12px;background:#F7F9FF}body.no-tailwind #result-screen [id^=theme][id$=-bar]{height:9px;background:#3455F5;border-radius:9px}body.no-tailwind #result-screen [id^=theme][id$=-score-text]{float:right}body.no-tailwind #result-screen button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;margin:4px;color:#18264B;font-weight:700}body.no-tailwind #missed-list>div{margin:10px 0;background:#F7F9FF;padding:12px;border-radius:12px}body.no-tailwind #unanswered-modal:not(.hidden){position:fixed;inset:0;z-index:50;background:#18264B99;display:flex;align-items:center;justify-content:center;padding:16px}body.no-tailwind #unanswered-modal>div{background:white;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}body.no-tailwind #unanswered-modal button{padding:9px;border-radius:8px;margin:4px;border:1px solid #dce3ff}
-</style></head>
+</style>
+<style>
+.specific-review-link {display:inline-block;color:#2845D4;text-decoration:none;font-size:13px;font-weight:800;line-height:1.4;margin-top:3px;padding:3px 0}
+.specific-review-link:hover,.specific-review-link:focus-visible{text-decoration:underline}
+.specific-review-link:focus-visible{outline:2px solid #3455F5;outline-offset:3px;border-radius:3px}
+</style>
+</head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
   <canvas id="confetti-canvas"></canvas>
@@ -183,12 +189,13 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Poemas</span>
+                  <span>1. Poemas e poemas visuais</span>
                   <span id="theme1-score-text" class="text-sky-700">0/4</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme1-specific-link" class="specific-review-link hidden" href="../index.html#ano/3/disc/0/unidade/1/aba/prova/1" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Poemas e poemas visuais">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
@@ -199,6 +206,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme2-specific-link" class="specific-review-link hidden" href="../index.html#ano/3/disc/0/unidade/1/aba/prova/2" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Textos instrucionais">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
@@ -209,16 +217,18 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme3-specific-link" class="specific-review-link hidden" href="../index.html#ano/3/disc/0/unidade/1/aba/prova/3" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Singular e plural">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>4. R e RR</span>
+                  <span>4. Uso de R e RR</span>
                   <span id="theme4-score-text" class="text-sky-700">0/4</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme4-specific-link" class="specific-review-link hidden" href="../index.html#ano/3/disc/0/unidade/1/aba/prova/4" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Uso de R e RR">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
@@ -229,6 +239,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme5-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme5-specific-link" class="specific-review-link hidden" href="../index.html#ano/3/disc/0/unidade/1/aba/prova/5" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Número de sílabas">Praticar no simulado específico ↗</a>
               </div>
             </div>
           </div>
@@ -288,7 +299,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Poemas",
+    "theme": "Bloco 1 — Poemas e poemas visuais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "O que a pessoa que fala no poema quer dizer com “Guardei aquele brilho / Na lembrança do luar”?",
@@ -307,18 +318,18 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Poemas",
+    "theme": "Bloco 1 — Poemas e poemas visuais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Quantos versos e quantas estrofes há nesse poema?",
+    "question": "Se fossem acrescentados dois novos versos ao final da segunda estrofe, sem criar outra estrofe, como ficaria o poema?",
     "options": [
-      "4 versos e 2 estrofes.",
-      "8 versos e 4 estrofes.",
-      "2 versos e 8 estrofes.",
-      "8 versos e 2 estrofes."
+      "6 versos e 2 estrofes.",
+      "10 versos e 4 estrofes.",
+      "8 versos e 3 estrofes.",
+      "10 versos e 2 estrofes."
     ],
     "answer": 3,
-    "explanation": "Cada linha do poema é um verso. Os versos estão organizados em dois grupos de quatro, formando duas estrofes.",
+    "explanation": "O poema tem 8 versos e 2 estrofes. Acrescentar dois versos a uma estrofe que já existe resulta em 10 versos e mantém as 2 estrofes.",
     "stimulus": {
       "kind": "poem",
       "title": "Luz na janela",
@@ -326,7 +337,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Poemas",
+    "theme": "Bloco 1 — Poemas e poemas visuais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Qual par de palavras da primeira estrofe apresenta rima?",
@@ -345,7 +356,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Poemas",
+    "theme": "Bloco 1 — Poemas e poemas visuais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Nesse poema visual, o que a disposição das palavras ajuda a representar?",
@@ -365,67 +376,72 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "theme": "Bloco 2 — Textos instrucionais",
     "themeId": 2,
     "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Qual é a finalidade principal desse texto?",
+    "question": "Para que serve o texto, além de indicar os materiais necessários?",
     "options": [
-      "Contar como alguém perdeu um marcador.",
-      "Convencer o leitor a comprar um livro.",
-      "Apresentar os sentimentos de uma personagem.",
-      "Ensinar o leitor a fazer e usar um marcador de página."
-    ],
-    "answer": 3,
-    "explanation": "Um texto instrucional orienta o leitor a realizar uma tarefa. Esse texto apresenta os materiais e as etapas para fazer o marcador.",
-    "stimulus": {
-      "kind": "instruction",
-      "title": "Como fazer um marcador de página",
-      "text": "Materiais: cartolina, lápis de cor e tesoura sem ponta.\n\n1. Recorte uma tira de cartolina.\n2. Faça um desenho na tira.\n3. Pinte o desenho.\n4. Coloque o marcador entre as páginas do livro."
-    }
-  },
-  {
-    "theme": "Bloco 2 — Textos instrucionais",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Lia já recortou a cartolina, mas ainda não fez o desenho. Qual é a próxima ação indicada nas instruções?",
-    "options": [
-      "Fazer um desenho na tira.",
-      "Pintar o desenho.",
-      "Colocar a tira entre as páginas.",
-      "Recortar outra tira de cartolina."
-    ],
-    "answer": 0,
-    "explanation": "A etapa 2 vem logo após o recorte. A sequência ajuda a realizar a atividade na ordem correta, sem pular etapas.",
-    "stimulus": {
-      "kind": "instruction",
-      "title": "Como fazer um marcador de página",
-      "text": "Materiais: cartolina, lápis de cor e tesoura sem ponta.\n\n1. Recorte uma tira de cartolina.\n2. Faça um desenho na tira.\n3. Pinte o desenho.\n4. Coloque o marcador entre as páginas do livro."
-    }
-  },
-  {
-    "theme": "Bloco 2 — Textos instrucionais",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Antes de começar uma atividade, Pedro leu a lista de materiais do texto instrucional. Por que essa leitura é importante?",
-    "options": [
-      "Para descobrir as rimas do texto.",
-      "Para saber o nome de quem escreveu as instruções.",
-      "Para reunir os objetos de que precisará durante a atividade.",
-      "Para escolher a última etapa e começar por ela."
+      "Contar uma apresentação de teatro que já aconteceu.",
+      "Descrever a aparência de diferentes fantoches.",
+      "Explicar como montar e movimentar um fantoche.",
+      "Apresentar regras para escolher personagens de uma peça."
     ],
     "answer": 2,
-    "explanation": "A lista de materiais informa o que o leitor precisa separar antes de executar as instruções."
+    "explanation": "As etapas ensinam como construir o fantoche e, por fim, como movimentá-lo. Essa é a finalidade de um texto instrucional.",
+    "stimulus": {
+      "kind": "instruction",
+      "title": "Como fazer um fantoche de papel",
+      "text": "Materiais: um saco de papel, lápis de cor, recortes de papel e cola.\n\n1. Coloque o saco sobre a mesa, com o fundo dobrado voltado para cima.\n2. Desenhe dois olhos e uma boca no fundo dobrado.\n3. Cole os recortes de papel para fazer as orelhas.\n4. Espere a cola secar.\n5. Encaixe a mão na abertura do saco e movimente o fantoche."
+    }
   },
   {
     "theme": "Bloco 2 — Textos instrucionais",
     "themeId": 2,
     "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Em uma receita, aparecem as palavras despeje, misture e sirva. Qual é a função dessas palavras?",
+    "question": "Davi terminou de colar as orelhas e quis movimentar o fantoche imediatamente. Qual orientação ele precisa seguir antes disso?",
     "options": [
-      "Indicar os ingredientes usados.",
-      "Orientar as ações que o leitor deve realizar.",
-      "Informar quantas pessoas leram a receita.",
-      "Descrever o sabor do prato pronto."
+      "Desenhar os olhos novamente.",
+      "Esperar a cola secar, para que os recortes não se soltem.",
+      "Virar o saco e colar a abertura.",
+      "Retirar os recortes antes de encaixar a mão."
     ],
     "answer": 1,
-    "explanation": "Essas palavras indicam ações a serem realizadas pelo leitor e são comuns nas instruções de receitas."
+    "explanation": "A etapa 4 manda esperar a cola secar antes da etapa 5. Esse cuidado ajuda a manter as orelhas fixadas ao saco.",
+    "stimulus": {
+      "kind": "instruction",
+      "title": "Como fazer um fantoche de papel",
+      "text": "Materiais: um saco de papel, lápis de cor, recortes de papel e cola.\n\n1. Coloque o saco sobre a mesa, com o fundo dobrado voltado para cima.\n2. Desenhe dois olhos e uma boca no fundo dobrado.\n3. Cole os recortes de papel para fazer as orelhas.\n4. Espere a cola secar.\n5. Encaixe a mão na abertura do saco e movimente o fantoche."
+    }
+  },
+  {
+    "theme": "Bloco 2 — Textos instrucionais",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Marta separou o saco de papel, os lápis de cor e os recortes, mas esqueceu um material. Qual etapa ela não poderá realizar como indicado?",
+    "options": [
+      "Etapa 1, pois faltou o saco de papel.",
+      "Etapa 2, pois faltaram os lápis de cor.",
+      "Etapa 4, pois faltaram os recortes.",
+      "Etapa 3, pois faltou a cola."
+    ],
+    "answer": 3,
+    "explanation": "Marta tem os três primeiros materiais, mas não separou a cola. Ela será necessária na etapa 3 para fixar os recortes.",
+    "stimulus": {
+      "kind": "instruction",
+      "title": "Como fazer um fantoche de papel",
+      "text": "Materiais: um saco de papel, lápis de cor, recortes de papel e cola.\n\n1. Coloque o saco sobre a mesa, com o fundo dobrado voltado para cima.\n2. Desenhe dois olhos e uma boca no fundo dobrado.\n3. Cole os recortes de papel para fazer as orelhas.\n4. Espere a cola secar.\n5. Encaixe a mão na abertura do saco e movimente o fantoche."
+    }
+  },
+  {
+    "theme": "Bloco 2 — Textos instrucionais",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Em um jogo de encaixe, as peças precisam ser unidas sem dobrá-las. Qual frase poderia ser escrita no modo de fazer, usando a linguagem de instrução?",
+    "options": [
+      "Encaixe as peças com cuidado, sem dobrá-las.",
+      "As peças estavam encaixadas na caixa.",
+      "Eu encaixei as peças sem dobrá-las.",
+      "As peças são feitas de papel."
+    ],
+    "answer": 0,
+    "explanation": "Encaixe orienta o leitor a realizar uma ação e a expressão sem dobrá-las indica um cuidado. As outras frases relatam ou descrevem fatos, em vez de dar uma instrução."
   },
   {
     "theme": "Bloco 3 — Singular e plural",
@@ -459,32 +475,32 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "theme": "Bloco 3 — Singular e plural",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "“Na sacola havia três laranjas, uma pera e duas flores.” Quais palavras do trecho indicam mais de uma fruta ou flor?",
+    "question": "O aviso da biblioteca diz: “Há revistas na mesa e um dicionário na estante.” Qual informação podemos confirmar apenas pela leitura?",
     "options": [
-      "pera e flores.",
-      "sacola e laranjas.",
-      "laranjas e pera.",
-      "laranjas e flores."
+      "Há exatamente duas revistas e um dicionário.",
+      "Há uma revista e mais de um dicionário.",
+      "Há a mesma quantidade de revistas e dicionários.",
+      "Há mais de uma revista e apenas um dicionário."
     ],
     "answer": 3,
-    "explanation": "Laranjas e flores estão no plural; a quantidade indicada é maior que uma. Pera está no singular."
+    "explanation": "Revistas está no plural, o que indica mais de uma, mas não revela o número exato. Um dicionário indica uma unidade."
   },
   {
     "theme": "Bloco 3 — Singular e plural",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Como fica “As atrizes visitaram as escolas” quando passamos as atrizes e as escolas para o singular?",
+    "question": "Como fica “Os pescadores venderam os peixes” quando passamos os pescadores e os peixes para o singular?",
     "options": [
-      "A atrizes visitou a escola.",
-      "A atriz visitou a escola.",
-      "As atriz visitaram a escolas.",
-      "A atriz visitaram a escola."
+      "O pescador venderam o peixe.",
+      "O pescador vendeu o peixe.",
+      "O pescadores vendeu o peixe.",
+      "Os pescador vendeu os peixe."
     ],
     "answer": 1,
-    "explanation": "A atriz visitou a escola. Atrizes e escolas passam ao singular, e as outras palavras são ajustadas para concordar com os nomes."
+    "explanation": "O singular de pescadores é pescador, e o de peixes é peixe. O artigo e o verbo também precisam concordar: O pescador vendeu o peixe."
   },
   {
-    "theme": "Bloco 4 — R e RR",
+    "theme": "Bloco 4 — Uso de R e RR",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em rosa, arara e carro, como é o som da letra R (ou das letras RR) em cada palavra?",
@@ -498,7 +514,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "Em rosa, R no início tem som forte. Em arara, R entre vogais tem som brando. Em carro, RR entre vogais representa o som forte."
   },
   {
-    "theme": "Bloco 4 — R e RR",
+    "theme": "Bloco 4 — Uso de R e RR",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Complete as palavras da frase: “A ba___ata correu sobre a te___a.” Qual sequência é correta?",
@@ -512,46 +528,46 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "Barata tem R simples entre vogais, com som brando. Terra tem RR entre vogais, com som forte."
   },
   {
-    "theme": "Bloco 4 — R e RR",
+    "theme": "Bloco 4 — Uso de R e RR",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Clara escreveu: “O brinquedo custa muito dinheiro, é muito carro!” Qual mudança corrige o sentido da frase?",
+    "question": "Luís escreveu: “Eu moro perto de um moro.” Ele queria dizer que vive perto de uma elevação de terra. Qual frase está correta?",
     "options": [
-      "Trocar carro por carra.",
-      "Trocar carro por rarro.",
-      "Manter carro, pois as duas palavras significam a mesma coisa.",
-      "Trocar carro por caro."
+      "Eu morro perto de um morro.",
+      "Eu morro perto de um moro.",
+      "Eu moro perto de um moro.",
+      "Eu moro perto de um morro."
     ],
     "answer": 3,
-    "explanation": "Caro significa que custa muito dinheiro. Carro é um veículo. R e RR podem distinguir o som e o significado de palavras."
+    "explanation": "Moro, com um R e som brando, indica o lugar onde a pessoa vive. Morro, com RR e som forte, pode nomear uma elevação de terra. O contexto exige uma forma de cada palavra."
   },
   {
-    "theme": "Bloco 4 — R e RR",
+    "theme": "Bloco 4 — Uso de R e RR",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Qual par contém duas palavras com som forte de R: a primeira no início da palavra e a segunda com RR entre vogais?",
+    "question": "Sofia quer uma lista em que todas as palavras tenham R simples entre duas vogais, com som brando. Qual lista atende a essa regra?",
     "options": [
-      "rato e arara.",
-      "rato e terra.",
-      "arara e terra.",
-      "barata e rosa."
+      "Rato, rosa e régua.",
+      "Pirata, coruja e areia.",
+      "Terra, serrote e barro.",
+      "Arara, cachorro e parede."
     ],
     "answer": 1,
-    "explanation": "Em rato, R está no início e tem som forte. Em terra, RR entre vogais também representa o som forte."
+    "explanation": "Em pirata, coruja e areia, R está entre vogais e tem som brando. No início da palavra, R tem som forte; entre vogais, RR também representa som forte."
   },
   {
     "theme": "Bloco 5 — Número de sílabas",
     "themeId": 5,
     "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Qual alternativa apresenta a separação e a classificação corretas de borboleta?",
+    "question": "Qual alternativa apresenta a separação e a classificação corretas de melancia?",
     "options": [
-      "bor-bo-le-ta — polissílaba.",
-      "bor-bo-le-ta — trissílaba.",
-      "borbo-le-ta — trissílaba.",
-      "bor-boleta — dissílaba."
+      "me-lan-ci-a — polissílaba.",
+      "me-lan-ci-a — trissílaba.",
+      "me-lan-cia — trissílaba.",
+      "me-la-nci-a — polissílaba."
     ],
     "answer": 0,
-    "explanation": "Bor-bo-le-ta possui quatro sílabas. Palavras com quatro sílabas ou mais são polissílabas."
+    "explanation": "Melancia se separa em me-lan-ci-a. São quatro sílabas, por isso é uma palavra polissílaba."
   },
   {
     "theme": "Bloco 5 — Número de sílabas",
@@ -571,29 +587,29 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "theme": "Bloco 5 — Número de sílabas",
     "themeId": 5,
     "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Para registrar as sílabas de carreta na atividade, qual opção está correta?",
+    "question": "Para registrar as sílabas de macarrão na atividade, qual opção está correta?",
     "options": [
-      "ca-rre-ta — trissílaba.",
-      "car-re-ta — trissílaba.",
-      "carre-ta — dissílaba.",
-      "car-re-ta — polissílaba."
+      "ma-ca-rrão — trissílaba.",
+      "ma-car-rão — trissílaba.",
+      "maca-rrão — dissílaba.",
+      "ma-car-rão — polissílaba."
     ],
     "answer": 1,
-    "explanation": "Car-re-ta possui três sílabas. Quando separamos as sílabas de uma palavra com RR, cada R fica em uma sílaba."
+    "explanation": "Ma-car-rão possui três sílabas. Quando duas letras R aparecem juntas, elas ficam em sílabas diferentes na separação silábica."
   },
   {
     "theme": "Bloco 5 — Número de sílabas",
     "themeId": 5,
     "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Leia: “A bicicleta ficou na sala.” Qual palavra da frase é polissílaba?",
+    "question": "Leia: “O elefante dormiu na sombra.” Qual palavra da frase é polissílaba?",
     "options": [
-      "sala.",
-      "ficou.",
-      "bicicleta.",
+      "sombra.",
+      "dormiu.",
+      "elefante.",
       "na."
     ],
     "answer": 2,
-    "explanation": "Bi-ci-cle-ta tem quatro sílabas. Sa-la e fi-cou têm duas sílabas, e na tem uma só."
+    "explanation": "E-le-fan-te tem quatro sílabas. Som-bra e dor-miu têm duas sílabas, e na tem apenas uma."
   }
 ];
 
@@ -962,6 +978,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
         const total = questionsData.filter(q => q.themeId === t).length;
         document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
         document.getElementById(`theme${t}-bar`).style.width = `${(score / total) * 100}%`;
+        document.getElementById(`theme${t}-specific-link`).classList.toggle('hidden', score === total);
       }
 
       // Lista de revisão das questões erradas ou puladas
