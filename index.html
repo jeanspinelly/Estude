@@ -352,6 +352,8 @@ body.discipline-open{overflow:hidden}
 /* Centraliza o conjunto da página inicial na área disponível abaixo do cabeçalho.
    Em telas baixas, mantém o início acessível e permite rolagem natural. */
 #home:not([hidden]){align-content:center;align-content:safe center}
+/* Respiro somente entre os anos escolares e o cartao de retomada. */
+#home .years + #resume-study:not([hidden]){margin-top:12px;}
 </style>
 <style id="estude-bibliography-top-align">
 /* Na tela larga, usa o mesmo espaço vertical inicial do Guia para os pais
