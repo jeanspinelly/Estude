@@ -159,7 +159,7 @@
             Mensagem motivadora...
           </div>
 
-          <!-- Barras de Desempenho pelos 4 Blocos Temáticos -->
+          <!-- Barras de Desempenho pelos 3 Blocos Temáticos -->
           <div class="space-y-3 text-left max-w-2xl mx-auto mb-8">
             <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
               Desempenho por Bloco Temático:
@@ -167,9 +167,9 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Percepção e elementos</span>
-                  <span id="theme1-score-text" class="text-sky-700">0/5</span>
+                <div class="flex justify-between items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>1. Paisagem e seus elementos naturais e culturais</span>
+                  <span id="theme1-score-text" class="text-sky-700 shrink-0">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -177,34 +177,25 @@
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+                <div class="flex justify-between items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
                   <span>2. Transformações da paisagem</span>
-                  <span id="theme2-score-text" class="text-amber-700">0/5</span>
+                  <span id="theme2-score-text" class="text-amber-700 shrink-0">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>3. Registros da paisagem</span>
-                  <span id="theme3-score-text" class="text-rose-700">0/5</span>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 sm:col-span-2">
+                <div class="flex justify-between items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+                  <span>3. Registros da paisagem e planos de visualização</span>
+                  <span id="theme3-score-text" class="text-rose-700 shrink-0">0/10</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>4. Planos de visualização</span>
-                  <span id="theme4-score-text" class="text-sky-700">0/5</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -263,7 +254,7 @@
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Percepção e elementos",
+    "theme": "Bloco 1 — Paisagem e seus elementos naturais e culturais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Ao caminhar pela praia, Ana viu o mar, sentiu o cheiro da água salgada e ouviu as ondas. O que faz parte da paisagem que ela percebeu?",
@@ -277,7 +268,7 @@
     "explanation": "A paisagem é tudo aquilo que podemos ver e perceber em um lugar, incluindo formas, cores, sons e cheiros."
   },
   {
-    "theme": "Bloco 1 — Percepção e elementos",
+    "theme": "Bloco 1 — Paisagem e seus elementos naturais e culturais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em um sítio, há uma mata nativa, um riacho, uma ponte e uma casa. Quais elementos são naturais?",
@@ -291,7 +282,7 @@
     "explanation": "A mata nativa e o riacho são naturais. A ponte e a casa são elementos humanizados ou culturais, construídos pelas pessoas."
   },
   {
-    "theme": "Bloco 1 — Percepção e elementos",
+    "theme": "Bloco 1 — Paisagem e seus elementos naturais e culturais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Uma escola transformou um terreno em um jardim, plantando árvores e flores. Como podemos classificar esse jardim?",
@@ -305,7 +296,7 @@
     "explanation": "O jardim contém elementos da natureza, mas foi organizado pelas pessoas. Por isso, é um elemento natural humanizado."
   },
   {
-    "theme": "Bloco 1 — Percepção e elementos",
+    "theme": "Bloco 1 — Paisagem e seus elementos naturais e culturais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em dois lugares, Júlia observou uma floresta sem construções e uma praça com caminhos de pedra, árvores e bancos. Qual comparação está correta?",
@@ -319,7 +310,7 @@
     "explanation": "Em uma paisagem podem coexistir elementos naturais e humanizados. A praça reúne vegetação e estruturas construídas ou organizadas pelas pessoas."
   },
   {
-    "theme": "Bloco 1 — Percepção e elementos",
+    "theme": "Bloco 1 — Paisagem e seus elementos naturais e culturais",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Um rio surgiu naturalmente, enquanto um canal foi aberto por trabalhadores para levar água às plantações. O que diferencia esses dois elementos?",
@@ -403,7 +394,7 @@
     "explanation": "A paisagem pode revelar desigualdades sociais, como diferenças no acesso a moradias adequadas, saneamento e outros serviços básicos."
   },
   {
-    "theme": "Bloco 3 — Registros da paisagem",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Uma turma quer registrar visualmente a paisagem da escola. Qual conjunto reúne apenas formas de registro visual?",
@@ -417,7 +408,7 @@
     "explanation": "Desenhos, pinturas e fotografias permitem representar visualmente os elementos de uma paisagem."
   },
   {
-    "theme": "Bloco 3 — Registros da paisagem",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Pedro encontrou duas fotografias da mesma praça: uma antiga e outra atual. Qual é a principal vantagem de compará-las?",
@@ -431,7 +422,7 @@
     "explanation": "Fotografias registram detalhes visuais de um lugar. A comparação entre imagens de épocas diferentes ajuda a identificar permanências e transformações."
   },
   {
-    "theme": "Bloco 3 — Registros da paisagem",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Uma menina fez uma pintura de sua rua e usou cores diferentes das que viu. O que podemos afirmar sobre esse registro?",
@@ -445,7 +436,7 @@
     "explanation": "Pinturas e desenhos podem registrar uma paisagem e também representar escolhas e interpretações de quem os produz."
   },
   {
-    "theme": "Bloco 3 — Registros da paisagem",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Um colega faltou à visita da turma a um parque. Qual registro permite mostrar a ele, com detalhes visuais, a aparência do parque naquele dia?",
@@ -459,7 +450,7 @@
     "explanation": "A fotografia registra visualmente detalhes como formas, cores e a disposição dos elementos de um lugar em determinado momento."
   },
   {
-    "theme": "Bloco 3 — Registros da paisagem",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Em um poema, uma criança escreveu: “Antes havia um bosque, agora há casas e uma avenida”. O que esse texto permite conhecer?",
@@ -473,9 +464,9 @@
     "explanation": "Textos, poemas e depoimentos também são formas de registrar a paisagem. Assim como as imagens, eles podem guardar informações sobre suas características e mudanças."
   },
   {
-    "theme": "Bloco 4 — Planos de visualização",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
+    "themeId": 3,
+    "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Em uma fotografia, aparecem flores bem perto da câmera, casas um pouco mais distantes e serras ao fundo. Qual é a ordem dos elementos do primeiro ao terceiro plano?",
     "options": [
       "Serras, casas e flores.",
@@ -487,9 +478,9 @@
     "explanation": "O primeiro plano corresponde aos elementos mais próximos; o segundo, aos intermediários; e o terceiro, aos mais distantes."
   },
   {
-    "theme": "Bloco 4 — Planos de visualização",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
+    "themeId": 3,
+    "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Uma árvore está atrás de um banco e à frente de uma montanha. Considerando o banco no primeiro plano e a montanha no terceiro, em qual plano está a árvore?",
     "options": [
       "No terceiro plano.",
@@ -501,9 +492,9 @@
     "explanation": "A árvore está entre o elemento mais próximo e o elemento mais distante. Portanto, aparece no segundo plano."
   },
   {
-    "theme": "Bloco 4 — Planos de visualização",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
+    "themeId": 3,
+    "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Luciana fotografou uma igreja de perto e, depois, de longe, usando a mesma câmera e sem mudar o zoom. Qual diferença ela provavelmente perceberá entre as duas fotografias?",
     "options": [
       "A foto de longe mostrará mais detalhes da fachada da igreja.",
@@ -515,9 +506,9 @@
     "explanation": "Normalmente, quando fotografamos de perto, aparecem mais detalhes do elemento observado. De longe, podemos registrar uma área maior, mas com menos detalhes desse elemento."
   },
   {
-    "theme": "Bloco 4 — Planos de visualização",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
+    "themeId": 3,
+    "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Carlos e Bia observam um campo de lados opostos. Uma cerca está perto de Carlos, mas longe de Bia. O que pode acontecer com o plano em que aparece a cerca?",
     "options": [
       "A cerca estará sempre no primeiro plano.",
@@ -529,9 +520,9 @@
     "explanation": "A posição de quem observa determina quais elementos estão próximos ou distantes. Ao mudar de lugar, os planos podem mudar."
   },
   {
-    "theme": "Bloco 4 — Planos de visualização",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
+    "theme": "Bloco 3 — Registros da paisagem e planos de visualização",
+    "themeId": 3,
+    "badgeColor": "bg-rose-100 text-rose-800",
     "question": "Ao fotografar uma paisagem, um muro bem próximo esconde parte das casas e das árvores que estão atrás dele. O que explica essa situação?",
     "options": [
       "Os elementos mais distantes desapareceram da paisagem.",
@@ -834,7 +825,7 @@
       document.getElementById('result-screen').classList.remove('hidden');
 
       let totalCorrect = 0;
-      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const themeScores = { 1: 0, 2: 0, 3: 0 };
       const missedItems = [];
       const letters = ['A', 'B', 'C', 'D'];
 
@@ -871,8 +862,8 @@
         motBox.textContent = 'Bom esforço! Leia com atenção a revisão das questões abaixo e clique em Jogar Novamente para praticar mais!';
       }
 
-      // Atualiza as 4 barras de desempenho temático
-      for (let t = 1; t <= 4; t++) {
+      // Atualiza as 3 barras de desempenho temático
+      for (let t = 1; t <= 3; t++) {
         const score = themeScores[t];
         const total = questionsData.filter(q => q.themeId === t).length;
         document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
@@ -930,7 +921,7 @@
 
     function restartQuiz() {
       stopConfetti();
-      questionsData = [1,2,3,4].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
+      questionsData = [1,2,3].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
       userAnswers = new Array(questionsData.length).fill(null);
       currentIndex = 0;
       isReviewMode = false;
