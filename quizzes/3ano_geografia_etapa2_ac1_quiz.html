@@ -57,6 +57,14 @@
 <style>body{min-height:100vh;min-height:100dvh} main{width:100%;max-width:900px!important;justify-content:flex-start!important} #start-screen{display:none!important} @media(max-width:640px){main{padding-top:12px!important;padding-bottom:12px!important} header>div{padding:8px 12px!important} #quiz-screen{margin-top:0}}</style><style>
 /* Essential layout also works if the external CSS library is unavailable. */
 *{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100dvh;color:#18264b} .hidden{display:none!important}header{background:white;position:sticky;top:0;z-index:30}header>div{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:auto;padding:12px 16px}header>div>div:last-child{display:flex;align-items:center;gap:8px}main{flex:1;margin:0 auto;padding:16px;width:100%;max-width:900px!important}#quiz-screen>div{margin-bottom:14px}#quiz-screen>div:first-child,#question-card{background:white;border:1px solid #e0e6f5;border-radius:18px;padding:clamp(14px,3vw,28px)}#question-text{font-size:clamp(18px,2.5vw,25px);line-height:1.4;margin:0 0 16px}#options-container{display:grid;gap:10px}#options-container button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:2px solid #dce3ff;border-radius:12px;font:inherit;font-weight:700;min-height:48px}#options-container button:not(:disabled){background:#fff;color:#18264b}#quiz-screen>div:last-child{display:flex;justify-content:space-between;gap:10px}button{cursor:pointer;font-family:inherit}#next-btn,#prev-btn,header button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;font-weight:700}#next-btn{background:#3455f5;color:white}#prev-btn,header button{background:#fff;color:#18264b}#prev-btn:disabled{opacity:.4}#feedback-box{padding:14px;border-radius:12px;margin-top:14px}#quiz-screen>div:first-child>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}#progress-bar{height:10px;background:#3455f5;border-radius:10px}#progress-bar.parent{background:#dce3ff}#confetti-canvas{pointer-events:none}#options-container button.bg-emerald-50{background:#ecfdf5;border-color:#10b981}#options-container button.bg-rose-50{background:#fff1f2;border-color:#f43f5e}#options-container button.bg-slate-50{background:#f8fafc} @media(max-width:640px){main{padding:12px}#sound-label{display:none}#question-card{padding:14px}#quiz-screen>div{margin-bottom:10px}}
+</style><style>
+.specific-review-link {display:inline-block;color:#2845D4;text-decoration:none;font-size:13px;font-weight:800;line-height:1.4;margin-top:3px;padding:3px 0}
+.specific-review-link.hidden {display:none}
+.specific-review-link:hover,.specific-review-link:focus-visible{text-decoration:underline}
+.specific-review-link:focus-visible{outline:2px solid #3455F5;outline-offset:3px;border-radius:3px}
+#question-theme-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+#result-screen [id$="-score-text"]{flex:none;margin-left:9px}
+#question-counter{flex-shrink:0}
 </style></head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
@@ -159,7 +167,7 @@
             Mensagem motivadora...
           </div>
 
-          <!-- Barras de Desempenho pelos 4 Blocos Temáticos -->
+          <!-- Barras de Desempenho pelos 3 Blocos Temáticos -->
           <div class="space-y-3 text-left max-w-2xl mx-auto mb-8">
             <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
               Desempenho por Bloco Temático:
@@ -168,42 +176,35 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Clima, tempo e vegetação</span>
-                  <span id="theme1-score-text" class="text-sky-700">0/5</span>
+                  <span>1. Clima, vegetação e paisagem</span>
+                  <span id="theme1-score-text" class="text-sky-700">0/10</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme1-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_clima_vegetacao_e_paisagem_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Clima, vegetação e paisagem">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>2. Temperatura e previsão do tempo</span>
-                  <span id="theme2-score-text" class="text-amber-700">0/5</span>
+                  <span>2. Poluição ambiental</span>
+                  <span id="theme2-score-text" class="text-rose-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme2-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme2-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_poluicao_ambiental_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Poluição ambiental">Praticar no simulado específico ↗</a>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>3. Poluição e qualidade de vida</span>
-                  <span id="theme3-score-text" class="text-rose-700">0/5</span>
+                  <span>3. Espaços urbano e rural e atividades econômicas</span>
+                  <span id="theme3-score-text" class="text-amber-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme3-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>4. Trabalho e paisagens</span>
-                  <span id="theme4-score-text" class="text-sky-700">0/5</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
+                <a id="theme3-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_espacos_urbano_e_rural_e_atividades_economicas_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Espaços urbano e rural e atividades econômicas">Praticar no simulado específico ↗</a>
               </div>
             </div>
           </div>
@@ -263,7 +264,7 @@
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Clima, tempo e vegetação",
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em uma região onde neva durante o inverno, muitas casas possuem telhados bastante inclinados. Por que essa característica é útil nesse lugar?",
@@ -277,7 +278,7 @@
     "explanation": "Em lugares onde neva, telhados inclinados ajudam a neve a escorregar. É um exemplo de como as construções podem ser adaptadas às condições climáticas."
   },
   {
-    "theme": "Bloco 1 — Clima, tempo e vegetação",
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em um parque, as árvores estavam cheias de folhas no verão. Durante o inverno, algumas ficaram sem folhas e o chão estava coberto de neve. O que essa comparação mostra?",
@@ -291,21 +292,21 @@
     "explanation": "As temperaturas e outras condições do ambiente variam durante o ano. Em alguns lugares, essas variações modificam a vegetação e a aparência das paisagens."
   },
   {
-    "theme": "Bloco 1 — Clima, tempo e vegetação",
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma criança observou uma floresta com árvores altas e muito próximas umas das outras. Quais condições costumam favorecer esse tipo de vegetação?",
+    "question": "Uma turma criou uma maquete de uma região muito quente. Para representar os efeitos de longos períodos com pouca chuva, qual conjunto de plantas seria mais adequado?",
     "options": [
-      "Temperaturas elevadas e chuvas abundantes.",
-      "Temperaturas elevadas e chuvas muito reduzidas.",
-      "Temperaturas muito baixas e chuvas reduzidas.",
-      "Temperaturas baixas e ausência de chuva."
+      "Plantas com folhas largas e grandes árvores bem próximas.",
+      "Plantas com espinhos e arbustos resistentes à falta de água.",
+      "Árvores altas que precisam de água abundante durante todo o ano.",
+      "Uma floresta densa de plantas que crescem em solo muito úmido."
     ],
-    "answer": 0,
-    "explanation": "Em muitas áreas quentes e com chuvas abundantes durante o ano, desenvolvem-se florestas densas, com árvores altas e próximas umas das outras."
+    "answer": 1,
+    "explanation": "Em regiões quentes com pouca chuva, são comuns plantas adaptadas à falta de água, como cactos e arbustos resistentes."
   },
   {
-    "theme": "Bloco 1 — Clima, tempo e vegetação",
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em uma cidade, o céu estava quase sem nuvens e o termômetro marcava 8 °C. Quais símbolos representam melhor as condições desse momento?",
@@ -319,163 +320,163 @@
     "explanation": "Um dia ensolarado também pode ser frio. O símbolo do sol indica pouca nebulosidade, e o termômetro indicando baixa temperatura representa o frio."
   },
   {
-    "theme": "Bloco 1 — Clima, tempo e vegetação",
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Em dois lugares de temperaturas elevadas, um apresenta plantas com espinhos, como cactos, e o outro possui uma floresta densa. Que fator ajuda a explicar essa diferença?",
+    "question": "Um visitante observa uma paisagem formada principalmente por vegetação baixa e rasteira. Qual informação ele ainda precisa investigar para entender por que essa vegetação se desenvolveu?",
     "options": [
-      "A floresta recebe necessariamente menos luz solar.",
-      "O lugar com cactos recebe mais chuva durante todo o ano.",
-      "Os dois lugares precisam receber a mesma quantidade de chuva.",
-      "A quantidade de chuva costuma ser menor no lugar com cactos."
-    ],
-    "answer": 3,
-    "explanation": "A vegetação depende da temperatura e da quantidade de chuva. Em regiões quentes e com pouca chuva, são comuns plantas adaptadas à falta de água, como os cactos."
-  },
-  {
-    "theme": "Bloco 2 — Temperatura e previsão do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Em uma tarde ensolarada, Lucas caminhou por uma rua com pouca vegetação e depois por uma praça arborizada. Por que a praça tende a ser mais fresca?",
-    "options": [
-      "As árvores oferecem sombra e ajudam a diminuir o aquecimento do ambiente.",
-      "As árvores aumentam a quantidade de energia solar que chega ao chão.",
-      "A praça fica necessariamente em uma altitude maior que a rua.",
-      "A presença de árvores impede a passagem do vento e aumenta o calor."
-    ],
-    "answer": 0,
-    "explanation": "A vegetação oferece sombra e ajuda a reduzir o aquecimento do ambiente. Áreas arborizadas costumam ser mais frescas que áreas com pouca vegetação."
-  },
-  {
-    "theme": "Bloco 2 — Temperatura e previsão do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Duas localidades da mesma região têm condições semelhantes. Uma fica no alto de uma serra e a outra em uma área baixa. Em qual delas a temperatura tende a ser menor?",
-    "options": [
-      "Na área baixa, porque está mais perto do solo.",
-      "Nas duas, porque a altitude não influencia a temperatura.",
-      "No alto da serra, por causa da maior altitude.",
-      "Na área baixa, porque está necessariamente mais longe do oceano."
+      "A quantidade de prédios da cidade mais próxima.",
+      "A largura das estradas que atravessam a região.",
+      "As condições de temperatura e chuva ao longo do ano.",
+      "A cor das casas construídas perto desse lugar."
     ],
     "answer": 2,
-    "explanation": "De modo geral, a temperatura do ar tende a diminuir com o aumento da altitude. Por isso, lugares mais elevados costumam ser mais frescos."
+    "explanation": "Campos com vegetação baixa podem ocorrer em lugares frios ou com pouca chuva. Conhecer as temperaturas e as chuvas ajuda a compreender essa paisagem."
   },
   {
-    "theme": "Bloco 2 — Temperatura e previsão do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Uma cidade perto do oceano e outra distante do oceano têm temperaturas semelhantes durante a tarde. Em qual delas a diferença entre a temperatura da tarde e a da noite tende a ser menor?",
-    "options": [
-      "Na cidade distante do mar, porque o solo libera calor mais lentamente que a água.",
-      "Na cidade próxima do oceano, porque a água retém calor e o libera aos poucos.",
-      "Nas duas cidades, porque a noite sempre apresenta a mesma temperatura.",
-      "Na cidade distante do mar, porque a água do oceano não influencia o ambiente."
-    ],
-    "answer": 1,
-    "explanation": "A água do oceano aquece e esfria mais lentamente. Isso ajuda a diminuir as diferenças de temperatura entre o dia e a noite nos lugares litorâneos."
-  },
-  {
-    "theme": "Bloco 2 — Temperatura e previsão do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Para elaborar uma previsão do tempo, uma meteorologista reúne informações sobre os últimos dias. Quais dados são úteis para esse trabalho?",
-    "options": [
-      "Quantidade de casas, veículos e ruas de uma cidade.",
-      "Tipos de comércio, indústrias e serviços disponíveis.",
-      "Somente a temperatura média de muitos anos, sem observar os últimos dias.",
-      "Temperatura, umidade, vento e quantidade de chuva."
-    ],
-    "answer": 3,
-    "explanation": "Os meteorologistas observam e registram condições atmosféricas, como temperatura, umidade, pressão, vento e chuva. Esses dados ajudam a prever o tempo."
-  },
-  {
-    "theme": "Bloco 2 — Temperatura e previsão do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Antes de organizar uma viagem de barco, uma empresa consultou a previsão do tempo. Qual é a principal utilidade dessa informação?",
-    "options": [
-      "Descobrir a profundidade exata de todos os rios e mares.",
-      "Garantir que as condições do tempo não vão mudar.",
-      "Planejar a viagem de acordo com as condições meteorológicas previstas.",
-      "Encontrar a altitude de todos os lugares do percurso."
-    ],
-    "answer": 2,
-    "explanation": "A previsão do tempo auxilia a navegação, os transportes e outras atividades. Conhecer a possibilidade de ventos fortes ou chuvas permite planejar melhor."
-  },
-  {
-    "theme": "Bloco 3 — Poluição e qualidade de vida",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Moradores perceberam que, após o lançamento de esgoto em um rio, vários peixes morreram. Qual é a relação mais adequada entre esses acontecimentos?",
-    "options": [
-      "O esgoto pode poluir a água e prejudicar os seres vivos do rio.",
-      "O esgoto torna a água própria para o consumo e favorece os peixes.",
-      "A morte dos peixes demonstra que houve somente poluição sonora.",
-      "A presença de esgoto muda apenas a aparência da água."
-    ],
-    "answer": 0,
-    "explanation": "O esgoto sem tratamento pode contaminar a água, prejudicar animais aquáticos e favorecer a ocorrência de doenças. É uma forma de poluição da água."
-  },
-  {
-    "theme": "Bloco 3 — Poluição e qualidade de vida",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Em uma cidade, veículos lançam gases e fumaça no ambiente. Qual consequência pode estar relacionada a essa situação?",
-    "options": [
-      "A diminuição da temperatura do planeta por causa de todos os gases.",
-      "A poluição sonora, pois os gases aumentam o volume dos sons.",
-      "A poluição do ar e o aparecimento ou agravamento de problemas respiratórios.",
-      "A poluição visual, sem prejuízos à qualidade do ar."
-    ],
-    "answer": 2,
-    "explanation": "Veículos, indústrias e queimadas podem lançar poluentes no ar. A poluição atmosférica prejudica a qualidade do ar e pode causar ou agravar problemas respiratórios."
-  },
-  {
-    "theme": "Bloco 3 — Poluição e qualidade de vida",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Uma avenida tem buzinas constantes e máquinas barulhentas. Os moradores relatam dificuldade para dormir. Como combater diretamente esse problema?",
-    "options": [
-      "Aumentar a quantidade de anúncios e cartazes.",
-      "Reduzir os ruídos excessivos produzidos pelos veículos e pelas obras.",
-      "Retirar os cartazes das fachadas, sem alterar os ruídos.",
-      "Recolher o lixo das ruas, sem alterar os ruídos."
-    ],
-    "answer": 1,
-    "explanation": "A poluição sonora ocorre quando os ruídos são excessivos e prejudicam a qualidade de vida. Reduzir os ruídos ajuda a evitar incômodo e dificuldades para dormir."
-  },
-  {
-    "theme": "Bloco 3 — Poluição e qualidade de vida",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Uma rua comercial tem tantos cartazes, placas e anúncios que ficou difícil perceber as outras partes da paisagem. Qual problema está ocorrendo?",
-    "options": [
-      "Poluição da água, pela concentração de informações.",
-      "Poluição do ar, pela quantidade de fachadas coloridas.",
-      "Poluição sonora, pela existência de publicidade.",
-      "Poluição visual, pelo excesso de informações na paisagem."
-    ],
-    "answer": 3,
-    "explanation": "Quando cartazes, placas e outros anúncios se acumulam em excesso, podem causar poluição visual, dificultar a observação da paisagem e distrair as pessoas."
-  },
-  {
-    "theme": "Bloco 3 — Poluição e qualidade de vida",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Dois bairros desejam melhorar a qualidade ambiental. Qual conjunto de medidas contribui para reduzir a poluição da água e do ar?",
-    "options": [
-      "Tratar o esgoto, mas continuar queimando lixo ao ar livre.",
-      "Tratar o esgoto, evitar queimadas e reduzir a emissão de gases poluentes.",
-      "Reduzir a emissão de gases, mas continuar lançando esgoto sem tratamento nos rios.",
-      "Diminuir as buzinas e organizar as placas, sem reduzir a poluição da água ou do ar."
-    ],
-    "answer": 1,
-    "explanation": "O tratamento do esgoto e o descarte correto dos resíduos ajudam a conservar a água. Evitar queimadas e reduzir as emissões de poluentes ajuda a proteger o ar."
-  },
-  {
-    "theme": "Bloco 4 — Trabalho e paisagens",
-    "themeId": 4,
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
+    "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Uma turma quer investigar como a sombra das árvores influencia a temperatura. Qual comparação torna a investigação mais confiável?",
+    "options": [
+      "Medir em dois locais próximos, no mesmo horário: um à sombra das árvores e outro sem sombra.",
+      "Medir em um local pela manhã e em outro à noite.",
+      "Medir um único ponto em dois dias com condições diferentes.",
+      "Medir em cidades distantes, sem saber a altitude de cada uma."
+    ],
+    "answer": 0,
+    "explanation": "Comparar locais próximos no mesmo horário ajuda a investigar a influência da cobertura vegetal, evitando misturar fatores como horário e altitude."
+  },
+  {
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Em uma viagem, duas famílias sairão de uma cidade quente. Uma vai para uma região de serra, mais elevada; a outra ficará em uma região baixa, de clima semelhante ao da cidade de partida. Qual cuidado a primeira família deve considerar?",
+    "options": [
+      "Levar apenas roupas leves, pois terrenos altos sempre são mais quentes.",
+      "Dispensar a consulta à previsão do tempo por estar perto das montanhas.",
+      "Levar somente roupas para chuva, pois a altitude determina a quantidade de chuva.",
+      "Levar também agasalhos, pois lugares mais elevados costumam ser mais frescos."
+    ],
+    "answer": 3,
+    "explanation": "A temperatura do ar tende a ser menor em locais mais elevados, embora seja importante consultar a previsão do tempo antes da viagem."
+  },
+  {
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Em uma cidade próxima ao oceano, a água do mar ainda está morna depois do pôr do sol. Qual efeito isso pode ter sobre o ar próximo à costa?",
+    "options": [
+      "Fazer a temperatura do ar ficar igual à da água o tempo todo.",
+      "Ajudar a diminuir o resfriamento do ar durante a noite.",
+      "Fazer o ar esfriar mais depressa do que nas regiões distantes do mar.",
+      "Impedir que a temperatura do ar varie durante a noite."
+    ],
+    "answer": 1,
+    "explanation": "A água perde calor lentamente e ajuda a reduzir as variações de temperatura do ar nos lugares próximos ao oceano."
+  },
+  {
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Uma estudante anotou as temperaturas da sua cidade durante sete dias. Qual afirmação ela pode fazer com base apenas nesses registros?",
+    "options": [
+      "Pode descrever as temperaturas observadas naquela semana.",
+      "Pode garantir a temperatura exata de todos os próximos meses.",
+      "Pode afirmar que conhece o clima de todas as estações do ano.",
+      "Pode concluir que todas as cidades vizinhas tiveram as mesmas temperaturas."
+    ],
+    "answer": 0,
+    "explanation": "Os registros de uma semana descrevem aquele período. Para conhecer o clima, é necessário observar as condições atmosféricas durante muitos anos."
+  },
+  {
+    "theme": "Bloco 1 — Clima, vegetação e paisagem",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "A previsão para o dia de um passeio de barco indicava ventos fortes. No dia seguinte, uma nova previsão indicou ventos mais fracos. O que os responsáveis devem fazer?",
+    "options": [
+      "Ignorar a nova previsão e seguir o que foi decidido inicialmente.",
+      "Considerar que a primeira previsão garante o tempo do passeio.",
+      "Consultar as informações atualizadas antes de decidir se o passeio poderá ocorrer com segurança.",
+      "Concluir que não haverá vento em nenhum horário do passeio."
+    ],
+    "answer": 2,
+    "explanation": "As previsões podem mudar quando chegam novas informações. Consultar dados atualizados ajuda a planejar atividades com mais segurança."
+  },
+  {
+    "theme": "Bloco 2 — Poluição ambiental",
+    "themeId": 2,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Uma comunidade utiliza a água de um riacho. Após o acúmulo de lixo em suas margens, algumas famílias passaram a buscar água em outro lugar. Qual cuidado é mais adequado para o riacho?",
+    "options": [
+      "Empurrar os resíduos para o leito, deixando as margens limpas.",
+      "Transferir o lixo para um trecho mais distante do mesmo riacho.",
+      "Esperar a chuva levar todos os resíduos para longe.",
+      "Recolher os resíduos e impedir que novos descartes cheguem ao riacho."
+    ],
+    "answer": 3,
+    "explanation": "Retirar os resíduos e evitar novos descartes protege a água e os seres vivos que dependem desse ambiente."
+  },
+  {
+    "theme": "Bloco 2 — Poluição ambiental",
+    "themeId": 2,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Dois ônibus percorrem a mesma distância: um lança grande quantidade de fumaça pelo escapamento; o outro lança muito menos. Por que a manutenção do primeiro veículo é importante para o ambiente?",
+    "options": [
+      "Porque pode diminuir a quantidade de poluentes lançados na atmosfera.",
+      "Porque a fumaça deixa de ser prejudicial quando o veículo está em movimento.",
+      "Porque gases lançados pelos veículos afetam apenas o interior dos ônibus.",
+      "Porque veículos bem cuidados não transformam a paisagem das cidades."
+    ],
+    "answer": 0,
+    "explanation": "A manutenção pode reduzir a emissão de poluentes pelos veículos e contribuir para a melhora da qualidade do ar."
+  },
+  {
+    "theme": "Bloco 2 — Poluição ambiental",
+    "themeId": 2,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Uma turma tentou ouvir uma explicação ao lado de uma rua movimentada. Embora a professora falasse normalmente, os alunos não conseguiam acompanhar suas palavras. Qual efeito do problema eles perceberam?",
+    "options": [
+      "Diminuição da capacidade de enxergar a paisagem.",
+      "Alteração da qualidade da água utilizada pela escola.",
+      "Dificuldade de comunicação causada pelo excesso de ruídos.",
+      "Aumento da temperatura provocado pela presença de veículos."
+    ],
+    "answer": 2,
+    "explanation": "Ruídos excessivos podem atrapalhar a comunicação e a concentração, além de prejudicar a saúde."
+  },
+  {
+    "theme": "Bloco 2 — Poluição ambiental",
+    "themeId": 2,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Uma loja instalou uma placa que cobre quase toda sua fachada. Outras lojas da rua fizeram o mesmo. Os moradores passaram a ter dificuldade de reconhecer os prédios e observar seus detalhes. Que mudança ajudaria a melhorar a paisagem sem impedir a identificação das lojas?",
+    "options": [
+      "Colocar placas maiores para que todas tenham o mesmo destaque.",
+      "Usar placas menores e deixar parte das fachadas visível.",
+      "Retirar as árvores para deixar mais espaço para anúncios.",
+      "Manter as placas e pintar todas as fachadas da mesma cor."
+    ],
+    "answer": 1,
+    "explanation": "Placas menores e bem organizadas reduzem o excesso de informações visuais e permitem observar outros elementos da paisagem."
+  },
+  {
+    "theme": "Bloco 2 — Poluição ambiental",
+    "themeId": 2,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Depois de queimadas em uma área rural, uma comunidade vizinha observou fumaça no ar. Qual decisão ajudaria a prevenir que o problema se repetisse?",
+    "options": [
+      "Realizar as queimadas em dias de vento forte.",
+      "Queimar somente quando a fumaça for difícil de observar.",
+      "Transferir as queimadas para um terreno mais próximo das moradias.",
+      "Utilizar formas de limpar ou preparar o terreno que não dependam da queima."
+    ],
+    "answer": 3,
+    "explanation": "Evitar queimadas ajuda a reduzir os poluentes lançados no ar. O vento pode levar a fumaça a outras comunidades."
+  },
+  {
+    "theme": "Bloco 3 — Espaços urbano e rural e atividades econômicas",
+    "themeId": 3,
+    "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Um mapa de uma cidade usa azul para representar os rios, verde para a vegetação e cinza para ruas e construções. Na área A predominam ruas e construções; na área B há também um rio e muitas árvores. O que podemos concluir?",
     "options": [
       "A área A é uma paisagem natural porque foi representada em cinza.",
@@ -487,60 +488,60 @@
     "explanation": "Um mapa utiliza cores e símbolos para representar os elementos da paisagem. As cidades podem apresentar ruas, construções, rios e áreas verdes distribuídos de diferentes maneiras."
   },
   {
-    "theme": "Bloco 4 — Trabalho e paisagens",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Em uma propriedade rural, trabalhadores cultivam mandioca e criam ovelhas. Em outra área, pessoas retiram minério de ferro da natureza. Quais atividades aparecem nesses exemplos?",
+    "theme": "Bloco 3 — Espaços urbano e rural e atividades econômicas",
+    "themeId": 3,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Um grupo de trabalhadores recolhe areia de uma jazida para fornecer material de construção. Qual atividade econômica é realizada no local de retirada da areia?",
     "options": [
-      "Agricultura, pecuária e extrativismo mineral.",
-      "Pecuária, agricultura e comércio.",
-      "Extrativismo mineral, indústria e pecuária.",
-      "Agricultura, indústria e prestação de serviços."
-    ],
-    "answer": 0,
-    "explanation": "A agricultura é o cultivo de plantas; a pecuária é a criação de animais; o extrativismo mineral consiste na retirada de recursos minerais da natureza."
-  },
-  {
-    "theme": "Bloco 4 — Trabalho e paisagens",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma pedreira extrai calcário, que pode ser utilizado na fabricação de cimento. Que transformação pode ocorrer no local dessa atividade?",
-    "options": [
-      "O calcário passa a ser cultivado em canteiros.",
-      "A extração não altera o terreno porque utiliza recursos naturais.",
-      "O terreno se transforma apenas pela construção de lojas.",
-      "A retirada de rochas modifica o terreno e pode remover parte da vegetação."
-    ],
-    "answer": 3,
-    "explanation": "O extrativismo mineral fornece recursos para a fabricação de produtos. A retirada de rochas e outros minerais pode alterar o relevo, remover vegetação e afetar os animais e a água."
-  },
-  {
-    "theme": "Bloco 4 — Trabalho e paisagens",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Duas propriedades produzem alimentos. Na primeira, os trabalhadores colhem à mão; na segunda, utilizam uma colheitadeira. Qual conclusão está correta?",
-    "options": [
-      "Só a primeira propriedade realiza agricultura.",
-      "As duas realizam atividades agrícolas, mas utilizam formas de trabalho diferentes.",
-      "A segunda deixou de ser rural porque possui máquinas.",
-      "Só a segunda propriedade transforma a paisagem."
+      "Pecuária, pois a areia é um recurso da natureza.",
+      "Extrativismo mineral, pois o material é retirado diretamente da natureza.",
+      "Comércio, pois o material será vendido depois.",
+      "Agricultura, pois a atividade ocorre em uma área de terra."
     ],
     "answer": 1,
-    "explanation": "O trabalho rural pode ser manual ou mecanizado. As paisagens rurais variam conforme as atividades, os trabalhadores e os equipamentos utilizados."
+    "explanation": "A retirada de areia e outros materiais minerais da natureza é uma atividade de extrativismo mineral."
   },
   {
-    "theme": "Bloco 4 — Trabalho e paisagens",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma padaria da cidade utiliza farinha de trigo produzida a partir de grãos cultivados no campo. O agricultor compra ferramentas e equipamentos fabricados na cidade. O que esses exemplos mostram?",
+    "theme": "Bloco 3 — Espaços urbano e rural e atividades econômicas",
+    "themeId": 3,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Uma cooperativa rural precisa conservar alimentos antes de enviá-los aos mercados. Para isso, contratou uma empresa especializada em armazenar os produtos em local refrigerado. Qual atividade a empresa contratada realiza?",
     "options": [
-      "Que campo e cidade trocam produtos e dependem um do outro.",
-      "Que os produtos do campo não são utilizados na cidade.",
-      "Que o campo produz todos os equipamentos de que necessita.",
-      "Que a cidade realiza todas as etapas da agricultura."
+      "Agricultura, porque os alimentos foram cultivados.",
+      "Extrativismo mineral, porque usa equipamentos.",
+      "Prestação de serviços, porque realiza um trabalho para a cooperativa.",
+      "Pecuária, porque os alimentos serão vendidos."
+    ],
+    "answer": 2,
+    "explanation": "Armazenar mercadorias para outra empresa é uma prestação de serviços. O tipo de atividade depende do trabalho realizado, e não apenas do produto."
+  },
+  {
+    "theme": "Bloco 3 — Espaços urbano e rural e atividades econômicas",
+    "themeId": 3,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Uma propriedade rural passou a utilizar um sistema de irrigação para cuidar de sua plantação. Depois disso, os trabalhadores conseguiram cultivar alimentos em períodos com pouca chuva. O que esse exemplo mostra?",
+    "options": [
+      "A utilização de equipamentos pode modificar a produção no campo.",
+      "Quando são instalados equipamentos, a propriedade passa a fazer parte da cidade.",
+      "O cultivo deixa de ser uma atividade rural quando utiliza tecnologia.",
+      "Os trabalhadores não precisam mais cuidar da plantação."
     ],
     "answer": 0,
-    "explanation": "Campo e cidade têm atividades diferentes, mas se complementam. O campo fornece matérias-primas e alimentos; a cidade fornece produtos industrializados, comércio e serviços."
+    "explanation": "O trabalho no campo pode contar com técnicas e equipamentos que contribuem para a produção, sem deixar de ser uma atividade rural."
+  },
+  {
+    "theme": "Bloco 3 — Espaços urbano e rural e atividades econômicas",
+    "themeId": 3,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Uma fábrica da cidade recebeu madeira e produziu mesas. Uma loja comprou essas mesas para oferecê-las às famílias. Em que etapa houve transformação da matéria-prima em um produto?",
+    "options": [
+      "Na escolha da mesa pela família.",
+      "Na venda das mesas pela loja.",
+      "No transporte das mesas até a loja.",
+      "Na fabricação das mesas a partir da madeira."
+    ],
+    "answer": 3,
+    "explanation": "A fabricação das mesas transforma a madeira em um produto. A venda ocorre em outra etapa da atividade econômica."
   }
 ];
 
@@ -834,7 +835,7 @@
       document.getElementById('result-screen').classList.remove('hidden');
 
       let totalCorrect = 0;
-      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const themeScores = { 1: 0, 2: 0, 3: 0 };
       const missedItems = [];
       const letters = ['A', 'B', 'C', 'D'];
 
@@ -871,12 +872,13 @@
         motBox.textContent = 'Bom esforço! Leia com atenção a revisão das questões abaixo e clique em Jogar Novamente para praticar mais!';
       }
 
-      // Atualiza as 4 barras de desempenho temático
-      for (let t = 1; t <= 4; t++) {
+      // Atualiza as 3 barras de desempenho temático
+      for (let t = 1; t <= 3; t++) {
         const score = themeScores[t];
         const total = questionsData.filter(q => q.themeId === t).length;
         document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
         document.getElementById(`theme${t}-bar`).style.width = `${(score / total) * 100}%`;
+        document.getElementById(`theme${t}-specific-link`).classList.toggle('hidden', score === total);
       }
 
       // Lista de revisão das questões erradas ou puladas
@@ -930,7 +932,7 @@
 
     function restartQuiz() {
       stopConfetti();
-      questionsData = [1,2,3,4].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
+      questionsData = [1,2,3].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
       userAnswers = new Array(questionsData.length).fill(null);
       currentIndex = 0;
       isReviewMode = false;

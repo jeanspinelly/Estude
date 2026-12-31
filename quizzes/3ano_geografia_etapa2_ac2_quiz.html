@@ -57,6 +57,14 @@
 <style>body{min-height:100vh;min-height:100dvh} main{width:100%;max-width:900px!important;justify-content:flex-start!important} #start-screen{display:none!important} @media(max-width:640px){main{padding-top:12px!important;padding-bottom:12px!important} header>div{padding:8px 12px!important} #quiz-screen{margin-top:0}}</style><style>
 /* Essential layout also works if the external CSS library is unavailable. */
 *{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100dvh;color:#18264b} .hidden{display:none!important}header{background:white;position:sticky;top:0;z-index:30}header>div{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:auto;padding:12px 16px}header>div>div:last-child{display:flex;align-items:center;gap:8px}main{flex:1;margin:0 auto;padding:16px;width:100%;max-width:900px!important}#quiz-screen>div{margin-bottom:14px}#quiz-screen>div:first-child,#question-card{background:white;border:1px solid #e0e6f5;border-radius:18px;padding:clamp(14px,3vw,28px)}#question-text{font-size:clamp(18px,2.5vw,25px);line-height:1.4;margin:0 0 16px}#options-container{display:grid;gap:10px}#options-container button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:2px solid #dce3ff;border-radius:12px;font:inherit;font-weight:700;min-height:48px}#options-container button:not(:disabled){background:#fff;color:#18264b}#quiz-screen>div:last-child{display:flex;justify-content:space-between;gap:10px}button{cursor:pointer;font-family:inherit}#next-btn,#prev-btn,header button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;font-weight:700}#next-btn{background:#3455f5;color:white}#prev-btn,header button{background:#fff;color:#18264b}#prev-btn:disabled{opacity:.4}#feedback-box{padding:14px;border-radius:12px;margin-top:14px}#quiz-screen>div:first-child>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}#progress-bar{height:10px;background:#3455f5;border-radius:10px}#progress-bar.parent{background:#dce3ff}#confetti-canvas{pointer-events:none}#options-container button.bg-emerald-50{background:#ecfdf5;border-color:#10b981}#options-container button.bg-rose-50{background:#fff1f2;border-color:#f43f5e}#options-container button.bg-slate-50{background:#f8fafc} @media(max-width:640px){main{padding:12px}#sound-label{display:none}#question-card{padding:14px}#quiz-screen>div{margin-bottom:10px}}
+</style><style>
+.specific-review-link {display:inline-block;color:#2845D4;text-decoration:none;font-size:13px;font-weight:800;line-height:1.4;margin-top:3px;padding:3px 0}
+.specific-review-link.hidden {display:none}
+.specific-review-link:hover,.specific-review-link:focus-visible{text-decoration:underline}
+.specific-review-link:focus-visible{outline:2px solid #3455F5;outline-offset:3px;border-radius:3px}
+#question-theme-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+#result-screen [id$="-score-text"]{flex:none;margin-left:9px}
+#question-counter{flex-shrink:0}
 </style></head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
@@ -168,42 +176,46 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Solo: uso e degradação</span>
+                  <span>1. Solo: importância, degradação e conservação</span>
                   <span id="theme1-score-text" class="text-sky-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme1-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_solo_importancia_degradacao_e_conservacao_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Solo: importância, degradação e conservação">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>2. Água: importância e conservação</span>
+                  <span>2. Água: importância, utilização e conservação</span>
                   <span id="theme2-score-text" class="text-amber-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme2-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_agua_importancia_utilizacao_e_conservacao_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Água: importância, utilização e conservação">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>3. Saneamento e qualidade ambiental</span>
+                  <span>3. Saneamento básico e saúde</span>
                   <span id="theme3-score-text" class="text-rose-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme3-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_saneamento_basico_e_saude_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Saneamento básico e saúde">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>4. Consumo, lixo e reciclagem</span>
+                  <span>4. Consumo consciente, lixo e reciclagem</span>
                   <span id="theme4-score-text" class="text-sky-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme4-specific-link" class="specific-review-link hidden" href="../simulados/3ano_geografia_consumo_consciente_lixo_e_reciclagem_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Consumo consciente, lixo e reciclagem">Praticar no simulado específico ↗</a>
               </div>
             </div>
           </div>
@@ -263,7 +275,7 @@
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Solo: uso e degradação",
+    "theme": "Bloco 1 — Solo: importância, degradação e conservação",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Uma comunidade construiu casas e cultivou uma horta em terrenos próximos. Que característica do solo explica sua importância nessas duas atividades?",
@@ -277,119 +289,119 @@
     "explanation": "O solo é a camada superficial do planeta onde vivemos. Nele crescem muitas plantas, vivem animais e são realizadas atividades humanas, como a agricultura e a construção de moradias."
   },
   {
-    "theme": "Bloco 1 — Solo: uso e degradação",
+    "theme": "Bloco 1 — Solo: importância, degradação e conservação",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Em uma atividade, a turma despejou a mesma quantidade de água sobre dois terrenos: um com terra e grama e outro coberto por cimento. Em qual deles a água tende a penetrar com mais facilidade?",
+    "question": "Após a reforma de uma rua, os moradores perceberam que as poças demoravam mais a desaparecer. Antes da obra, havia áreas de terra entre as calçadas. Qual mudança pode explicar o resultado?",
     "options": [
-      "No terreno cimentado, pois o cimento absorve mais água.",
-      "Nos dois terrenos, pois a cobertura não interfere na passagem da água.",
-      "No terreno cimentado, pois a superfície é mais lisa.",
-      "No terreno com terra e grama, pois ele permite a infiltração da água."
-    ],
-    "answer": 3,
-    "explanation": "Gramados e outros tipos de cobertura permeável permitem que a água da chuva penetre no solo. O cimento e o asfalto dificultam essa passagem, tornando o solo impermeabilizado."
-  },
-  {
-    "theme": "Bloco 1 — Solo: uso e degradação",
-    "themeId": 1,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Após chuvas fortes, apareceram sulcos em um terreno desmatado. Em outro local, parte da terra de uma encosta sem vegetação deslizou. Que problemas ocorreram, respectivamente?",
-    "options": [
-      "Erosão e deslizamento.",
-      "Deslizamento e assoreamento.",
-      "Impermeabilização e erosão.",
-      "Assoreamento e impermeabilização."
-    ],
-    "answer": 0,
-    "explanation": "A erosão é o desgaste e o transporte de partículas do solo. Em encostas, a água da chuva também pode contribuir para deslizamentos. A cobertura vegetal ajuda a proteger o terreno e reduzir esses riscos."
-  },
-  {
-    "theme": "Bloco 1 — Solo: uso e degradação",
-    "themeId": 1,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma mineradora retirou a vegetação para explorar minério. Em outra área, houve uma queimada para preparar o terreno para o plantio. Quais impactos essas atividades podem causar, respectivamente?",
-    "options": [
-      "Proteção do solo e diminuição da poluição do ar.",
-      "Aumento da vegetação e conservação dos nutrientes do solo.",
-      "Exposição do solo e perda de nutrientes do solo, além de poluição do ar.",
-      "Proteção contra a erosão e aumento da fertilidade do solo."
-    ],
-    "answer": 2,
-    "explanation": "A extração mineral pode retirar a vegetação e deixar o solo desprotegido. As queimadas podem destruir nutrientes do solo e liberar poluentes no ar. Controlar a mineração e evitar queimadas ajuda a conservar o ambiente."
-  },
-  {
-    "theme": "Bloco 1 — Solo: uso e degradação",
-    "themeId": 1,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Em uma plantação próxima a um açude, o produtor quer reduzir os impactos do cultivo sobre a natureza. Qual medida contribui para isso?",
-    "options": [
-      "Aumentar o uso de agrotóxicos para evitar qualquer inseto.",
-      "Retirar a vegetação das margens do açude para ampliar o cultivo.",
-      "Descartar as embalagens de produtos agrícolas no próprio terreno.",
-      "Priorizar adubo orgânico e métodos naturais de controle de pragas."
-    ],
-    "answer": 3,
-    "explanation": "O uso inadequado de agrotóxicos pode contaminar o solo e as águas. O adubo orgânico e métodos naturais de controle de pragas ajudam a reduzir impactos ambientais."
-  },
-  {
-    "theme": "Bloco 2 — Água: importância e conservação",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Uma pequena fábrica utiliza água na produção de mercadorias. Uma fazenda usa água para os animais e para as plantações. O que esses exemplos mostram?",
-    "options": [
-      "A água é importante para diversas atividades econômicas.",
-      "A água é utilizada nas atividades econômicas somente para limpeza.",
-      "A água é necessária à agricultura, mas dispensável na pecuária.",
-      "A água tem importância na indústria, mas não na produção de alimentos."
-    ],
-    "answer": 0,
-    "explanation": "Além de ser indispensável à vida, a água é usada na agricultura, na criação de animais, na indústria e em muitas outras atividades humanas."
-  },
-  {
-    "theme": "Bloco 2 — Água: importância e conservação",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Uma plantação precisa receber água mesmo quando as chuvas são insuficientes. Qual atividade permite atender a essa necessidade?",
-    "options": [
-      "Canalização de esgoto.",
-      "Impermeabilização do terreno.",
-      "Irrigação das plantações.",
-      "Coleta seletiva de resíduos."
-    ],
-    "answer": 2,
-    "explanation": "A irrigação fornece água às plantas quando as chuvas são insuficientes ou mal distribuídas, contribuindo para a produção agrícola."
-  },
-  {
-    "theme": "Bloco 2 — Água: importância e conservação",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Uma escola instalou uma cisterna para armazenar água da chuva. Qual uso dessa água contribui para evitar o desperdício de água tratada?",
-    "options": [
-      "Beber a água armazenada sem nenhum tratamento.",
-      "Regar o jardim com a água armazenada.",
-      "Deixar a água escorrer para a rua após cada chuva.",
-      "Lavar os pátios com água tratada e descartar a água da cisterna."
+      "O aumento da quantidade de árvores na rua.",
+      "A substituição das áreas de terra por uma superfície que dificulta a entrada da água no solo.",
+      "A diminuição da quantidade de construções próximas à rua.",
+      "A existência de espaços por onde a água penetra no terreno."
     ],
     "answer": 1,
-    "explanation": "Armazenar e aproveitar a água da chuva para usos que não exigem água potável, como regar jardins, ajuda a conservar esse recurso natural."
+    "explanation": "Quando o solo é coberto por materiais impermeáveis, como concreto, a água encontra dificuldade para penetrar. Ela pode permanecer na superfície e formar poças."
   },
   {
-    "theme": "Bloco 2 — Água: importância e conservação",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Dois riachos recebem a mesma quantidade de chuva. Um possui vegetação preservada nas margens; o outro teve essa vegetação retirada. O que pode ocorrer com mais facilidade no segundo riacho?",
+    "theme": "Bloco 1 — Solo: importância, degradação e conservação",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Uma equipe registrou duas alterações depois de uma chuva: em um terreno apareceram pequenos canais por onde a terra foi levada; em outro, uma grande porção de terra de uma encosta se deslocou de uma vez. Qual registro identifica corretamente os dois fenômenos?",
     "options": [
-      "O aprofundamento do leito por causa da proteção das raízes.",
-      "A redução do transporte de terra para dentro da água.",
-      "O aumento da proteção das margens contra desbarrancamentos.",
-      "O acúmulo de terra no leito, deixando o riacho mais raso."
+      "Erosão no primeiro terreno e deslizamento no segundo.",
+      "Deslizamento no primeiro terreno e erosão no segundo.",
+      "Assoreamento nos dois terrenos.",
+      "Impermeabilização nos dois terrenos."
+    ],
+    "answer": 0,
+    "explanation": "A erosão envolve o desgaste e o transporte de materiais do solo. O deslizamento envolve o deslocamento de uma porção do terreno, como pode acontecer em encostas."
+  },
+  {
+    "theme": "Bloco 1 — Solo: importância, degradação e conservação",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Uma área de terra ao lado de uma horta começou a ser usada para descartar embalagens e outros resíduos. Por que essa prática pode comprometer a utilização da horta?",
+    "options": [
+      "Porque todo resíduo descartado se transforma em adubo.",
+      "Porque as embalagens aumentam a proteção natural do terreno.",
+      "Porque o descarte inadequado pode contaminar o solo utilizado no cultivo.",
+      "Porque os resíduos afetam apenas a aparência da área, sem modificar o solo."
+    ],
+    "answer": 2,
+    "explanation": "Resíduos descartados de forma inadequada podem contaminar o solo e prejudicar o cultivo. O descarte deve ser feito em locais apropriados."
+  },
+  {
+    "theme": "Bloco 1 — Solo: importância, degradação e conservação",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Um agricultor observou que parte dos produtos utilizados para combater pragas estava sendo carregada pela chuva para fora da plantação. Qual cuidado ajudaria a diminuir esse impacto?",
+    "options": [
+      "Aplicar uma quantidade maior dos produtos sempre que chover.",
+      "Aumentar a aplicação perto de rios e açudes.",
+      "Descartar as sobras dos produtos na terra ao redor da plantação.",
+      "Utilizar métodos de controle de pragas que reduzam a contaminação do solo e da água."
     ],
     "answer": 3,
-    "explanation": "A mata ciliar protege o solo das margens. Sem ela, a chuva pode transportar terra para dentro dos rios e riachos, provocando assoreamento."
+    "explanation": "É importante evitar o uso inadequado de produtos que podem contaminar o solo e a água. Métodos naturais de controle de pragas podem contribuir para reduzir esse impacto."
   },
   {
-    "theme": "Bloco 2 — Água: importância e conservação",
+    "theme": "Bloco 2 — Água: importância, utilização e conservação",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Uma fábrica e uma propriedade rural precisaram diminuir suas atividades durante um período de falta de água. O que esse fato demonstra?",
+    "options": [
+      "A disponibilidade de água pode interferir tanto na produção industrial quanto na produção rural.",
+      "A falta de água interfere na vida das pessoas, mas não afeta o trabalho.",
+      "Somente a produção rural depende da disponibilidade de água.",
+      "A água utilizada nas fábricas não faz parte dos recursos naturais."
+    ],
+    "answer": 0,
+    "explanation": "A água é utilizada em várias atividades econômicas. Sua falta pode afetar a produção de alimentos, a criação de animais e a fabricação de mercadorias."
+  },
+  {
+    "theme": "Bloco 2 — Água: importância, utilização e conservação",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "O reservatório de uma usina que utiliza água para produzir eletricidade está com o nível muito baixo. Além de atender à usina, o reservatório precisa fornecer água para a população. O que essa situação mostra?",
+    "options": [
+      "A produção de energia deve ser a única finalidade da água.",
+      "A população não depende dos reservatórios quando utiliza eletricidade.",
+      "É necessário cuidar da disponibilidade de água para atender a diferentes necessidades.",
+      "A quantidade de água disponível não interfere no funcionamento desse tipo de usina."
+    ],
+    "answer": 2,
+    "explanation": "A água pode atender a várias necessidades, inclusive abastecimento e geração de energia. Sua utilização deve ser planejada para preservar esse recurso."
+  },
+  {
+    "theme": "Bloco 2 — Água: importância, utilização e conservação",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "Uma família recolheu, em uma bacia limpa, a água utilizada para lavar verduras sem sabão. Qual destino é adequado para aproveitar essa água sem utilizar mais água tratada?",
+    "options": [
+      "Armazená-la para beber depois.",
+      "Aproveitá-la para regar as plantas.",
+      "Deixá-la correr pela rua.",
+      "Misturá-la à água destinada ao preparo de alimentos."
+    ],
+    "answer": 1,
+    "explanation": "A água utilizada para lavar verduras, sem produtos de limpeza, pode ser aproveitada para regar plantas. A reutilização ajuda a conservar a água tratada."
+  },
+  {
+    "theme": "Bloco 2 — Água: importância, utilização e conservação",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
+    "question": "A profundidade de um riacho foi medida duas vezes no mesmo local e em condições semelhantes. Na segunda medição, havia mais terra acumulada no fundo. Qual transformação esses registros indicam?",
+    "options": [
+      "O fundo ficou mais profundo porque recebeu sedimentos.",
+      "O acúmulo de terra não alterou a profundidade.",
+      "A terra acumulada transformou a água em solo impermeável.",
+      "O acúmulo de materiais tornou o riacho mais raso."
+    ],
+    "answer": 3,
+    "explanation": "A terra transportada e depositada no fundo de um curso de água pode diminuir sua profundidade. Esse acúmulo é chamado de assoreamento."
+  },
+  {
+    "theme": "Bloco 2 — Água: importância, utilização e conservação",
     "themeId": 2,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Um acidente durante o transporte de petróleo deixou manchas de óleo no mar. Por que é importante evitar acidentes desse tipo?",
@@ -403,119 +415,119 @@
     "explanation": "O derramamento de petróleo contamina as águas e pode afetar muitos seres vivos. O cuidado das empresas responsáveis pelo transporte é fundamental para prevenir esse problema."
   },
   {
-    "theme": "Bloco 3 — Saneamento e qualidade ambiental",
+    "theme": "Bloco 3 — Saneamento básico e saúde",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Em um bairro, a água chega às casas, mas não passa por tratamento adequado. Que serviço de saneamento precisa ser melhorado para garantir água de qualidade à população?",
+    "question": "Em uma comunidade, as famílias recebem água tratada por caminhões porque ainda não existe uma rede de distribuição. Qual obra ajudaria a levar a água regularmente até as moradias?",
     "options": [
-      "A limpeza das ruas do bairro.",
-      "A coleta dos materiais recicláveis.",
-      "O tratamento e o abastecimento de água.",
-      "A construção de áreas de lazer."
+      "Instalar placas de orientação nas ruas.",
+      "Construir um local para guardar materiais recicláveis.",
+      "Instalar uma rede de canos ligada ao sistema de abastecimento.",
+      "Abrir novas ruas sem instalar tubulações."
     ],
     "answer": 2,
-    "explanation": "O tratamento e o abastecimento de água são serviços de saneamento básico. Eles ajudam a oferecer água de qualidade à população."
+    "explanation": "Uma rede de distribuição permite que a água tratada chegue regularmente às moradias. Abastecimento e tratamento são partes importantes do saneamento."
   },
   {
-    "theme": "Bloco 3 — Saneamento e qualidade ambiental",
+    "theme": "Bloco 3 — Saneamento básico e saúde",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Uma cidade recolhe o lixo regularmente, mas ainda despeja esgoto sem tratamento em um rio. O que podemos concluir?",
+    "question": "Uma obra levou o esgoto de várias casas por canos até um ponto fora do bairro. Entretanto, o esgoto continuou sendo despejado na natureza sem tratamento. Qual cuidado ainda falta?",
     "options": [
-      "A cidade já dispõe de um serviço de saneamento, mas precisa melhorar o tratamento de esgoto.",
-      "A coleta de lixo resolve também o problema do esgoto lançado no rio.",
-      "O tratamento de esgoto deixou de ser necessário porque há coleta de lixo.",
-      "O rio não será afetado, pois o lixo das ruas é recolhido."
+      "Tratar o esgoto antes de devolvê-lo ao ambiente.",
+      "Aumentar somente a quantidade de canos nas casas.",
+      "Cobrir as calçadas sobre todos os canos.",
+      "Levar a água tratada para o mesmo local de despejo."
     ],
     "answer": 0,
-    "explanation": "O saneamento básico envolve diferentes serviços, como a coleta de lixo, o tratamento da água e a coleta e o tratamento de esgoto. Todos contribuem para a saúde e a conservação do ambiente."
+    "explanation": "A coleta conduz o esgoto para fora das moradias, mas não elimina seus poluentes. O tratamento é necessário para diminuir a contaminação do ambiente."
   },
   {
-    "theme": "Bloco 3 — Saneamento e qualidade ambiental",
+    "theme": "Bloco 3 — Saneamento básico e saúde",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Os moradores de uma rua perceberam que o esgoto estava correndo a céu aberto. Qual iniciativa coletiva contribui diretamente para resolver esse problema?",
+    "question": "Os moradores de um bairro perceberam que alguns serviços de saneamento não atendiam a todas as ruas. Qual iniciativa ajudaria a comunidade a solicitar a solução de forma organizada?",
     "options": [
-      "Separar o lixo reciclável e deixar o esgoto como está.",
-      "Usar menos cartazes e placas nas fachadas.",
-      "Plantar árvores sem providenciar o tratamento do esgoto.",
-      "Solicitar ao poder público a canalização e o tratamento do esgoto."
+      "Cada família identificar apenas os problemas de sua casa, sem informar ninguém.",
+      "Esperar que os serviços melhorem sem comunicar as dificuldades.",
+      "Transferir os resíduos das ruas menos atendidas para outras ruas.",
+      "Registrar os problemas e apresentar a solicitação de melhorias à prefeitura."
     ],
     "answer": 3,
-    "explanation": "Os serviços de saneamento básico são responsabilidade do poder público. A população pode cobrar melhorias, como a coleta e o tratamento do esgoto."
+    "explanation": "A comunidade pode identificar problemas coletivos e solicitar ações do poder público para melhorar os serviços de saneamento."
   },
   {
-    "theme": "Bloco 3 — Saneamento e qualidade ambiental",
+    "theme": "Bloco 3 — Saneamento básico e saúde",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Em uma praça, há restos de comida e sacos de lixo espalhados. Por que o recolhimento adequado desses resíduos pode melhorar a saúde da população?",
+    "question": "Uma escola realizou uma campanha para evitar que restos de alimentos permanecessem espalhados nas áreas comuns. Qual benefício essa ação pode trazer?",
     "options": [
-      "Porque aumenta as fontes de alimento para ratos e baratas.",
-      "Porque reduz a sujeira e a presença de animais que podem transmitir doenças.",
-      "Porque substitui todos os serviços de tratamento da água.",
-      "Porque impede que a chuva caia sobre as ruas."
+      "Aumentar os locais onde ratos e insetos encontram alimento.",
+      "Diminuir as condições que atraem animais que podem transmitir doenças.",
+      "Dispensar os cuidados com a água que os estudantes bebem.",
+      "Substituir o tratamento do esgoto da escola."
     ],
     "answer": 1,
-    "explanation": "O lixo acumulado pode atrair animais que transmitem doenças. Limpar os espaços públicos e dar destino adequado aos resíduos contribui para um ambiente mais saudável."
+    "explanation": "O acúmulo de restos de alimentos pode atrair ratos, baratas e outros animais. A limpeza e a destinação adequada dos resíduos ajudam a proteger a saúde."
   },
   {
-    "theme": "Bloco 3 — Saneamento e qualidade ambiental",
+    "theme": "Bloco 3 — Saneamento básico e saúde",
     "themeId": 3,
     "badgeColor": "bg-rose-100 text-rose-800",
-    "question": "Uma prefeitura quer melhorar as condições ambientais de um bairro que tem pouco espaço verde e esgoto sem tratamento. Qual plano atende aos dois problemas?",
+    "question": "Em uma rua, a água da chuva costuma ficar acumulada mesmo quando a coleta de resíduos e o tratamento de esgoto funcionam. Qual serviço merece atenção para diminuir esse problema?",
     "options": [
-      "Pavimentar todos os terrenos e aumentar o número de construções.",
-      "Conservar os terrenos verdes, mas manter o esgoto a céu aberto.",
-      "Ampliar as áreas verdes e implantar a coleta e o tratamento de esgoto.",
-      "Organizar a coleta de lixo sem cuidar das áreas verdes nem do esgoto."
+      "A distribuição de água tratada para as moradias.",
+      "A fabricação e a venda de recipientes para lixo.",
+      "A organização da passagem da água da chuva pelas estruturas de drenagem, como os bueiros.",
+      "O tratamento da água destinada ao consumo."
     ],
     "answer": 2,
-    "explanation": "A ampliação das áreas verdes e a melhoria do saneamento básico ajudam a tornar o ambiente mais saudável. A vegetação protege o solo, e o tratamento do esgoto reduz a poluição das águas."
+    "explanation": "As estruturas de drenagem ajudam a conduzir a água da chuva. Seu bom funcionamento contribui para reduzir o acúmulo de água nas ruas."
   },
   {
-    "theme": "Bloco 4 — Consumo, lixo e reciclagem",
+    "theme": "Bloco 4 — Consumo consciente, lixo e reciclagem",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma loja oferece novidades todos os meses. Muitas pessoas descartam objetos que ainda poderiam usar para comprar outros. Qual consequência desse hábito aparece no conteúdo estudado?",
+    "question": "Antes de ir ao mercado, uma criança conferiu o que ainda havia na despensa e ajudou a organizar uma lista. Como essa atitude pode contribuir para o consumo consciente?",
     "options": [
-      "O consumo excessivo aumenta a quantidade de lixo e os custos de coleta e tratamento.",
-      "O consumo excessivo reduz a necessidade de aterros sanitários.",
-      "O descarte de objetos em bom estado diminui a quantidade de resíduos.",
-      "A compra frequente de produtos novos facilita a conservação dos recursos naturais."
+      "Ajuda a evitar compras desnecessárias e o desperdício de produtos.",
+      "Faz com que todos os produtos precisem ser substituídos por novos.",
+      "Aumenta a quantidade de embalagens que a família precisa comprar.",
+      "Elimina a necessidade de destinar corretamente os resíduos."
     ],
     "answer": 0,
-    "explanation": "Comprar mais do que precisamos e descartar objetos que ainda podem ser usados aumenta a produção de lixo e dificulta sua destinação adequada."
+    "explanation": "Planejar as compras de acordo com as necessidades evita excessos e desperdícios, reduzindo a quantidade de resíduos produzidos."
   },
   {
-    "theme": "Bloco 4 — Consumo, lixo e reciclagem",
+    "theme": "Bloco 4 — Consumo consciente, lixo e reciclagem",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma turma separou jornais, latas de alumínio, garrafas PET e potes de vidro. Qual sequência indica corretamente as cores dos recipientes para esses materiais, nessa ordem?",
+    "question": "Uma escola conferiu os recipientes da coleta seletiva. Qual dos itens abaixo foi colocado no recipiente incorreto?",
     "options": [
-      "Verde, azul, amarelo e vermelho.",
-      "Vermelho, verde, azul e amarelo.",
-      "Amarelo, vermelho, verde e azul.",
-      "Azul, amarelo, vermelho e verde."
+      "Uma caixa de papelão no recipiente azul.",
+      "Uma lata de metal no recipiente amarelo.",
+      "Um frasco de vidro no recipiente verde.",
+      "Uma embalagem de plástico no recipiente azul."
     ],
     "answer": 3,
-    "explanation": "Na coleta seletiva, a cor azul identifica o papel; a amarela, os metais; a vermelha, o plástico; e a verde, o vidro."
+    "explanation": "O azul identifica papel e papelão; o amarelo, metal; o verde, vidro; e o vermelho, plástico. A embalagem plástica deve ser colocada no recipiente vermelho."
   },
   {
-    "theme": "Bloco 4 — Consumo, lixo e reciclagem",
+    "theme": "Bloco 4 — Consumo consciente, lixo e reciclagem",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Uma cooperativa recebe papel, plástico, metal e vidro recolhidos por catadores de materiais recicláveis. O que acontece quando esses materiais são encaminhados à reciclagem?",
+    "question": "Uma fábrica passou a utilizar parte do papel recolhido pela coleta seletiva para produzir novas folhas. Que vantagem ambiental essa mudança pode oferecer?",
     "options": [
-      "Aumenta a quantidade de lixo que precisa ser levada aos aterros sanitários.",
-      "Parte dos resíduos pode ser transformada em novos produtos, reduzindo o lixo destinado aos aterros.",
-      "Os materiais passam a precisar ser misturados aos resíduos não recicláveis.",
-      "Deixa de ser necessário reduzir o consumo de produtos."
+      "Faz com que o papel deixe de poder ser recolhido após o uso.",
+      "Permite aproveitar materiais descartados na fabricação de novos produtos.",
+      "Torna desnecessário separar o papel dos demais resíduos.",
+      "Aumenta a necessidade de descartar papel em locais inadequados."
     ],
     "answer": 1,
-    "explanation": "O trabalho dos catadores ajuda a recuperar materiais que podem ser reciclados. A reciclagem reduz a quantidade de resíduos encaminhada aos aterros sanitários."
+    "explanation": "A reciclagem aproveita materiais descartados como matéria-prima para fabricar novos produtos e reduz a quantidade de resíduos enviados à disposição final."
   },
   {
-    "theme": "Bloco 4 — Consumo, lixo e reciclagem",
+    "theme": "Bloco 4 — Consumo consciente, lixo e reciclagem",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Uma família está separando os resíduos de casa. Encontrou papéis limpos, garrafas PET e algumas pilhas usadas. Qual é a atitude mais adequada?",
@@ -529,18 +541,18 @@
     "explanation": "Papel e plástico podem ser encaminhados à coleta seletiva. Pilhas e baterias precisam de descarte diferenciado, pois podem conter substâncias que prejudicam o ambiente."
   },
   {
-    "theme": "Bloco 4 — Consumo, lixo e reciclagem",
+    "theme": "Bloco 4 — Consumo consciente, lixo e reciclagem",
     "themeId": 4,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Luísa fez um porta-lápis com um pote que iria descartar. Seu irmão levou algumas latas para a coleta seletiva. Qual é a diferença entre essas duas atitudes?",
+    "question": "Uma turma transformou caixas vazias em organizadores de materiais. Outra turma encaminhou caixas semelhantes para uma empresa que as transforma em papel novo. O que diferencia as duas ações?",
     "options": [
-      "Luísa reutilizou um objeto, e seu irmão encaminhou materiais para a reciclagem.",
-      "Luísa reciclou as latas, e seu irmão reutilizou o pote.",
-      "Os dois descartaram resíduos sem aproveitar os materiais.",
-      "Apenas o irmão ajudou a diminuir a produção de lixo."
+      "A primeira deu um novo uso às caixas; a segunda encaminhou o material para transformação.",
+      "A primeira fabricou papel novo; a segunda apenas guardou as caixas.",
+      "As duas ações consistem em transformar as caixas em papel novo.",
+      "Nenhuma das ações aproveita materiais que seriam descartados."
     ],
     "answer": 0,
-    "explanation": "Reutilizar é dar um novo uso a um objeto sem transformá-lo em outro material. Encaminhar materiais à reciclagem permite que sejam transformados em matéria-prima para novos produtos. As duas atitudes ajudam a reduzir os resíduos."
+    "explanation": "Dar um novo uso a um objeto é reutilizar. Transformar o material em matéria-prima para fabricar novos produtos é reciclar."
   }
 ];
 
@@ -877,6 +889,7 @@
         const total = questionsData.filter(q => q.themeId === t).length;
         document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
         document.getElementById(`theme${t}-bar`).style.width = `${(score / total) * 100}%`;
+        document.getElementById(`theme${t}-specific-link`).classList.toggle('hidden', score === total);
       }
 
       // Lista de revisão das questões erradas ou puladas
