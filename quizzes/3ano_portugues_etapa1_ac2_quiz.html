@@ -71,7 +71,13 @@
 @media(max-width:640px){.quiz-stimulus{padding:12px;margin-bottom:13px}.visual-wave{grid-template-rows:repeat(3,23px)}}
 /* Fallback styles used only when the CSS CDN fails to load. */
 body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #result-screen>div{background:white;border:1px solid #dce3ff;border-radius:20px;padding:18px}body.no-tailwind #result-screen .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}body.no-tailwind #result-screen .grid>div{border:1px solid #dce3ff;padding:12px;border-radius:12px;background:#F7F9FF}body.no-tailwind #result-screen [id^=theme][id$=-bar]{height:9px;background:#3455F5;border-radius:9px}body.no-tailwind #result-screen [id^=theme][id$=-score-text]{float:right}body.no-tailwind #result-screen button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;margin:4px;color:#18264B;font-weight:700}body.no-tailwind #missed-list>div{margin:10px 0;background:#F7F9FF;padding:12px;border-radius:12px}body.no-tailwind #unanswered-modal:not(.hidden){position:fixed;inset:0;z-index:50;background:#18264B99;display:flex;align-items:center;justify-content:center;padding:16px}body.no-tailwind #unanswered-modal>div{background:white;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}body.no-tailwind #unanswered-modal button{padding:9px;border-radius:8px;margin:4px;border:1px solid #dce3ff}
-.summary-rows{display:grid;gap:6px}.summary-rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px dotted #B8C4FF;padding:3px 0}.summary-rows>div:last-child{border:0}.summary-rows strong{white-space:nowrap}</style></head>
+.summary-rows{display:grid;gap:6px}.summary-rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px dotted #B8C4FF;padding:3px 0}.summary-rows>div:last-child{border:0}.summary-rows strong{white-space:nowrap}</style><style>
+.specific-review-link {display:inline-block;color:#2845D4;text-decoration:none;font-size:13px;font-weight:800;line-height:1.4;margin-top:3px;padding:3px 0}
+.specific-review-link:hover,.specific-review-link:focus-visible{text-decoration:underline}
+.specific-review-link:focus-visible{outline:2px solid #3455F5;outline-offset:3px;border-radius:3px}
+#question-theme-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#result-screen [id$="-score-text"]{flex:none;margin-left:9px}
+</style></head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
   <canvas id="confetti-canvas"></canvas>
@@ -174,7 +180,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
             Mensagem motivadora...
           </div>
 
-          <!-- Barras de Desempenho pelos 5 Blocos Temáticos -->
+          <!-- Barras de Desempenho pelos 4 Blocos Temáticos -->
           <div class="space-y-3 text-left max-w-2xl mx-auto mb-8">
             <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
               Desempenho por Bloco Temático:
@@ -183,52 +189,46 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Narrativa fantástica</span>
-                  <span id="theme1-score-text" class="text-sky-700">0/4</span>
+                  <span>1. Narrativa fantástica e interpretação de texto</span>
+                  <span id="theme1-score-text" class="text-sky-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme1-specific-link" class="specific-review-link hidden" href="../simulados/3ano_portugues_narrativa_fantastica_e_interpretacao_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Narrativa fantástica e interpretação de texto">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>2. Sumário e parágrafo</span>
-                  <span id="theme2-score-text" class="text-amber-700">0/4</span>
+                  <span>2. Sumário, capítulos, parágrafos, travessão e dois-pontos</span>
+                  <span id="theme2-score-text" class="text-amber-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme2-specific-link" class="specific-review-link hidden" href="../simulados/3ano_portugues_sumario_capitulos_paragrafos_pontuacao_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Sumário, capítulos, parágrafos, travessão e dois-pontos">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>3. Travessão e dois-pontos</span>
-                  <span id="theme3-score-text" class="text-rose-700">0/4</span>
+                  <span>3. Encontros consonantais e dígrafos</span>
+                  <span id="theme3-score-text" class="text-rose-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
+                <a id="theme3-specific-link" class="specific-review-link hidden" href="../simulados/3ano_portugues_encontros_consonantais_e_digrafos_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Encontros consonantais e dígrafos">Praticar no simulado específico ↗</a>
               </div>
 
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>4. Encontros consonantais e dígrafos</span>
-                  <span id="theme4-score-text" class="text-sky-700">0/4</span>
+                  <span>4. Uso de C e Ç</span>
+                  <span id="theme4-score-text" class="text-sky-700">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>5. Uso de C e Ç</span>
-                  <span id="theme5-score-text" class="text-amber-700">0/4</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme5-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
+                <a id="theme4-specific-link" class="specific-review-link hidden" href="../simulados/3ano_portugues_uso_de_c_e_cedilha_simulado.pdf" target="_blank" rel="noopener" aria-label="Abrir simulado específico: Uso de C e Ç">Praticar no simulado específico ↗</a>
               </div>
             </div>
           </div>
@@ -288,7 +288,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Narrativa fantástica",
+    "theme": "Bloco 1 — Narrativa fantástica e interpretação de texto",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Qual acontecimento permite classificar essa história como uma narrativa fantástica?",
@@ -307,7 +307,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Narrativa fantástica",
+    "theme": "Bloco 1 — Narrativa fantástica e interpretação de texto",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Qual frase apresenta corretamente o tempo e o espaço em que a história começa?",
@@ -326,7 +326,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Narrativa fantástica",
+    "theme": "Bloco 1 — Narrativa fantástica e interpretação de texto",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Por que Bia provavelmente girou os ponteiros para a frente?",
@@ -345,7 +345,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 1 — Narrativa fantástica",
+    "theme": "Bloco 1 — Narrativa fantástica e interpretação de texto",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Se Bia passasse a contar a própria história, qual frase manteria os acontecimentos iniciais?",
@@ -364,7 +364,26 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 2 — Sumário e parágrafo",
+    "question": "O final da história mostra que Bia conseguiu resolver o problema. Qual fato comprova isso?",
+    "options": [
+      "A fonte voltou ao normal e os pássaros retomaram seu voo.",
+      "Bia encontrou o relógio antigo na praça.",
+      "Os pássaros começaram a voar de costas.",
+      "Bia ficou assustada com as mudanças."
+    ],
+    "answer": 0,
+    "explanation": "O problema era a alteração estranha causada pelo relógio. O retorno da fonte e dos pássaros ao normal mostra a resolução do conflito.",
+    "stimulus": {
+      "kind": "narrative",
+      "title": "O relógio da praça",
+      "text": "Numa manhã de domingo, Bia encontrou um relógio antigo na praça. Quando girou os ponteiros para trás, os pássaros começaram a voar de costas e a água da fonte subiu até o céu.\n\nBia ficou assustada, mas decidiu girar os ponteiros para a frente. A fonte voltou ao normal e os pássaros retomaram seu voo."
+    },
+    "theme": "Bloco 1 — Narrativa fantástica e interpretação de texto",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800"
+  },
+  {
+    "theme": "Bloco 2 — Sumário, capítulos, parágrafos, travessão e dois-pontos",
     "themeId": 2,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Caio abriu o livro na página 23. Qual capítulo está lendo?",
@@ -383,26 +402,26 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 2 — Sumário e parágrafo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Caio quer ler desde o início do capítulo anterior a “O caminho de volta”. Em qual página deve começar?",
+    "question": "Caio quer descobrir por que a caverna ficava iluminada. O que ele deve fazer?",
     "options": [
-      "Página 12.",
-      "Página 19.",
-      "Página 26.",
-      "Página 27."
+      "Ler apenas o título “A caverna iluminada”.",
+      "Consultar o número da última página do sumário.",
+      "Abrir o capítulo “O caminho de volta” na página 27.",
+      "Abrir “A caverna iluminada” na página 19 e ler o capítulo."
     ],
-    "answer": 1,
-    "explanation": "O capítulo que vem imediatamente antes de O caminho de volta é A caverna iluminada. Ele começa na página 19.",
+    "answer": 3,
+    "explanation": "O sumário aponta onde começa o capítulo, mas não revela os detalhes dos acontecimentos. Para descobrir por que a caverna era iluminada, é necessário ler o capítulo correspondente.",
     "stimulus": {
       "kind": "summary",
       "title": "Sumário – A ilha escondida",
       "text": "1. O barco de papel ................. 5\n2. O mapa secreto .................... 12\n3. A caverna iluminada ........... 19\n4. O caminho de volta ............ 27"
-    }
+    },
+    "theme": "Bloco 2 — Sumário, capítulos, parágrafos, travessão e dois-pontos",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900"
   },
   {
-    "theme": "Bloco 2 — Sumário e parágrafo",
+    "theme": "Bloco 2 — Sumário, capítulos, parágrafos, travessão e dois-pontos",
     "themeId": 2,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Para separar a preparação da viagem do encontro na floresta, em qual frase deve começar o segundo parágrafo?",
@@ -421,70 +440,28 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 2 — Sumário e parágrafo",
-    "themeId": 2,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Dois parágrafos de uma narrativa têm tamanhos diferentes. Qual é a melhor explicação?",
+    "question": "Escolha a sequência de sinais que completa corretamente o trecho.",
     "options": [
-      "Todos devem ter o mesmo número de linhas, então há um erro.",
-      "O maior parágrafo sempre apresenta a fala do narrador.",
-      "O menor parágrafo só pode conter falas de personagens.",
-      "Cada parágrafo pode desenvolver uma ideia ou ação diferente, com mais ou menos frases."
-    ],
-    "answer": 3,
-    "explanation": "Os parágrafos organizam unidades de sentido. Podem ser curtos ou longos de acordo com a ideia ou o acontecimento que apresentam."
-  },
-  {
-    "theme": "Bloco 3 — Travessão e dois-pontos",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-900",
-    "question": "Qual pontuação apresenta corretamente a fala de uma personagem?",
-    "options": [
-      "Rita perguntou — Onde está a chave?",
-      "Rita perguntou: — Onde está a chave?",
-      "Rita perguntou: Onde está a chave? —",
-      "Rita perguntou — Onde está a chave:"
+      "Travessão, dois-pontos e travessão.",
+      "Dois-pontos, travessão e travessão.",
+      "Dois-pontos, travessão e dois-pontos.",
+      "Travessão, travessão e dois-pontos."
     ],
     "answer": 1,
-    "explanation": "Os dois-pontos anunciam a fala e o travessão marca o começo das palavras ditas pela personagem."
-  },
-  {
-    "theme": "Bloco 3 — Travessão e dois-pontos",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-900",
-    "question": "No primeiro parágrafo, qual parte pertence ao narrador?",
-    "options": [
-      "Encontrei a chave!",
-      "Onde estava?",
-      "perguntou Rita.",
-      "gritou Davi."
-    ],
-    "answer": 3,
-    "explanation": "«gritou Davi» informa quem falou e como falou. É um comentário do narrador, separado da fala pelo segundo travessão.",
+    "explanation": "Os dois-pontos anunciam a fala de Sofia. Os dois travessões seguintes iniciam as falas de Sofia e do coelho, cada uma em uma linha.",
     "stimulus": {
       "kind": "narrative",
-      "title": "A chave",
-      "text": "— Encontrei a chave! — gritou Davi.\n— Onde estava? — perguntou Rita."
-    }
+      "title": "Uma descoberta",
+      "text": "Sofia perguntou ao coelho ___\n___ Você conhece este caminho?\n___ Conheço, sim! — respondeu o coelho."
+    },
+    "theme": "Bloco 2 — Sumário, capítulos, parágrafos, travessão e dois-pontos",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900"
   },
   {
-    "theme": "Bloco 3 — Travessão e dois-pontos",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-900",
-    "question": "Uma criança escreveu “Mila disse vou abrir a janela”. Como pontuar o trecho para apresentar a fala direta?",
-    "options": [
-      "Mila disse: — Vou abrir a janela.",
-      "— Mila disse: vou abrir a janela.",
-      "Mila disse vou abrir a janela:",
-      "Mila disse — vou abrir a janela —."
-    ],
-    "answer": 0,
-    "explanation": "O narrador anuncia a fala com dois-pontos. O travessão indica o início da fala, que começa com letra maiúscula."
-  },
-  {
-    "theme": "Bloco 3 — Travessão e dois-pontos",
-    "themeId": 3,
-    "badgeColor": "bg-rose-100 text-rose-900",
+    "theme": "Bloco 2 — Sumário, capítulos, parágrafos, travessão e dois-pontos",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Que função tem o segundo travessão da linha “— Ouvi — respondeu Tomás.”?",
     "options": [
       "Anunciar que Tomás fará uma pergunta.",
@@ -501,8 +478,8 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     }
   },
   {
-    "theme": "Bloco 4 — Encontros consonantais e dígrafos",
-    "themeId": 4,
+    "theme": "Bloco 3 — Encontros consonantais e dígrafos",
+    "themeId": 3,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em qual alternativa o encontro consonantal da primeira palavra permanece na mesma sílaba e o da segunda se separa?",
     "options": [
@@ -515,22 +492,22 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "Em bra-ço, BR fica na mesma sílaba. Em ob-je-to, B e J estão em sílabas diferentes. Em chuva e carro, CH e RR são dígrafos."
   },
   {
-    "theme": "Bloco 4 — Encontros consonantais e dígrafos",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "A palavra “brilho” tem um encontro consonantal e um dígrafo. Como eles são identificados?",
+    "question": "Na palavra “prancha”, quais grupos de letras formam um encontro consonantal e um dígrafo?",
     "options": [
-      "BR é dígrafo e LH é encontro consonantal.",
-      "BR é encontro consonantal e LH é dígrafo.",
-      "BR e LH são dois encontros consonantais.",
-      "BR e LH são dois dígrafos."
+      "PR é dígrafo e CH é encontro consonantal.",
+      "PR é encontro consonantal e CH é dígrafo.",
+      "PR e CH são dois encontros consonantais.",
+      "PR e CH são dois dígrafos."
     ],
     "answer": 1,
-    "explanation": "BR representa dois sons consonantais, enquanto LH representa um único som. A palavra se divide em bri-lho."
+    "explanation": "PR representa dois sons consonantais pronunciados juntos; CH representa um único som. A divisão silábica é pran-cha.",
+    "theme": "Bloco 3 — Encontros consonantais e dígrafos",
+    "themeId": 3,
+    "badgeColor": "bg-sky-100 text-sky-800"
   },
   {
-    "theme": "Bloco 4 — Encontros consonantais e dígrafos",
-    "themeId": 4,
+    "theme": "Bloco 3 — Encontros consonantais e dígrafos",
+    "themeId": 3,
     "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Qual alternativa apresenta duas palavras com dígrafos e a separação silábica correta?",
     "options": [
@@ -543,22 +520,36 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "NH permanece na mesma sílaba em ni-nho. RR fica dividido em sílabas diferentes em car-ro, ainda que represente um único som."
   },
   {
-    "theme": "Bloco 4 — Encontros consonantais e dígrafos",
-    "themeId": 4,
-    "badgeColor": "bg-sky-100 text-sky-800",
     "question": "Em qual par QU e GU são dígrafos nas duas palavras?",
     "options": [
       "quando e água.",
       "queijo e água.",
-      "quilo e guitarra.",
-      "quando e guia."
+      "queijo e foguete.",
+      "quase e guia."
     ],
     "answer": 2,
-    "explanation": "Em quilo e guitarra, o U não é pronunciado. Cada dupla representa um único som. Em quando e água, o U é pronunciado."
+    "explanation": "Em queijo e foguete, o U não é pronunciado. QU e GU representam um único som consonantal em cada uma dessas palavras.",
+    "theme": "Bloco 3 — Encontros consonantais e dígrafos",
+    "themeId": 3,
+    "badgeColor": "bg-sky-100 text-sky-800"
   },
   {
-    "theme": "Bloco 5 — Uso de C e Ç",
-    "themeId": 5,
+    "question": "Qual palavra contém dois dígrafos consonantais?",
+    "options": [
+      "carro",
+      "trilho",
+      "passeio",
+      "churrasco"
+    ],
+    "answer": 3,
+    "explanation": "Em churrasco, CH e RR representam um som cada. SC nessa palavra representa sons distintos. Carro, trilho e passeio têm apenas um dígrafo consonantal.",
+    "theme": "Bloco 3 — Encontros consonantais e dígrafos",
+    "themeId": 3,
+    "badgeColor": "bg-sky-100 text-sky-800"
+  },
+  {
+    "theme": "Bloco 4 — Uso de C e Ç",
+    "themeId": 4,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Qual conjunto completa corretamente “A ___riança saiu ___edo e levou a___úcar”?",
     "options": [
@@ -571,8 +562,8 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "Criança começa com C, cedo tem C antes de E e açúcar tem Ç antes de U. Escrevemos criança, cedo e açúcar."
   },
   {
-    "theme": "Bloco 5 — Uso de C e Ç",
-    "themeId": 5,
+    "theme": "Bloco 4 — Uso de C e Ç",
+    "themeId": 4,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Em qual par a letra C representa o mesmo som de S em “sapo” nas duas palavras?",
     "options": [
@@ -585,22 +576,22 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     "explanation": "Em cidade e cedo, C vem antes de I ou E e representa o som de S. Em copo, casa e cubo, o C inicial representa o som de K."
   },
   {
-    "theme": "Bloco 5 — Uso de C e Ç",
-    "themeId": 5,
-    "badgeColor": "bg-amber-100 text-amber-900",
-    "question": "Joana escreveu “O menino recebeu um abraco e foi à praca”. Qual versão corrige as duas palavras?",
+    "question": "No cartaz da escola estava escrito: “A turma apresentou uma peca de teatro e ganhou um laco”. Qual versão corrige as duas palavras?",
     "options": [
-      "O menino recebeu um abraco e foi à praça.",
-      "O menino recebeu um abraço e foi à praca.",
-      "O menino recebeu um abraço e foi à praça.",
-      "O menino recebeu um abraçe e foi à praça."
+      "A turma apresentou uma peca de teatro e ganhou um laco.",
+      "A turma apresentou uma peça de teatro e ganhou um laco.",
+      "A turma apresentou uma peça de teatro e ganhou um laço.",
+      "A turma apresentou uma peca de teatro e ganhou um laço."
     ],
     "answer": 2,
-    "explanation": "Para representar o som de S antes de A ou O, nessas palavras é necessário usar Ç: abraço e praça."
+    "explanation": "Nas palavras peça e laço, a letra Ç representa o som de S antes de A e O, respectivamente.",
+    "theme": "Bloco 4 — Uso de C e Ç",
+    "themeId": 4,
+    "badgeColor": "bg-amber-100 text-amber-900"
   },
   {
-    "theme": "Bloco 5 — Uso de C e Ç",
-    "themeId": 5,
+    "theme": "Bloco 4 — Uso de C e Ç",
+    "themeId": 4,
     "badgeColor": "bg-amber-100 text-amber-900",
     "question": "Uma criança escreveu “çidade” porque ouviu o som de S. Por que essa grafia está incorreta?",
     "options": [
@@ -611,6 +602,20 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
     ],
     "answer": 1,
     "explanation": "A cedilha não aparece no início das palavras e não é usada antes de E ou I. Em cidade, o C antes de I representa o som de S."
+  },
+  {
+    "question": "Na palavra “cabeça”, o C e o Ç representam sons diferentes. Qual explicação está correta?",
+    "options": [
+      "O C e o Ç têm o mesmo som de S.",
+      "O C tem o som de K antes de A, e o Ç tem o som de S antes de A.",
+      "O C tem o som de S e o Ç tem o som de K.",
+      "O C e o Ç têm o mesmo som de K."
+    ],
+    "answer": 1,
+    "explanation": "Em cabeça, o C inicial, antes de A, representa o som de K, e o Ç, também antes de A, representa o som de S. A cedilha muda o som da letra.",
+    "theme": "Bloco 4 — Uso de C e Ç",
+    "themeId": 4,
+    "badgeColor": "bg-amber-100 text-amber-900"
   }
 ];
 
@@ -954,7 +959,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
       document.getElementById('result-screen').classList.remove('hidden');
 
       let totalCorrect = 0;
-      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
       const missedItems = [];
       const letters = ['A', 'B', 'C', 'D'];
 
@@ -992,12 +997,13 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
         motBox.textContent = 'Bom esforço! Leia com atenção a revisão das questões abaixo e clique em Jogar Novamente para praticar mais!';
       }
 
-      // Atualiza as 5 barras de desempenho temático
-      for (let t = 1; t <= 5; t++) {
+      // Atualiza as 4 barras de desempenho temático
+      for (let t = 1; t <= 4; t++) {
         const score = themeScores[t];
         const total = questionsData.filter(q => q.themeId === t).length;
         document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
         document.getElementById(`theme${t}-bar`).style.width = `${(score / total) * 100}%`;
+        document.getElementById(`theme${t}-specific-link`).classList.toggle('hidden', score === total);
       }
 
       // Lista de revisão das questões erradas ou puladas
@@ -1056,7 +1062,7 @@ body.no-tailwind #result-screen:not(.hidden){display:block}body.no-tailwind #res
 
     function restartQuiz() {
       stopConfetti();
-      questionsData = [1,2,3,4,5].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
+      questionsData = [1,2,3,4].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
       userAnswers = new Array(questionsData.length).fill(null);
       currentIndex = 0;
       isReviewMode = false;
