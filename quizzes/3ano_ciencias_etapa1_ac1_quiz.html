@@ -57,7 +57,47 @@
 <style>body{min-height:100vh;min-height:100dvh} main{width:100%;max-width:900px!important;justify-content:flex-start!important} #start-screen{display:none!important} @media(max-width:640px){main{padding-top:12px!important;padding-bottom:12px!important} header>div{padding:8px 12px!important} #quiz-screen{margin-top:0}}</style><style>
 /* Essential layout also works if the external CSS library is unavailable. */
 *{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100dvh;color:#18264b} .hidden{display:none!important}header{background:white;position:sticky;top:0;z-index:30}header>div{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:auto;padding:12px 16px}header>div>div:last-child{display:flex;align-items:center;gap:8px}main{flex:1;margin:0 auto;padding:16px;width:100%;max-width:900px!important}#quiz-screen>div{margin-bottom:14px}#quiz-screen>div:first-child,#question-card{background:white;border:1px solid #e0e6f5;border-radius:18px;padding:clamp(14px,3vw,28px)}#question-text{font-size:clamp(18px,2.5vw,25px);line-height:1.4;margin:0 0 16px}#options-container{display:grid;gap:10px}#options-container button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:2px solid #dce3ff;border-radius:12px;font:inherit;font-weight:700;min-height:48px}#options-container button:not(:disabled){background:#fff;color:#18264b}#quiz-screen>div:last-child{display:flex;justify-content:space-between;gap:10px}button{cursor:pointer;font-family:inherit}#next-btn,#prev-btn,header button{padding:10px 14px;border-radius:12px;border:1px solid #dce3ff;font-weight:700}#next-btn{background:#3455f5;color:white}#prev-btn,header button{background:#fff;color:#18264b}#prev-btn:disabled{opacity:.4}#feedback-box{padding:14px;border-radius:12px;margin-top:14px}#quiz-screen>div:first-child>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}#progress-bar{height:10px;background:#3455f5;border-radius:10px}#progress-bar.parent{background:#dce3ff}#confetti-canvas{pointer-events:none}#options-container button.bg-emerald-50{background:#ecfdf5;border-color:#10b981}#options-container button.bg-rose-50{background:#fff1f2;border-color:#f43f5e}#options-container button.bg-slate-50{background:#f8fafc} @media(max-width:640px){main{padding:12px}#sound-label{display:none}#question-card{padding:14px}#quiz-screen>div{margin-bottom:10px}}
-</style></head>
+</style>
+<style>
+.quiz-figure{max-width:660px;margin:0 auto 16px;padding:0}
+.quiz-figure img{width:auto;max-width:100%;max-height:255px;height:auto;margin:0 auto;display:block;border-radius:12px}
+#options-container button>span:first-child{display:flex;align-items:center;justify-content:center;flex:0 0 34px;min-height:34px;border-radius:10px;background:#edf0ff;color:#2038ac;font-weight:800}
+#options-container button>span:nth-child(2){flex:1;min-width:0}
+#options-container button.bg-emerald-50>span:first-child{background:#16a34a;color:#fff}
+#options-container button.bg-rose-50>span:first-child{background:#e11d48;color:#fff}
+#feedback-box{background:#fff8e8;border:1px solid #eaa95e;line-height:1.45}
+#feedback-box[class*="emerald"]{background:#ecfdf5;border-color:#10b981}
+#feedback-box h4,#feedback-box p{margin:0}#feedback-box h4{margin-bottom:6px}
+#result-screen>div{background:white;border:1px solid #dce3ff;border-radius:18px;padding:18px;text-align:center}
+#result-screen .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#result-screen .grid>div{background:#f7f9ff;border:1px solid #dce3ff;border-radius:12px;padding:10px}
+#result-screen .grid>div>div:first-child{display:flex;justify-content:space-between;gap:6px;font-weight:bold;text-align:left;font-size:13px}
+#result-screen [id$="-bar"]{display:block;height:10px;background:#3455f5;border-radius:8px;margin-top:8px}
+#result-screen button{padding:12px;border:1px solid #dce3ff;border-radius:12px;background:#3455f5;color:#fff;font-weight:bold;margin:4px}
+#final-score{font-size:38px;color:#3455f5;font-weight:bold}
+#missed-list>div{text-align:left;background:#f7f9ff;border-radius:12px;padding:12px;margin:8px 0;line-height:1.45}
+#missed-list img{display:block;max-width:100%;height:auto;margin:8px auto;border-radius:8px}
+#unanswered-modal:not(.hidden){display:flex;position:fixed;inset:0;background:#18264b99;align-items:center;justify-content:center;z-index:60;padding:16px}
+#unanswered-modal>div{background:white;padding:20px;border-radius:18px;width:min(100%,420px);max-height:90vh;overflow:auto;text-align:center}
+#unanswered-modal button{border:1px solid #dce3ff;border-radius:10px;background:#edf0ff;color:#18264b;padding:10px;margin:3px;font-weight:bold}
+#quiz-screen>div:first-child>div:nth-child(2){background:#dce3ff;border-radius:10px;overflow:hidden}
+#question-theme-badge{color:#2038ac;font-weight:bold;font-size:13px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#question-counter{font-weight:bold;font-size:13px}
+footer{text-align:center;font-size:12px;color:#64748b;padding:12px}
+#confetti-canvas{position:fixed;inset:0}
+@media(max-width:440px){#result-screen .grid{grid-template-columns:1fr}#options-container button{font-size:15px;padding:10px}#options-container button>span:first-child{flex-basis:30px;min-height:30px}}
+</style>
+<style>
+.quiz-zoom-trigger{display:block;width:100%;padding:0;border:0;border-radius:12px;background:transparent;cursor:zoom-in}
+.quiz-zoom-link{display:block;margin:6px auto 0;border:0;background:transparent;color:#2845D4;font-size:12px;font-weight:800;padding:5px 10px;text-decoration:underline;cursor:zoom-in}
+#quiz-image-dialog{border:0;border-radius:18px;padding:0;width:min(94vw,1120px);max-width:94vw;max-height:94dvh;color:#18264B;background:white;box-shadow:0 20px 75px #18264b33}
+#quiz-image-dialog::backdrop{background:#18264b99}
+.quiz-image-tools{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #DCE3FF}
+.quiz-image-tools button{border:1px solid #DCE3FF;background:#F7F9FF;color:#2845D4;border-radius:10px;padding:8px 14px;font-weight:800}
+.quiz-image-scroll{max-height:calc(94dvh - 62px);overflow:auto;overscroll-behavior:contain;padding:10px}
+#quiz-image-large{display:block;width:100%;min-width:550px;height:auto;max-width:none;margin:auto;border-radius:8px}
+</style>
+</head>
 <body class="text-slate-800 antialiased flex flex-col justify-between selection:bg-sky-200 selection:text-sky-950">
 
   <canvas id="confetti-canvas"></canvas>
@@ -104,17 +144,21 @@
         </div>
       </div>
 
-      <!-- Cartão da Questão (Apenas Texto Claro, Sem Imagens) -->
+      <!-- Cartão da questão -->
       <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-slate-100 animate-pop">
         <h2 id="question-text" class="font-heading text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 leading-snug mb-6">
           Enunciado da questão...
         </h2>
 
         <!-- Alternativas A, B, C, D -->
+        <figure id="question-figure" class="hidden quiz-figure">
+          <button type="button" class="quiz-zoom-trigger" onclick="openQuizImage()" aria-label="Ampliar a imagem da questão"><img id="question-image" alt="" decoding="async"></button>
+          <button type="button" class="quiz-zoom-link" onclick="openQuizImage()">Ampliar imagem</button>
+        </figure>
         <div id="options-container" class="space-y-3"></div>
 
         <!-- Card Explicativo Didático Imediato -->
-        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+        <div id="feedback-box" role="status" aria-live="polite" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
           <h4 id="feedback-title" class="font-heading font-bold text-base sm:text-lg mb-1">Por que esta é a resposta certa?</h4>
           <p id="feedback-explanation" class="text-sm sm:text-base font-semibold leading-relaxed">Explicação...</p>
         </div>
@@ -140,7 +184,7 @@
 
         <div class="p-6 sm:p-10 text-center">
           <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm mb-3">
-            Resultado Final • Edição 2
+            Resultado final
           </span>
 
           <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-2">
@@ -159,50 +203,44 @@
             Mensagem motivadora...
           </div>
 
-          <!-- Barras de Desempenho pelos 4 Blocos Temáticos -->
+          <!-- Barras de Desempenho por Bloco Temático -->
           <div class="space-y-3 text-left max-w-2xl mx-auto mb-8">
-            <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">
-              Desempenho por Bloco Temático:
-            </h3>
-
+            <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg border-b border-slate-100 pb-2">Desempenho por Bloco Temático:</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>1. Astros e Universo</span>
-                  <span id="theme1-score-text" class="text-sky-700">0/5</span>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 estude-theme-card">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700" style="gap:0.75rem">
+                  <span>1. Universo e astros</span>
+                  <span id="theme1-score-text" class="text-sky-700" style="white-space:nowrap">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme1-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%; background-color:#526EF8"></div>
                 </div>
               </div>
-
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
-                  <span>2. Dias, noites e passagem do tempo</span>
-                  <span id="theme2-score-text" class="text-amber-700">0/5</span>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 estude-theme-card">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700" style="gap:0.75rem">
+                  <span>2. Movimentos da Terra e passagem do tempo</span>
+                  <span id="theme2-score-text" class="text-amber-700" style="white-space:nowrap">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme2-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme2-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%; background-color:#D97706"></div>
                 </div>
               </div>
-
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 estude-theme-card">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700" style="gap:0.75rem">
                   <span>3. Características e representações da Terra</span>
-                  <span id="theme3-score-text" class="text-rose-700">0/5</span>
+                  <span id="theme3-score-text" class="text-emerald-700" style="white-space:nowrap">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme3-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme3-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%; background-color:#16A34A"></div>
                 </div>
               </div>
-
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 estude-theme-card">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-700" style="gap:0.75rem">
                   <span>4. Exploração espacial</span>
-                  <span id="theme4-score-text" class="text-sky-700">0/5</span>
+                  <span id="theme4-score-text" class="text-rose-700" style="white-space:nowrap">0/5</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="theme4-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  <div id="theme4-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%; background-color:#E11D48"></div>
                 </div>
               </div>
             </div>
@@ -232,6 +270,11 @@
     </section>
 
   </main>
+
+  <dialog id="quiz-image-dialog" aria-label="Imagem ampliada">
+    <div class="quiz-image-tools"><strong>Imagem ampliada</strong><button type="button" onclick="closeQuizImage()">Fechar ×</button></div>
+    <div class="quiz-image-scroll"><img id="quiz-image-large" alt=""></div>
+  </dialog>
 
   <!-- ================= MODAL DE AVISO PARA QUESTÕES PENDENTES ================= -->
   <div id="unanswered-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -263,286 +306,291 @@
   <script>
     const baseQuestions = [
   {
-    "theme": "Bloco 1 — Astros e Universo",
+    "theme": "Bloco 1 — Universo e astros",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "O que faz parte do Universo?",
+    "question": "Em um caderno de observação, um astro foi descrito como emissor de luz própria e outro como um astro que reflete luz e gira ao redor de uma estrela. Qual classificação é possível?",
     "options": [
-      "O Sol, a Terra e a Lua, mas não o espaço entre eles.",
-      "Todos os astros e o espaço sideral.",
-      "Somente os astros que vemos da Terra.",
-      "O espaço sideral, sem os astros."
+      "Os dois são necessariamente estrelas.",
+      "O primeiro pode ser uma estrela e o segundo, um planeta.",
+      "O primeiro é um satélite natural e o segundo, uma estrela.",
+      "Os dois são satélites naturais da Terra."
     ],
     "answer": 1,
-    "explanation": "O Universo inclui todos os astros e o espaço entre eles, chamado espaço sideral."
+    "explanation": "A estrela emite sua própria luz. Um planeta pode ser observado porque reflete parte da luz recebida da estrela em torno da qual gira."
   },
   {
-    "theme": "Bloco 1 — Astros e Universo",
+    "theme": "Bloco 1 — Universo e astros",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Qual alternativa classifica corretamente o Sol, a Terra e a Lua?",
+    "question": "Em um modelo do Universo, uma esfera pequena gira ao redor de um planeta. O professor explica que essa esfera representa um astro de origem natural. Que tipo de astro ela representa?",
     "options": [
-      "Estrela, satélite natural e planeta.",
-      "Planeta, estrela e satélite natural.",
-      "Estrela, planeta e satélite natural.",
-      "Estrela, planeta e estrela."
-    ],
-    "answer": 2,
-    "explanation": "O Sol é uma estrela que emite luz visível. A Terra é um planeta e a Lua é seu satélite natural; ambos refletem a luz solar."
-  },
-  {
-    "theme": "Bloco 1 — Astros e Universo",
-    "themeId": 1,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Durante o dia, por que geralmente não vemos outras estrelas além do Sol?",
-    "options": [
-      "A claridade produzida pela luz solar ofusca o brilho das outras estrelas.",
-      "As outras estrelas deixam de emitir luz durante o dia.",
-      "O Sol impede que as outras estrelas produzam luz.",
-      "As estrelas ficam mais distantes da Terra durante o dia."
-    ],
-    "answer": 0,
-    "explanation": "O Sol é a estrela mais próxima da Terra. Sua luz ilumina o céu durante o dia e dificulta a observação das demais estrelas."
-  },
-  {
-    "theme": "Bloco 1 — Astros e Universo",
-    "themeId": 1,
-    "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Lia diz que a Lua muda de forma ao longo do mês. O que realmente acontece?",
-    "options": [
-      "A Lua aumenta e diminui de tamanho.",
-      "A Lua produz quantidades diferentes de luz.",
-      "O Sol ilumina toda a Lua apenas na fase cheia.",
-      "Vemos porções diferentes da face iluminada pelo Sol."
+      "Uma estrela.",
+      "Um satélite artificial.",
+      "Um planeta que gira ao redor de uma estrela.",
+      "Um satélite natural."
     ],
     "answer": 3,
-    "explanation": "A Lua mantém sua forma. Ao orbitar a Terra, vemos diferentes porções de sua metade iluminada pelo Sol."
+    "explanation": "Satélites naturais são astros que giram ao redor de planetas. A Lua, por exemplo, é o satélite natural da Terra."
   },
   {
-    "theme": "Bloco 1 — Astros e Universo",
+    "theme": "Bloco 1 — Universo e astros",
     "themeId": 1,
     "badgeColor": "bg-sky-100 text-sky-800",
-    "question": "Hoje é lua cheia. Qual é a próxima fase principal e quando teremos outra lua cheia?",
+    "question": "As imagens mostram a aparência da mesma Lua em duas datas. Qual explicação é compatível com esses registros?",
     "options": [
-      "Quarto crescente; cerca de 7 dias depois.",
-      "Quarto minguante; cerca de 29 a 30 dias depois.",
-      "Lua nova; cerca de 14 dias depois.",
-      "Quarto minguante; cerca de 7 dias depois."
-    ],
-    "answer": 1,
-    "explanation": "Depois da lua cheia vem o quarto minguante, seguido de lua nova e quarto crescente. O ciclo das fases dura cerca de 29,5 dias."
-  },
-  {
-    "theme": "Bloco 2 — Dias, noites e passagem do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-indigo-100 text-indigo-800",
-    "question": "O Sol parece atravessar o céu durante o dia. Qual movimento explica isso?",
-    "options": [
-      "A Lua girando ao redor da Terra.",
-      "O Sol girando ao redor da Terra diariamente.",
-      "A Terra girando ao redor de seu próprio eixo.",
-      "A Terra se afastando do Sol."
-    ],
-    "answer": 2,
-    "explanation": "A rotação da Terra provoca o movimento aparente diário do Sol no céu."
-  },
-  {
-    "theme": "Bloco 2 — Dias, noites e passagem do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-indigo-100 text-indigo-800",
-    "question": "Em uma manhã ensolarada, a sombra de um poste é longa. Quando tende a ficar mais curta?",
-    "options": [
-      "Perto do meio-dia, quando o Sol está mais alto.",
-      "Ao amanhecer, quando o Sol está mais baixo.",
-      "Ao anoitecer, quando o Sol está no horizonte.",
-      "A qualquer hora, pois a sombra não depende da posição do Sol."
+      "A Lua mudou de posição e passou a mostrar outra porção de sua parte iluminada.",
+      "A Lua perdeu parte de sua matéria.",
+      "A Lua emitiu menos luz na segunda data.",
+      "A Lua deixou de ter forma arredondada na segunda data."
     ],
     "answer": 0,
-    "explanation": "Quando o Sol está mais alto no céu, perto do meio-dia solar, a sombra de um objeto vertical tende a ser mais curta."
+    "explanation": "A Lua não muda de forma nem de tamanho durante o ciclo de fases. O que varia é a porção iluminada da Lua que conseguimos observar da Terra.",
+    "illustration": "moon_pair"
   },
   {
-    "theme": "Bloco 2 — Dias, noites e passagem do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-indigo-100 text-indigo-800",
-    "question": "Uma lanterna ilumina uma bola que representa a Terra. O que acontece com a parte voltada para a lanterna?",
+    "theme": "Bloco 1 — Universo e astros",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Em uma noite, Rafael registrou o quarto minguante. Considerando intervalos aproximados de uma semana entre as fases principais, que fases ele poderá registrar uma e duas semanas depois, respectivamente?",
     "options": [
-      "Fica de noite, pois a bola bloqueia a luz.",
-      "Fica de dia apenas quando a bola para de girar.",
-      "Fica de dia nos dois lados da bola.",
-      "Fica de dia, enquanto o lado oposto fica de noite."
-    ],
-    "answer": 3,
-    "explanation": "A lanterna representa o Sol. A parte da Terra voltada para ele recebe luz solar; na parte oposta é noite."
-  },
-  {
-    "theme": "Bloco 2 — Dias, noites e passagem do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-indigo-100 text-indigo-800",
-    "question": "De segunda-feira às 8h até quarta-feira às 8h, quantas rotações a Terra completa aproximadamente?",
-    "options": [
-      "Três, uma para cada dia mencionado.",
-      "Duas, pois se passaram 48 horas.",
-      "Uma, pois só uma noite passou.",
-      "Quatro, pois dia e noite são rotações diferentes."
-    ],
-    "answer": 1,
-    "explanation": "Uma rotação dura aproximadamente 24 horas. Em 48 horas, a Terra realiza cerca de duas rotações."
-  },
-  {
-    "theme": "Bloco 2 — Dias, noites e passagem do tempo",
-    "themeId": 2,
-    "badgeColor": "bg-indigo-100 text-indigo-800",
-    "question": "Sem relógio, um explorador faz uma marca a cada nascer do Sol. O que ele consegue contar?",
-    "options": [
-      "As fases completas da Lua.",
-      "As voltas da Lua ao redor da Terra.",
-      "Os dias que passam.",
-      "Os minutos de cada dia com precisão."
+      "Lua cheia e quarto crescente.",
+      "Quarto crescente e Lua cheia.",
+      "Lua nova e quarto crescente.",
+      "Lua cheia e Lua nova."
     ],
     "answer": 2,
-    "explanation": "O nascer do Sol se repete aproximadamente a cada 24 horas. Observar os astros ajudou muitos povos a marcar a passagem do tempo."
+    "explanation": "A sequência das fases principais é: Lua nova, quarto crescente, Lua cheia e quarto minguante. Depois do quarto minguante vem a Lua nova e, em seguida, o quarto crescente."
+  },
+  {
+    "theme": "Bloco 1 — Universo e astros",
+    "themeId": 1,
+    "badgeColor": "bg-sky-100 text-sky-800",
+    "question": "Para representar o Universo, um grupo desenhou um painel com estrelas, planetas e satélites naturais. Outra parte do painel ficou sem astros desenhados. Que interpretação dessa parte é adequada?",
+    "options": [
+      "Ela não faz parte do Universo por não conter astros desenhados.",
+      "Ela representa o espaço sideral entre os astros, que também faz parte do Universo.",
+      "Ela representa apenas o interior de um planeta.",
+      "Ela representa somente a superfície da Terra."
+    ],
+    "answer": 1,
+    "explanation": "O Universo é constituído pelos astros e pelo espaço sideral. O espaço existente entre os astros faz parte do Universo."
+  },
+  {
+    "theme": "Bloco 2 — Movimentos da Terra e passagem do tempo",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-800",
+    "question": "A figura representa a Terra iluminada pelo Sol. As cidades P e Q estão em lados diferentes do planeta. Qual situação está representada nesse instante?",
+    "options": [
+      "É dia em P e noite em Q.",
+      "É dia em P e em Q.",
+      "É noite em P e em Q.",
+      "É noite em P e dia em Q."
+    ],
+    "answer": 0,
+    "explanation": "No modelo, P está na região voltada para o Sol e recebe sua luz. Q está na região não iluminada. A rotação da Terra modifica continuamente quais regiões recebem luz solar.",
+    "illustration": "earth_rotation"
+  },
+  {
+    "theme": "Bloco 2 — Movimentos da Terra e passagem do tempo",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-800",
+    "question": "Ao observar o céu, uma aluna teve a impressão de que o Sol se deslocava ao redor da Terra ao longo de um dia. Por que esse movimento é chamado de aparente?",
+    "options": [
+      "Porque a Lua altera a posição do Sol a cada manhã.",
+      "Porque a Terra deixa de se movimentar ao anoitecer.",
+      "Porque o Sol só se movimenta quando está visível.",
+      "Porque é a rotação da Terra que provoca essa mudança na posição aparente do Sol."
+    ],
+    "answer": 3,
+    "explanation": "Ao girar em torno de si mesma, a Terra faz com que a posição do Sol pareça mudar no céu durante o dia."
+  },
+  {
+    "theme": "Bloco 2 — Movimentos da Terra e passagem do tempo",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-800",
+    "question": "Duas crianças marcaram no chão a extremidade da sombra de uma árvore de manhã e à tarde. As marcas ficaram em lugares diferentes. O que explica essa diferença?",
+    "options": [
+      "O tamanho da árvore necessariamente mudou durante o dia.",
+      "A mudança da fase da Lua deslocou a sombra.",
+      "A posição aparente do Sol em relação à árvore mudou.",
+      "O Sol ficou muito mais próximo da Terra durante o dia."
+    ],
+    "answer": 2,
+    "explanation": "A posição aparente do Sol varia ao longo do dia. Isso modifica a direção e o comprimento das sombras."
+  },
+  {
+    "theme": "Bloco 2 — Movimentos da Terra e passagem do tempo",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-800",
+    "question": "Em um modelo, uma criança faz o globo completar cinco voltas em torno de seu próprio eixo, mantendo a lâmpada fixa. Aproximadamente quanto tempo está representado?",
+    "options": [
+      "Cinco dias.",
+      "Cinco horas.",
+      "Cinco meses.",
+      "Cinco anos."
+    ],
+    "answer": 0,
+    "explanation": "Uma rotação da Terra dura cerca de 24 horas. Cinco rotações correspondem aproximadamente a cinco dias."
+  },
+  {
+    "theme": "Bloco 2 — Movimentos da Terra e passagem do tempo",
+    "themeId": 2,
+    "badgeColor": "bg-amber-100 text-amber-800",
+    "question": "Uma criança afirma que cada volta da Terra ao redor do Sol corresponde a um dia. Qual comparação mostra o erro dessa afirmação?",
+    "options": [
+      "Uma volta em torno do Sol e uma volta em torno do próprio eixo levam aproximadamente um ano.",
+      "Uma volta em torno do próprio eixo dura cerca de um dia, enquanto uma volta ao redor do Sol dura aproximadamente um ano.",
+      "O dia depende de uma volta completa da Lua ao redor da Terra.",
+      "Uma volta em torno do Sol dura menos que uma rotação da Terra."
+    ],
+    "answer": 1,
+    "explanation": "A Terra realiza dois movimentos distintos: gira em torno de si mesma em cerca de 24 horas e ao redor do Sol em aproximadamente 365 dias."
   },
   {
     "theme": "Bloco 3 — Características e representações da Terra",
     "themeId": 3,
-    "badgeColor": "bg-amber-100 text-amber-800",
-    "question": "Qual observação é uma evidência de que a Terra tem forma arredondada?",
+    "badgeColor": "bg-emerald-100 text-emerald-800",
+    "question": "Uma fotografia obtida do espaço mostra uma grande extensão de mar. Outra, obtida de outra posição, mostra mais áreas de terra. Qual conclusão é adequada?",
     "options": [
-      "O casco de um navio distante desaparece antes do topo do mastro.",
-      "O céu fica escuro durante a noite.",
-      "O Sol ilumina os continentes e oceanos.",
-      "Um mapa pode ser desenhado em uma folha plana."
-    ],
-    "answer": 0,
-    "explanation": "A curvatura da Terra ajuda a explicar por que as partes mais baixas de um navio desaparecem primeiro no horizonte. Fotografias do espaço também mostram a forma arredondada."
-  },
-  {
-    "theme": "Bloco 3 — Características e representações da Terra",
-    "themeId": 3,
-    "badgeColor": "bg-amber-100 text-amber-800",
-    "question": "Qual representação escolher para observar todos os continentes de uma vez, em uma folha?",
-    "options": [
-      "Globo terrestre, pois mantém o formato arredondado.",
-      "Fotografia de um único lado do globo.",
-      "Globo terrestre, pois mostra todos os lados ao mesmo tempo.",
-      "Planisfério, pois apresenta a superfície terrestre em um plano."
-    ],
-    "answer": 3,
-    "explanation": "O planisfério permite observar toda a superfície terrestre em uma área plana. Já o globo conserva melhor a forma arredondada do planeta."
-  },
-  {
-    "theme": "Bloco 3 — Características e representações da Terra",
-    "themeId": 3,
-    "badgeColor": "bg-amber-100 text-amber-800",
-    "question": "Uma região parece maior no planisfério do que no globo. Por quê?",
-    "options": [
-      "O globo representa apenas os oceanos.",
-      "A passagem de uma superfície curva para um plano pode causar deformações.",
-      "O tamanho real da região mudou entre as duas representações.",
-      "O planisfério mantém todas as formas e tamanhos sem alteração."
-    ],
-    "answer": 1,
-    "explanation": "Representar a superfície curva da Terra em um plano causa deformações de formas, distâncias ou áreas."
-  },
-  {
-    "theme": "Bloco 3 — Características e representações da Terra",
-    "themeId": 3,
-    "badgeColor": "bg-amber-100 text-amber-800",
-    "question": "Em uma imagem da Terra, qual associação entre cores e elementos está correta?",
-    "options": [
-      "Azul — gelo; verde — vegetação; marrom — oceanos.",
-      "Branco — solo; azul — água; verde — gelo.",
-      "Azul — água; verde — vegetação; branco — gelo.",
-      "Verde — oceanos; branco — gelo; marrom — vegetação."
+      "A distribuição de água e terras mudou completamente entre as fotografias.",
+      "A primeira fotografia prova que toda a Terra é coberta de água.",
+      "As fotografias podem mostrar partes diferentes da superfície de um planeta arredondado.",
+      "A segunda fotografia prova que os oceanos não ocupam a maior parte da Terra."
     ],
     "answer": 2,
-    "explanation": "Em imagens e modelos, o azul costuma representar água, o verde vegetação, o marrom solo exposto e o branco gelo (ou nuvens em fotografias)."
+    "explanation": "A Terra tem forma arredondada; uma fotografia tomada de determinado ponto mostra apenas parte de sua superfície. No conjunto do planeta, a água cobre a maior parte da superfície."
   },
   {
     "theme": "Bloco 3 — Características e representações da Terra",
     "themeId": 3,
-    "badgeColor": "bg-amber-100 text-amber-800",
-    "question": "Um modelo tem oito partes iguais. Qual representa melhor a superfície da Terra?",
-    "options": [
-      "Seis partes de água e duas de terras emersas.",
-      "Duas partes de água e seis de terras emersas.",
-      "Quatro partes de água e quatro de terras emersas.",
-      "Uma parte de água e sete de terras emersas."
-    ],
-    "answer": 0,
-    "explanation": "Cerca de três quartos da superfície da Terra são cobertos por água. Em oito partes, isso equivale a aproximadamente seis. Também existe solo sob a água."
-  },
-  {
-    "theme": "Bloco 4 — Exploração espacial",
-    "themeId": 4,
     "badgeColor": "bg-emerald-100 text-emerald-800",
-    "question": "Galileu usou uma luneta para observar o céu. O que esse instrumento possibilita?",
+    "question": "Um grupo de alunos examinou uma antiga representação em que seres gigantes sustentavam a Terra. Qual atitude ajuda a estudar a forma real do planeta?",
     "options": [
-      "Observar astros apenas quando está em órbita.",
-      "Aproximar fisicamente os astros da Terra.",
-      "Aumentar a luz que uma estrela produz.",
-      "Ampliar a imagem de objetos distantes por meio de lentes."
+      "Escolher a narrativa mais conhecida e aceitá-la como prova.",
+      "Considerar a forma da folha onde a representação foi desenhada.",
+      "Preferir a narrativa que apresenta o desenho mais detalhado.",
+      "Pesquisar imagens da Terra tomadas do espaço e outras evidências observáveis."
     ],
     "answer": 3,
-    "explanation": "A luneta é um tipo de telescópio que utiliza lentes. Telescópios podem empregar lentes e/ou espelhos para facilitar a observação dos astros."
+    "explanation": "Narrativas antigas representam ideias de diferentes povos. Observações, como fotografias obtidas do espaço e registros do horizonte, fornecem evidências sobre a forma da Terra."
   },
   {
-    "theme": "Bloco 4 — Exploração espacial",
-    "themeId": 4,
+    "theme": "Bloco 3 — Características e representações da Terra",
+    "themeId": 3,
     "badgeColor": "bg-emerald-100 text-emerald-800",
-    "question": "Qual tecnologia ajuda na localização por GPS e no monitoramento das condições do tempo?",
+    "question": "Uma turma marcou linhas em uma casca arredondada de laranja e tentou colocá-la inteiramente sobre uma folha plana, sem deformar nenhuma parte. A casca precisou ser cortada ou deformada. O que esse modelo ajuda a entender?",
     "options": [
-      "Estações espaciais usadas como moradia permanente.",
-      "Satélites artificiais em órbita.",
-      "Lunetas instaladas em observatórios.",
-      "Naves que transportam astronautas à Lua."
+      "Por que o planeta se torna plano quando é observado do espaço.",
+      "Por que uma representação plana da superfície curva da Terra pode apresentar deformações.",
+      "Por que as terras emersas ocupam toda a superfície da Terra.",
+      "Por que globo e planisfério precisam ter a mesma altura."
     ],
     "answer": 1,
-    "explanation": "Satélites artificiais podem transmitir sinais, auxiliar na localização por GPS, monitorar o tempo e produzir imagens."
+    "explanation": "Ao passar de uma superfície curva para um plano, não é possível conservar perfeitamente todas as formas, áreas e distâncias. É uma limitação dos planisférios."
   },
   {
-    "theme": "Bloco 4 — Exploração espacial",
-    "themeId": 4,
+    "theme": "Bloco 3 — Características e representações da Terra",
+    "themeId": 3,
     "badgeColor": "bg-emerald-100 text-emerald-800",
-    "question": "Qual é a diferença entre uma nave espacial e uma estação espacial?",
+    "question": "Observe o mapa esquemático de uma região terrestre. Considerando as cores usadas nas representações estudadas, a que correspondem as áreas X e Y?",
     "options": [
-      "A nave é um laboratório em órbita; a estação só transporta astronautas.",
-      "Ambas servem apenas para transmitir sinais de televisão.",
-      "A nave possibilita viagens; a estação permite realizar pesquisas no espaço.",
-      "A nave é um telescópio; a estação é uma luneta."
-    ],
-    "answer": 2,
-    "explanation": "Naves transportam astronautas, como ocorreu na missão Apolo 11, em 1969. Estações espaciais são centros de pesquisa em órbita."
-  },
-  {
-    "theme": "Bloco 4 — Exploração espacial",
-    "themeId": 4,
-    "badgeColor": "bg-emerald-100 text-emerald-800",
-    "question": "Um satélite desativado se fragmentou em órbita. Qual é o principal problema desses pedaços?",
-    "options": [
-      "Podem colidir com satélites ativos e ameaçar missões espaciais.",
-      "Deixam de representar qualquer risco por serem pequenos.",
-      "Passam a emitir luz própria como as estrelas.",
-      "Transformam-se imediatamente em satélites naturais."
+      "X: vegetação; Y: mar ou oceano.",
+      "X: gelo; Y: solo exposto.",
+      "X: solo exposto; Y: vegetação.",
+      "X: mar ou oceano; Y: gelo."
     ],
     "answer": 0,
-    "explanation": "Fragmentos de equipamentos formam lixo espacial. Podem causar colisões; planejar a retirada de equipamentos ao fim de sua vida útil ajuda a reduzir o problema."
+    "explanation": "Nas representações estudadas, a cor verde indica vegetação, e a cor azul indica a água dos mares e oceanos.",
+    "illustration": "terrain"
+  },
+  {
+    "theme": "Bloco 3 — Características e representações da Terra",
+    "themeId": 3,
+    "badgeColor": "bg-emerald-100 text-emerald-800",
+    "question": "Um grupo fez uma representação da superfície terrestre e outro apresentou uma distribuição diferente de água e terras. Qual das afirmações é compatível com a distribuição observada no planeta?",
+    "options": [
+      "A superfície de água e a de terras emersas têm praticamente a mesma área.",
+      "As terras emersas ocupam aproximadamente três quartos da superfície terrestre.",
+      "A água ocupa aproximadamente três quartos da superfície terrestre e as terras emersas, cerca de um quarto.",
+      "Somente uma pequena parte da superfície terrestre é coberta por oceanos."
+    ],
+    "answer": 2,
+    "explanation": "Os mares e oceanos cobrem cerca de três quartos da superfície terrestre; aproximadamente um quarto corresponde às terras emersas."
   },
   {
     "theme": "Bloco 4 — Exploração espacial",
     "themeId": 4,
-    "badgeColor": "bg-emerald-100 text-emerald-800",
-    "question": "Qual exemplo mostra uma contribuição de pesquisas espaciais para o cotidiano?",
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Durante uma viagem, uma família usa o GPS para acompanhar sua localização. Qual contribuição da exploração espacial permite esse tipo de serviço?",
     "options": [
-      "Espuma viscoelástica utilizada para transmitir sinais.",
-      "Lentes resistentes a arranhões usadas para aquecer água.",
-      "Painéis solares usados para corrigir a visão.",
-      "Materiais leves e resistentes usados em próteses."
+      "As lunetas produzem mapas automaticamente.",
+      "As estações espaciais substituem os mapas impressos.",
+      "Naves espaciais indicam todas as ruas diretamente aos motoristas.",
+      "Satélites artificiais enviam sinais usados na localização."
     ],
     "answer": 3,
-    "explanation": "Pesquisas espaciais contribuíram para tecnologias utilizadas em próteses, lentes resistentes a arranhões e espumas viscoelásticas usadas em colchões e travesseiros."
+    "explanation": "Satélites artificiais transmitem sinais usados pelo sistema de localização GPS. Esse é um benefício das tecnologias espaciais no cotidiano."
+  },
+  {
+    "theme": "Bloco 4 — Exploração espacial",
+    "themeId": 4,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Uma equipe planeja acompanhar durante vários dias uma pesquisa realizada por astronautas em órbita. Qual equipamento permite manter os pesquisadores e os materiais em um local de trabalho no espaço?",
+    "options": [
+      "Uma estação espacial.",
+      "Um satélite de comunicação comum, sem tripulação.",
+      "Uma luneta instalada sobre a Terra.",
+      "Um globo terrestre."
+    ],
+    "answer": 0,
+    "explanation": "Uma estação espacial é um centro de pesquisa em órbita, no qual astronautas podem realizar experimentos."
+  },
+  {
+    "theme": "Bloco 4 — Exploração espacial",
+    "themeId": 4,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Uma aluna deseja observar o Sol utilizando uma luneta comum. Qual orientação está de acordo com os cuidados estudados?",
+    "options": [
+      "A observação direta é segura se durar poucos segundos.",
+      "A luneta torna seguro qualquer tipo de observação solar.",
+      "Não olhar diretamente para o Sol com a luneta; usar apenas métodos seguros, com orientação e proteção apropriadas.",
+      "Óculos comuns de sol permitem observar o Sol com a luneta."
+    ],
+    "answer": 2,
+    "explanation": "A observação direta do Sol, especialmente por lunetas ou telescópios sem proteção própria, pode causar lesões graves nos olhos."
+  },
+  {
+    "theme": "Bloco 4 — Exploração espacial",
+    "themeId": 4,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "Um equipamento usado numa missão antiga deixou de funcionar e permanece em órbita. Um aluno afirma que, por não funcionar, ele não pode mais causar problemas. Como avaliar essa afirmação?",
+    "options": [
+      "Está correta, porque equipamentos desligados desaparecem imediatamente.",
+      "Está correta, pois apenas equipamentos em funcionamento ocupam espaço.",
+      "Está incorreta, porque todo equipamento desativado cai imediatamente na superfície da Terra.",
+      "Está incorreta, pois equipamentos desativados podem permanecer em órbita e representar risco de colisão."
+    ],
+    "answer": 3,
+    "explanation": "Restos de equipamentos que permanecem em órbita constituem lixo espacial e podem colidir com satélites em funcionamento ou outras estruturas."
+  },
+  {
+    "theme": "Bloco 4 — Exploração espacial",
+    "themeId": 4,
+    "badgeColor": "bg-rose-100 text-rose-800",
+    "question": "O painel de uma exposição mostra a Apolo 11 e uma imagem de astronautas na superfície lunar. Qual relação existe entre esses registros?",
+    "options": [
+      "A missão transformou a Lua em um planeta.",
+      "A missão levou os primeiros astronautas à Lua, em 1969.",
+      "A missão criou a primeira estação espacial permanente.",
+      "A missão mostrou que o Sol gira ao redor da Terra."
+    ],
+    "answer": 1,
+    "explanation": "Em 1969, a missão Apolo 11 levou os primeiros astronautas que caminharam na superfície da Lua."
   }
 ];
+    const quizFigures = {"moon_pair": {"src": "data:image/png;base64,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", "alt": "Dois registros da Lua com discos de mesmo tamanho; no primeiro, o disco visível está iluminado; no segundo, metade está iluminada."}, "earth_rotation": {"src": "data:image/png;base64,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", "alt": "Sol à esquerda iluminando metade da Terra. Pontos P e Q em lados opostos, P à esquerda e Q à direita."}, "terrain": {"src": "data:image/png;base64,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", "alt": "Mapa esquemático: X está em uma região verde, Y em uma região azul."}};
+    const themeIds = [...new Set(baseQuestions.map(q => q.themeId))];
 
     // Estado da Aplicação
     let questionsData = [...baseQuestions];
@@ -646,7 +694,20 @@
 
     function goToHome() {
       const route = new URLSearchParams(location.search).get('voltar');
-      location.href = '../index.html#' + (route && /^ano\/[23]\/disc\/[0-5]\/unidade\/[a-zA-Z0-9_-]+(?:\/aba\/mapa)?$/.test(route) ? route : 'ano/3/disc/2/unidade/4');
+      location.href = '../index.html#' + (route && /^ano\/[23]\/disc\/[0-5]\/unidade\/[a-zA-Z0-9_-]+(?:\/aba\/mapa)?$/.test(route) ? route : 'ano/3/disc/2/unidade/1');
+    }
+
+    function openQuizImage() {
+      const image=document.getElementById('question-image');
+      if (!image.getAttribute('src')) return;
+      const large=document.getElementById('quiz-image-large');
+      large.src=image.src; large.alt=image.alt;
+      const dialog=document.getElementById('quiz-image-dialog');
+      if (!dialog.open) dialog.showModal();
+    }
+    function closeQuizImage() {
+      const dialog=document.getElementById('quiz-image-dialog');
+      if (dialog.open) dialog.close();
     }
 
     function renderQuestion() {
@@ -665,6 +726,12 @@
 
       // Enunciado
       document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.question}`;
+
+      const figure = document.getElementById('question-figure');
+      const questionImage = document.getElementById('question-image');
+      const art = quizFigures[q.illustration];
+      if (art) { questionImage.src = art.src; questionImage.alt = art.alt; figure.classList.remove('hidden'); }
+      else { figure.classList.add('hidden'); questionImage.removeAttribute('src'); questionImage.alt=''; }
 
       // Alternativas
       const optionsContainer = document.getElementById('options-container');
@@ -834,7 +901,7 @@
       document.getElementById('result-screen').classList.remove('hidden');
 
       let totalCorrect = 0;
-      const themeScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const themeScores = Object.fromEntries(themeIds.map(t => [t, 0]));
       const missedItems = [];
       const letters = ['A', 'B', 'C', 'D'];
 
@@ -850,7 +917,8 @@
               ? `${letters[userAnswers[idx]]}) ${q.options[userAnswers[idx]]}`
               : 'Não respondida (pulada)',
             correctAnswerText: `${letters[q.answer]}) ${q.options[q.answer]}`,
-            explanation: q.explanation
+            explanation: q.explanation,
+            illustration: q.illustration
           });
         }
       });
@@ -871,12 +939,14 @@
         motBox.textContent = 'Bom esforço! Leia com atenção a revisão das questões abaixo e clique em Jogar Novamente para praticar mais!';
       }
 
-      // Atualiza as 4 barras de desempenho temático
-      for (let t = 1; t <= 4; t++) {
+      // Atualiza as barras de desempenho temático
+      for (const t of themeIds) {
         const score = themeScores[t];
-        document.getElementById(`theme${t}-score-text`).textContent = `${score}/5`;
-        document.getElementById(`theme${t}-bar`).style.width = `${(score / 5) * 100}%`;
+        const total = questionsData.filter(q => q.themeId === t).length;
+        document.getElementById(`theme${t}-score-text`).textContent = `${score}/${total}`;
+        document.getElementById(`theme${t}-bar`).style.width = `${(score / total) * 100}%`;
       }
+
 
       // Lista de revisão das questões erradas ou puladas
       const missedSection = document.getElementById('missed-review-section');
@@ -894,6 +964,12 @@
             <p class="font-bold text-emerald-700">Resposta certa: ${item.correctAnswerText}</p>
             <p class="text-slate-600 font-semibold pt-1">${item.explanation}</p>
           `;
+          if (item.illustration && quizFigures[item.illustration]) {
+            const art = quizFigures[item.illustration];
+            const img = document.createElement('img');
+            img.src = art.src; img.alt = art.alt;
+            card.insertBefore(img,card.children[1] || null);
+          }
           missedList.appendChild(card);
         });
       } else {
@@ -929,7 +1005,7 @@
 
     function restartQuiz() {
       stopConfetti();
-      questionsData = [1,2,3,4].flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
+      questionsData = themeIds.flatMap(t => shuffleQuestions(baseQuestions.filter(q => q.themeId === t)));
       userAnswers = new Array(questionsData.length).fill(null);
       currentIndex = 0;
       isReviewMode = false;
